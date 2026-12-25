@@ -4,7 +4,14 @@
 from . import simulate
 from ._version import __version__
 from .aggregate_only import coverage_vs_kappa, k_dense_coverage, kappa, unit_quantile
-from .conformal import PixelConformal, conformal_quantile, unit_weights
+from .conformal import (
+                        InsufficientCalibrationWarning,
+                        PixelConformal,
+                        conformal_quantile,
+                        hierarchical_weights,
+                        min_calibration_units,
+                        unit_weights,
+)
 from .diagnostics import (
                           check_folds,
                           coverage_interval,
@@ -20,6 +27,7 @@ from .variogram import ExpCovariance, fit_within_unit_covariance, mean_error_var
 __all__ = [
     "METHODS",
     "ExpCovariance",
+    "InsufficientCalibrationWarning",
     "PixelConformal",
     "UnitIntervals",
     "__version__",
@@ -30,9 +38,11 @@ __all__ = [
     "coverage_vs_kappa",
     "cross_calibrate",
     "fit_within_unit_covariance",
+    "hierarchical_weights",
     "k_dense_coverage",
     "kappa",
     "mean_error_variance",
+    "min_calibration_units",
     "nominal_range",
     "pixel_coverage_by_unit",
     "r2_unit_means",

@@ -2,19 +2,107 @@
 # Copyright (c) 2026 Cao Vu Bui and the scalecov contributors
 """Conformal quantiles and pixel-level intervals calibrated with grouped (nested) data.
 
-The pixel-level procedure follows hierarchical (grouped) conformal prediction: every calibration
-unit (for example a field) receives the same total weight, whatever its number of pixels, so that
-large units do not dominate the quantile. Its guarantee is marginal over exchangeable units.
+The pixel-level procedure is hierarchical conformal prediction (HCP; Lee, Barber and Willett, ACM Journal
+of Data Science, 2026, Eq. 6). With ``K`` independent calibration units, calibration score ``i`` of unit
+``k`` with ``N_k`` scores receives mass ``1 / ((K + 1) N_k)``, and the test point receives the mass of a
+whole unit, ``1 / (K + 1)``, placed at ``+inf``. If calibration and test units are hierarchically
+exchangeable, the interval covers a score drawn at random from a new unit with probability at least
+``1 - alpha``, and at most ``1 - alpha + 2 / (K + 1)`` when scores are distinct. With fewer than
+``(1 - alpha) / alpha`` calibration units the quantile is infinite.
+
+With nested identifiers (for example fields within farms, the farm being the independent sampling unit),
+every sampling unit has total mass ``1 / (K + 1)``, shared equally by its sub-units and then by their
+scores; the guarantee then refers to a score drawn from a random sub-unit of a new sampling unit.
 """
 from __future__ import annotations
+
+import math
+import warnings
 
 import numpy as np
 import pandas as pd
 
-__all__ = ["PixelConformal", "conformal_quantile", "unit_weights"]
+__all__ = [
+    "InsufficientCalibrationWarning",
+    "PixelConformal",
+    "conformal_quantile",
+    "hierarchical_weights",
+    "min_calibration_units",
+    "unit_weights",
+]
+
+_TOL = 1e-10
 
 
-def conformal_quantile(scores, alpha: float, weights=None) -> float:
+class InsufficientCalibrationWarning(UserWarning):
+    """There are too few calibration units for the requested level: the interval is infinite."""
+
+
+def min_calibration_units(alpha: float) -> int:
+    """Smallest number ``K`` of exchangeable calibration units for which the conformal ``1 - alpha``
+    quantile is finite: ``K >= (1 - alpha) / alpha`` (9 for 90 %, 19 for 95 %, 99 for 99 %)."""
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be in (0, 1)")
+    return math.ceil((1 - alpha) / alpha - _TOL)
+
+
+def _as_levels(groups) -> list[np.ndarray]:
+    """Identifiers as a list of 1-D arrays, finest first.
+
+    A list or tuple whose elements are all array-like is a sequence of levels; anything else (an
+    array, a Series, a list of scalars) is a single level.
+    """
+    if isinstance(groups, pd.DataFrame):
+        return [groups[c].to_numpy() for c in groups.columns]
+    if isinstance(groups, (list, tuple)) and len(groups) > 0 and all(
+            isinstance(g, (np.ndarray, pd.Series, pd.Index, list, tuple)) for g in groups):
+        return [np.asarray(g) for g in groups]
+    return [np.asarray(groups)]
+
+
+def hierarchical_weights(groups) -> np.ndarray:
+    """Weights that give every independent sampling unit a total weight of 1.
+
+    Parameters
+    ----------
+    groups : array-like or sequence of array-like
+        Identifiers of the unit of every score. A single array: every unit is an independent sampling
+        unit and each of its scores gets ``1 / N_unit``. A sequence of arrays, finest first (for
+        example ``[field, farm]``): the last level is the independent sampling unit; its weight 1 is
+        shared equally by its sub-units at each finer level, and the weight of a finest unit equally
+        by its scores. Every finer unit must lie in exactly one coarser unit.
+
+    Returns
+    -------
+    numpy.ndarray
+        One weight per score; the weights of each sampling unit sum to 1, so they sum to the number of
+        sampling units.
+    """
+    levels = _as_levels(groups)
+    n = len(levels[0])
+    if any(len(lv) != n for lv in levels):
+        raise ValueError("all identifier arrays must have the same length")
+    keys = [pd.Series(lv) for lv in levels]
+    for fine, coarse in zip(keys[:-1], keys[1:]):
+        parents = pd.DataFrame({"f": fine, "c": coarse}).drop_duplicates().groupby("f").c.nunique()
+        if (parents > 1).any():
+            raise ValueError(f"identifiers are not nested: {int((parents > 1).sum())} unit(s), for example "
+                             f"{parents[parents > 1].index[0]!r}, lie in several coarser units")
+    w = np.ones(n)
+    for li in range(len(keys) - 1, 0, -1):
+        fine, coarse = keys[li - 1], keys[li]
+        n_children = pd.DataFrame({"f": fine, "c": coarse}).groupby("c").f.transform("nunique").to_numpy()
+        w /= n_children
+    w /= keys[0].map(keys[0].value_counts()).to_numpy(dtype=float)
+    return w
+
+
+def unit_weights(units) -> np.ndarray:
+    """Weights that give every unit the same total weight: ``1 / n_scores(unit)``."""
+    return hierarchical_weights(np.asarray(units))
+
+
+def conformal_quantile(scores, alpha: float, *, groups=None, warn: bool = True) -> float:
     """Conformal ``1 - alpha`` quantile of absolute scores.
 
     Parameters
@@ -23,43 +111,49 @@ def conformal_quantile(scores, alpha: float, weights=None) -> float:
         Calibration nonconformity scores; absolute values are taken.
     alpha : float
         Miscoverage level in (0, 1).
-    weights : array-like, optional
-        Non-negative weights of the calibration scores. Without weights, the finite-sample
-        corrected quantile ``ceil((n + 1)(1 - alpha))``-th smallest score is returned. With weights,
-        the weighted quantile is computed with the test point given the largest calibration weight,
-        a conservative choice.
+    groups : array-like or sequence of array-like, optional
+        Unit identifiers of the scores (see :func:`hierarchical_weights`). Without ``groups`` the scores
+        are treated as exchangeable and the ``ceil((n + 1)(1 - alpha))``-th smallest score is returned
+        (split conformal). With ``groups`` the hierarchical conformal quantile is returned: each
+        independent sampling unit has mass ``1 / (K + 1)`` and the test point the mass of one whole
+        unit, ``1 / (K + 1)``, at ``+inf``.
+    warn : bool
+        Issue an :class:`InsufficientCalibrationWarning` when the quantile is infinite.
 
     Returns
     -------
     float
-        The quantile, or ``inf`` when there are too few calibration scores for the level.
+        The quantile, or ``inf`` when there are too few calibration units for the level.
     """
     if not 0 < alpha < 1:
         raise ValueError("alpha must be in (0, 1)")
     r = np.abs(np.asarray(scores, dtype=float))
-    if r.size == 0:
+    if np.any(~np.isfinite(r)):
+        raise ValueError("scores must be finite")
+    if groups is None:
+        n_units, w = r.size, None
+    else:
+        w = hierarchical_weights(groups)
+        if w.shape != r.shape:
+            raise ValueError("groups must have one identifier per score")
+        n_units = len(np.unique(_as_levels(groups)[-1])) if r.size else 0
+    if n_units < min_calibration_units(alpha):
+        if warn:
+            warnings.warn(f"{n_units} calibration unit(s) are too few for a {1 - alpha:.0%} interval "
+                          f"(at least {min_calibration_units(alpha)} needed); the interval is infinite",
+                          InsufficientCalibrationWarning, stacklevel=2)
         return float("inf")
-    if weights is None:
-        n = r.size
-        k = int(np.ceil((n + 1) * (1 - alpha)))
-        return float("inf") if k > n else float(np.sort(r)[k - 1])
-    w = np.asarray(weights, dtype=float)
-    if w.shape != r.shape or np.any(w < 0) or w.sum() <= 0:
-        raise ValueError("weights must be non-negative, not all zero, and match scores")
-    o = np.argsort(r)
-    cw = np.cumsum(w[o]) / (w.sum() + w.max())
-    i = int(np.searchsorted(cw, 1 - alpha))
-    return float("inf") if i >= r.size else float(r[o][i])
-
-
-def unit_weights(units) -> np.ndarray:
-    """Weights that give every unit the same total weight: ``1 / n_pixels(unit)``."""
-    s = pd.Series(np.asarray(units))
-    return 1.0 / s.map(s.value_counts()).to_numpy(dtype=float)
+    o = np.argsort(r, kind="stable")
+    if w is None:
+        k = min(math.ceil((n_units + 1) * (1 - alpha) - _TOL), n_units)
+        return float(r[o][k - 1])
+    cw = np.cumsum(w[o]) / (n_units + 1)
+    i = int(np.searchsorted(cw, (1 - alpha) - _TOL, side="left"))
+    return float(r[o][min(i, r.size - 1)])
 
 
 class PixelConformal:
-    """Pixel prediction intervals calibrated on residuals of calibration units.
+    """Pixel prediction intervals calibrated on residuals of calibration units (hierarchical conformal).
 
     Parameters
     ----------
@@ -67,8 +161,9 @@ class PixelConformal:
         At most this many pixels per calibration unit are used (random subsample), which bounds
         memory for large maps. ``None`` uses all pixels.
     equal_unit_weight : bool
-        Give every calibration unit the same total weight (hierarchical conformal). If False, every
-        pixel has the same weight.
+        Hierarchical conformal prediction: every independent calibration unit has the same total
+        weight and the test point the weight of one unit. If False, all pixels are treated as
+        exchangeable (ordinary split conformal), which is valid only if pixel errors are independent.
     random_state : int
         Seed of the subsample.
     """
@@ -78,20 +173,38 @@ class PixelConformal:
         self.equal_unit_weight = equal_unit_weight
         self.random_state = random_state
 
-    def fit(self, residuals, units) -> PixelConformal:
-        """Store calibration residuals ``y - prediction`` and their unit identifiers."""
-        d = pd.DataFrame({"e": np.asarray(residuals, dtype=float), "u": np.asarray(units)})
+    def fit(self, residuals, units, sampling_units=None) -> PixelConformal:
+        """Store calibration residuals ``y - prediction`` and their unit identifiers.
+
+        Parameters
+        ----------
+        residuals : array-like
+            Out-of-sample residuals of calibration pixels.
+        units : array-like
+            Identifier of the finest unit of every pixel (for example the field).
+        sampling_units : array-like, optional
+            Identifier of the independent sampling unit (for example the farm), if coarser than
+            ``units``. The guarantee then refers to a pixel of a random unit of a new sampling unit.
+        """
+        cols = {"e": np.asarray(residuals, dtype=float), "u": np.asarray(units)}
+        if sampling_units is not None:
+            cols["s"] = np.asarray(sampling_units)
+        d = pd.DataFrame(cols)
         if self.max_per_unit is not None:
             d = d.sample(frac=1.0, random_state=self.random_state)
             d = d[d.groupby("u").cumcount().to_numpy() < self.max_per_unit]
         self.residuals_ = d.e.to_numpy()
         self.units_ = d.u.to_numpy()
-        self.weights_ = unit_weights(self.units_) if self.equal_unit_weight else None
+        self.sampling_units_ = d.s.to_numpy() if "s" in d else None
+        self.groups_ = [self.units_] if self.sampling_units_ is None else [self.units_, self.sampling_units_]
+        self.weights_ = hierarchical_weights(self.groups_) if self.equal_unit_weight else None
+        self.n_sampling_units_ = len(np.unique(self.groups_[-1]))
         return self
 
-    def quantile(self, alpha: float) -> float:
+    def quantile(self, alpha: float, warn: bool = True) -> float:
         """Half-width of the ``1 - alpha`` pixel interval."""
-        return conformal_quantile(self.residuals_, alpha, self.weights_)
+        g = self.groups_ if self.equal_unit_weight else None
+        return conformal_quantile(self.residuals_, alpha, groups=g, warn=warn)
 
     def interval(self, prediction, alpha: float):
         """Lower and upper bounds ``prediction -/+ quantile(alpha)``."""

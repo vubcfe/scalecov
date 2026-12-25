@@ -4,9 +4,17 @@ Notation: pixel residual $e_i = y_i - \hat y_i$; unit $u$ with $n_u$ pixels; gro
 
 ## Conformal quantile
 
-Without weights, the half-width is the $\lceil (n+1)(1-\alpha) \rceil$-th smallest of the $n$ absolute calibration scores. It is infinite if this exceeds $n$. With weights $w_j$, it is the smallest score $r$ such that $\sum_{r_j \le r} w_j / (\sum_j w_j + \max_j w_j) \ge 1-\alpha$, which gives the test point the largest calibration weight.
+Without groups, the half-width is the $\lceil (n+1)(1-\alpha) \rceil$-th smallest of the $n$ absolute calibration scores (split conformal). It is infinite if this exceeds $n$.
 
-`PixelConformal` weights each calibration pixel by $1/n_u$, so that every calibration unit has the same total weight (hierarchical or grouped conformal prediction). Its guarantee is marginal over exchangeable units. With cross-fold calibration (`cross_calibrate`), the residuals come from models fitted on other folds. The scheme is then cross-conformal, so coverage should be checked empirically, which this package does.
+With groups, ScaleCov uses hierarchical conformal prediction (Lee, Barber and Willett, 2026, Eq. 6). With $K$ independent calibration units, score $i$ of unit $k$ ($N_k$ scores) receives mass $1/((K+1)N_k)$ and the test point receives the mass of one whole unit, $1/(K+1)$, at $+\infty$:
+
+$$\hat q = \inf\Big\{t:\ \sum_{k=1}^{K}\sum_{i=1}^{N_k}\frac{\mathbb 1\{|e_{ki}|\le t\}}{(K+1)N_k} \ge 1-\alpha\Big\}.$$
+
+If calibration and test units are hierarchically exchangeable, the interval covers a score drawn at random from a new unit with probability at least $1-\alpha$, and at most $1-\alpha+2/(K+1)$ when scores are distinct (Lee et al., Theorem 1). The quantile is infinite when $K < (1-\alpha)/\alpha$ (`min_calibration_units`: 9 units for 90 %, 19 for 95 %, 99 for 99 %), and ScaleCov then issues an `InsufficientCalibrationWarning`. With nested identifiers, finest first (for example `[field, farm]`), the coarsest level is the independent sampling unit: each sampling unit has total mass $1/(K+1)$, shared equally by its sub-units and then by their scores (`hierarchical_weights`), and the guarantee refers to a score drawn from a random sub-unit of a new sampling unit.
+
+Versions up to 0.2.0 gave the test point the mass of a single calibration pixel instead of a whole unit. That correction is too small when pixels of a unit are correlated: with 8 calibration units of perfectly correlated pixels it returns a finite 90 % interval whose coverage is 8/9.
+
+`PixelConformal` applies the hierarchical quantile to pixel residuals. With cross-fold calibration (`cross_calibrate`), each fold is calibrated on the other folds. When the residuals do not depend on the fold assignment (a map made by others, or simulated errors), every fold is a split-conformal evaluation and the guarantee applies. When the prediction model is refitted in every fold, calibration residuals of one fold come from models that saw other folds; the scheme is then a cross-validation scheme with a weaker guarantee, and coverage should be checked empirically, which this package does.
 
 ## Intervals for unit and group means
 

@@ -33,12 +33,15 @@ def test_coverage_vs_kappa_is_monotone_and_own_kappa_is_nominal(data):
     assert abs(own - (1 - ALPHA)) < 0.03
 
 
-def test_k_dense_approaches_nominal(data):
+def test_k_dense_follows_hierarchical_conformal(data):
     cal, test = data
-    r = k_dense_coverage(cal.error, cal.unit, test.error, ALPHA, ks=(1, 5, 20), n_draws=100,
+    r = k_dense_coverage(cal.error, cal.unit, test.error, ALPHA, ks=(1, 5, 20, 50), n_draws=100,
                          test_units=test.unit).set_index("k")
     full = np.mean(np.abs(test.error) <= PixelConformal().fit(cal.error, cal.unit).quantile(ALPHA))
-    assert r.coverage_mean.loc[20] == pytest.approx(full, abs=0.03)
-    assert r.coverage_p05.loc[1] < r.coverage_p05.loc[20]          # spread shrinks with k
+    # fewer than (1 - alpha) / alpha = 9 dense units: no finite interval is valid
+    assert r.coverage_mean.loc[1] == 1.0 and r.coverage_mean.loc[5] == 1.0
+    # with k units the finite-sample correction makes intervals conservative, up to 2 / (k + 1)
+    assert full - 0.03 <= r.coverage_mean.loc[20] <= 1 - ALPHA + 2 / 21 + 0.03
+    assert r.coverage_mean.loc[50] <= r.coverage_mean.loc[20] + 0.005  # correction shrinks with k
     assert "unit_p10_mean" in r.columns
-    assert set(r.index) == {1, 5, 20}
+    assert set(r.index) == {1, 5, 20, 50}

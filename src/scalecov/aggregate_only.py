@@ -14,7 +14,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .conformal import PixelConformal, conformal_quantile, unit_weights
+from .conformal import PixelConformal, conformal_quantile
 
 __all__ = ["coverage_vs_kappa", "k_dense_coverage", "kappa", "unit_quantile"]
 
@@ -78,7 +78,7 @@ def k_dense_coverage(cal_residuals, cal_units, test_residuals, alpha: float, ks=
         for _ in range(n_draws):
             pick = rng.choice(uniq, k, replace=False)
             sel = np.concatenate([idx[p] for p in pick])
-            q = conformal_quantile(e[sel], alpha, unit_weights(u[sel]))
+            q = conformal_quantile(e[sel], alpha, groups=u[sel], warn=False)
             inside = t <= q
             covs.append(float(inside.mean()))
             if test_units is not None:

@@ -2,6 +2,15 @@
 
 All notable changes are documented here. The project follows [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+- **Fix: finite-sample correction of the pixel quantile.** `conformal_quantile` with groups now implements hierarchical conformal prediction (Lee, Barber and Willett, 2026, Eq. 6): the test point receives the mass of a whole calibration unit, not of one pixel. The earlier correction was too small for correlated pixels (8 units of identical pixels gave a finite 90 % interval with 8/9 coverage). Pixel quantiles, `kappa` and the pixel-based unit constructions `independent` and `full` change; `direct` is unchanged.
+- `conformal_quantile(scores, alpha, *, groups=None, warn=True)`: `groups` replaces `weights` and is keyword-only, so that v0.2 calls with positional weights fail instead of silently changing meaning.
+- `hierarchical_weights`: weights for nested identifiers, the coarsest level being the independent sampling unit; refuses non-nested identifiers.
+- `PixelConformal.fit(..., sampling_units=None)`: independent sampling unit coarser than the finest unit.
+- `min_calibration_units` and `InsufficientCalibrationWarning`: infinite quantiles are announced instead of passing silently.
+- `k_dense_coverage` uses the hierarchical quantile, so fewer than `min_calibration_units(alpha)` dense units give infinite intervals.
+
 ## [0.2.0] - 2026-11-25
 
 - `coverage_interval`, `nominal_range`: Clopper-Pearson interval of an observed coverage and the range of observed coverage consistent with the nominal level for a given number of units.
