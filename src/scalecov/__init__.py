@@ -10,10 +10,12 @@ from .conformal import (
                         conformal_quantile,
                         hierarchical_weights,
                         min_calibration_units,
+                        pooled_cdf_quantile,
                         unit_weights,
 )
 from .diagnostics import (
                           check_folds,
+                          coverage_by_sampling_unit,
                           coverage_interval,
                           cross_calibrate,
                           nominal_range,
@@ -21,7 +23,7 @@ from .diagnostics import (
                           summarise,
 )
 from .metrics import block_bootstrap_r2_within, r2_unit_means, r2_within, rho_within, within_sums
-from .units import METHODS, UnitIntervals
+from .units import METHODS, UnitIntervals, interval_score
 from .variogram import ExpCovariance, fit_within_unit_covariance, mean_error_variance
 
 __all__ = [
@@ -34,17 +36,20 @@ __all__ = [
     "block_bootstrap_r2_within",
     "check_folds",
     "conformal_quantile",
+    "coverage_by_sampling_unit",
     "coverage_interval",
     "coverage_vs_kappa",
     "cross_calibrate",
     "fit_within_unit_covariance",
     "hierarchical_weights",
+    "interval_score",
     "k_dense_coverage",
     "kappa",
     "mean_error_variance",
     "min_calibration_units",
     "nominal_range",
     "pixel_coverage_by_unit",
+    "pooled_cdf_quantile",
     "r2_unit_means",
     "r2_within",
     "rho_within",

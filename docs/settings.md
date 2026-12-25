@@ -4,7 +4,7 @@ These are starting points, checked on simulated data with known answers and on h
 
 ## Folds
 
-Folds must keep dependent units together: all fields of a farm, and farms that share land. Otherwise calibration and test units are not exchangeable, and coverage looks better than it is.
+Folds must keep dependent units together: all fields of a farm, and farms that share land. Otherwise calibration and test units are not exchangeable, and coverage looks better than it is. When whole farms (or forests, or flight blocks) were sampled, pass them as `sampling_level`, so that the conformal quantiles and the bootstrap of coverage treat them, not their fields, as the independent units.
 
 ## Which construction to use
 
@@ -15,7 +15,7 @@ Folds must keep dependent units together: all fields of a farm, and farms that s
 
 ## Pixel intervals without dense data in the target
 
-A borrowed $\kappa$ can give pixel intervals that cover much less than the nominal level when error structures differ between regions. A few dense calibration units are more reliable: compare the spread reported by `k_dense_coverage` for `k = 1, 5, 20`.
+A borrowed $\kappa$ can give pixel intervals that cover much less than the nominal level when error structures differ between regions. A few dense calibration units are more reliable: compare the spread reported by `k_dense_coverage` for `k = 1, 5, 20`. A guaranteed (hierarchical) interval needs at least $(1-\alpha)/\alpha$ dense units; with fewer, the pooled distribution gives a finite interval with the weaker bound $1-\alpha-(1-\alpha)/(k+1)$.
 
 ## Size and speed
 

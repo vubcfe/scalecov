@@ -201,3 +201,42 @@ def test_equal_unit_weight_resists_one_large_unit():
     q_eq = PixelConformal(max_per_unit=None).fit(res, units).quantile(0.1)
     q_px = PixelConformal(max_per_unit=None, equal_unit_weight=False).fit(res, units).quantile(0.1)
     assert q_eq > 1.0 > q_px
+
+
+def test_pooled_cdf_equals_hcp_at_adjusted_level():
+    """Lee, Barber and Willett (2026), Proposition 1: pooling CDFs at alpha is HCP at alpha' with
+    1 - alpha' = K (1 - alpha) / (K + 1)."""
+    from scalecov import pooled_cdf_quantile
+
+    rng = np.random.default_rng(7)
+    for _ in range(200):
+        k = int(rng.integers(2, 30))
+        sizes = rng.integers(1, 15, k)
+        units = np.repeat(np.arange(k), sizes)
+        r = rng.normal(size=units.size) + rng.normal(size=k)[units]
+        for a in (0.2, 0.1, 0.05):
+            a2 = 1 - k * (1 - a) / (k + 1)
+            assert pooled_cdf_quantile(r, a, groups=units) == conformal_quantile(r, a2, groups=units, warn=False)
+
+
+def test_pooled_cdf_ungrouped_and_never_infinite():
+    from scalecov import pooled_cdf_quantile
+
+    r = np.arange(1.0, 11.0)
+    assert pooled_cdf_quantile(r, 0.1) == 9.0            # ceil(10 * 0.9) = 9th smallest
+    assert pooled_cdf_quantile(r, 0.25) == 8.0           # ceil(7.5) = 8th
+    assert np.isfinite(pooled_cdf_quantile(r[:3], 0.01, groups=np.arange(3)))
+    assert conformal_quantile(r[:3], 0.01, groups=np.arange(3), warn=False) == np.inf
+
+
+def test_score_weights_shift_quantile_within_unit():
+    # 20 units of two pixels: a small error with weight w and a large one with weight 1 - w
+    units = np.repeat(np.arange(20), 2)
+    r = np.tile([0.1, 1.0], 20) * (1 + np.arange(40) / 1000)
+    q_eq = conformal_quantile(r, 0.1, groups=units)
+    q_small = conformal_quantile(r, 0.1, groups=units, score_weights=np.tile([0.99, 0.01], 20))
+    assert q_small < 0.2 and q_eq > 0.9
+    # weights equal within units reproduce the unweighted quantile
+    assert conformal_quantile(r, 0.1, groups=units, score_weights=np.full(40, 3.0)) == q_eq
+    with pytest.raises(ValueError):
+        conformal_quantile(r, 0.1, groups=units, score_weights=-np.ones(40))

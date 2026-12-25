@@ -39,7 +39,7 @@ def rho_within(y, pred, units, min_pixels: int = 20) -> float:
     rs = []
     for _, g in d.groupby("u"):
         if len(g) >= min_pixels and g.y.nunique() > 1 and g.p.nunique() > 1:
-            rs.append(spearmanr(g.y, g.p).statistic)
+            rs.append(float(spearmanr(g.y, g.p)[0]))
     return float(np.median(rs)) if rs else float("nan")
 
 

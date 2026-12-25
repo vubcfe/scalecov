@@ -8,7 +8,10 @@ One row per pixel with:
 - an **out-of-fold residual** (`error = observation - prediction`): the model that produced the prediction must not have seen the pixel's unit;
 - one column per **nested level**, finest first (for example `field`, then `farm`);
 - pixel **coordinates** in a metric unit (needed only for the variogram constructions);
-- a **fold** column that keeps dependent units together, for example all fields of a farm.
+- a **fold** column that keeps dependent units together, for example all fields of a farm;
+- optionally, the **independent sampling unit** (`sampling_level=`), for example the farm when whole farms were sampled, and a pixel **weight** (`weight=`), for example the area fraction of boundary pixels.
+
+Inputs are checked before fitting; a `ValueError` names the problem.
 
 ```python
 import scalecov as sc
@@ -21,13 +24,13 @@ d["fold"] = d.group % 5
 ## 2. Coverage by scale
 
 ```python
-res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,))
+res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,), sampling_level="group")
 print(sc.summarise(res))
 ```
 
-For each fold, everything is calibrated on the other folds and evaluated on the fold itself. The summary gives, for the pixel level and for every unit level and construction, the coverage of nominal 90 % intervals and their mean width. In this example, independent pixel errors give about 13 % coverage for unit means and a within-unit variogram about 27 %, while direct calibration reaches about 90 %.
+For each fold, everything is calibrated on the other folds and evaluated on the fold itself. The summary gives, for the pixel level and for every unit level and construction, the coverage of nominal 90 % intervals, their mean width and their interval score (lower is better). Coverage gives every group the same weight and its units equal shares of it, the population of the conformal guarantee; `coverage_pixel_weighted` gives every pixel the same weight. In this example, independent pixel errors give about 13 % coverage for unit means and a within-unit variogram about 27 %, while direct calibration reaches about 90 %.
 
-Each unit row also has `coverage_lo` and `coverage_hi`, a Clopper-Pearson interval of the coverage, and `consistent`, which tells whether the observed coverage lies in the range expected under the nominal level for that number of units (`sc.nominal_range`). With few units this range is wide: for 18 units and 90 % intervals, any coverage from 72 % to 100 % is consistent with correct calibration, so a gap of a few points is not evidence of a problem.
+`boot_lo` and `boot_hi` are a bootstrap interval of the coverage over groups, and `verdict` reads "under-coverage detected", "over-coverage detected" or "no departure detected". The last is not proof of calibration: with few sampling units the interval is wide, and with fewer than 10 the verdict is "not assessed". Intervals that are infinite because there are too few calibration units (fewer than 9 for 90 %) are counted in `n_infinite`, excluded from coverage, and announced by an `InsufficientCalibrationWarning`. The binomial columns treat units as independent and are kept only as a reference.
 
 ## 3. Only aggregates in the target region
 
@@ -38,6 +41,8 @@ q_unit = sc.unit_quantile(cal.error, cal.unit, alpha=0.1)  # needs aggregates on
 sc.coverage_vs_kappa(test.error, q_unit, [k["kappa"]])    # coverage with a borrowed kappa
 sc.k_dense_coverage(cal.error, cal.unit, test.error, alpha=0.1, ks=(1, 5, 20))
 ```
+
+`k_dense_coverage` reports two calibrations on `k` dense units: hierarchical conformal prediction, which is infinite for fewer than 9 units at 90 % (`hcp_frac_infinite`), and the pooled within-unit distribution, which is always finite and covers at least $1-\alpha-(1-\alpha)/(k+1)$ (`pooled_lower_bound`).
 
 ## 4. Skill inside units
 

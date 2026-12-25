@@ -28,6 +28,7 @@ __all__ = [
     "conformal_quantile",
     "hierarchical_weights",
     "min_calibration_units",
+    "pooled_cdf_quantile",
     "unit_weights",
 ]
 
@@ -60,7 +61,7 @@ def _as_levels(groups) -> list[np.ndarray]:
     return [np.asarray(groups)]
 
 
-def hierarchical_weights(groups) -> np.ndarray:
+def hierarchical_weights(groups, score_weights=None) -> np.ndarray:
     """Weights that give every independent sampling unit a total weight of 1.
 
     Parameters
@@ -69,8 +70,12 @@ def hierarchical_weights(groups) -> np.ndarray:
         Identifiers of the unit of every score. A single array: every unit is an independent sampling
         unit and each of its scores gets ``1 / N_unit``. A sequence of arrays, finest first (for
         example ``[field, farm]``): the last level is the independent sampling unit; its weight 1 is
-        shared equally by its sub-units at each finer level, and the weight of a finest unit equally
-        by its scores. Every finer unit must lie in exactly one coarser unit.
+        shared equally by its sub-units at each finer level, and the weight of a finest unit by its
+        scores. Every finer unit must lie in exactly one coarser unit.
+    score_weights : array-like, optional
+        Non-negative weights of the scores inside their finest unit, for example the area fraction of
+        boundary pixels. The weight of a finest unit is then shared in proportion to them instead of
+        equally. Every finest unit needs a positive total.
 
     Returns
     -------
@@ -93,7 +98,16 @@ def hierarchical_weights(groups) -> np.ndarray:
         fine, coarse = keys[li - 1], keys[li]
         n_children = pd.DataFrame({"f": fine, "c": coarse}).groupby("c").f.transform("nunique").to_numpy()
         w /= n_children
-    w /= keys[0].map(keys[0].value_counts()).to_numpy(dtype=float)
+    if score_weights is None:
+        w /= keys[0].map(keys[0].value_counts()).to_numpy(dtype=float)
+    else:
+        sw = np.asarray(score_weights, dtype=float)
+        if sw.shape != (n,) or np.any(~np.isfinite(sw)) or np.any(sw < 0):
+            raise ValueError("score_weights must be finite, non-negative and one per score")
+        tot = pd.Series(sw).groupby(keys[0].to_numpy()).transform("sum").to_numpy()
+        if np.any(tot <= 0):
+            raise ValueError("every unit needs a positive total of score_weights")
+        w *= sw / tot
     return w
 
 
@@ -102,7 +116,23 @@ def unit_weights(units) -> np.ndarray:
     return hierarchical_weights(np.asarray(units))
 
 
-def conformal_quantile(scores, alpha: float, *, groups=None, warn: bool = True) -> float:
+def _prepare(scores, alpha, groups, score_weights):
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be in (0, 1)")
+    r = np.abs(np.asarray(scores, dtype=float))
+    if np.any(~np.isfinite(r)):
+        raise ValueError("scores must be finite")
+    if groups is None:
+        if score_weights is not None:
+            raise ValueError("score_weights require groups")
+        return r, None, r.size
+    w = hierarchical_weights(groups, score_weights)
+    if w.shape != r.shape:
+        raise ValueError("groups must have one identifier per score")
+    return r, w, (len(np.unique(_as_levels(groups)[-1])) if r.size else 0)
+
+
+def conformal_quantile(scores, alpha: float, *, groups=None, score_weights=None, warn: bool = True) -> float:
     """Conformal ``1 - alpha`` quantile of absolute scores.
 
     Parameters
@@ -117,6 +147,8 @@ def conformal_quantile(scores, alpha: float, *, groups=None, warn: bool = True) 
         (split conformal). With ``groups`` the hierarchical conformal quantile is returned: each
         independent sampling unit has mass ``1 / (K + 1)`` and the test point the mass of one whole
         unit, ``1 / (K + 1)``, at ``+inf``.
+    score_weights : array-like, optional
+        Weights of the scores inside their finest unit (see :func:`hierarchical_weights`).
     warn : bool
         Issue an :class:`InsufficientCalibrationWarning` when the quantile is infinite.
 
@@ -125,18 +157,7 @@ def conformal_quantile(scores, alpha: float, *, groups=None, warn: bool = True) 
     float
         The quantile, or ``inf`` when there are too few calibration units for the level.
     """
-    if not 0 < alpha < 1:
-        raise ValueError("alpha must be in (0, 1)")
-    r = np.abs(np.asarray(scores, dtype=float))
-    if np.any(~np.isfinite(r)):
-        raise ValueError("scores must be finite")
-    if groups is None:
-        n_units, w = r.size, None
-    else:
-        w = hierarchical_weights(groups)
-        if w.shape != r.shape:
-            raise ValueError("groups must have one identifier per score")
-        n_units = len(np.unique(_as_levels(groups)[-1])) if r.size else 0
+    r, w, n_units = _prepare(scores, alpha, groups, score_weights)
     if n_units < min_calibration_units(alpha):
         if warn:
             warnings.warn(f"{n_units} calibration unit(s) are too few for a {1 - alpha:.0%} interval "
@@ -148,6 +169,28 @@ def conformal_quantile(scores, alpha: float, *, groups=None, warn: bool = True) 
         k = min(math.ceil((n_units + 1) * (1 - alpha) - _TOL), n_units)
         return float(r[o][k - 1])
     cw = np.cumsum(w[o]) / (n_units + 1)
+    i = int(np.searchsorted(cw, (1 - alpha) - _TOL, side="left"))
+    return float(r[o][min(i, r.size - 1)])
+
+
+def pooled_cdf_quantile(scores, alpha: float, *, groups=None, score_weights=None) -> float:
+    """``1 - alpha`` quantile of the pooled within-unit distributions, without finite-sample correction.
+
+    This is the "pooling CDFs" method of Dunn, Wasserman and Ramdas (2023): the average of the
+    within-unit empirical distributions (with the weights of :func:`hierarchical_weights`). It is never
+    infinite. Lee, Barber and Willett (2026, Proposition 1) show that it equals the hierarchical
+    conformal quantile at a slightly larger miscoverage, so that its coverage for a new unit is at least
+    ``1 - alpha - (1 - alpha) / (K + 1)`` with ``K`` calibration units. Without ``groups`` it is the
+    ``ceil(n (1 - alpha))``-th smallest score.
+    """
+    r, w, n_units = _prepare(scores, alpha, groups, score_weights)
+    if r.size == 0:
+        return float("inf")
+    o = np.argsort(r, kind="stable")
+    if w is None:
+        k = min(max(math.ceil(n_units * (1 - alpha) - _TOL), 1), n_units)
+        return float(r[o][k - 1])
+    cw = np.cumsum(w[o]) / n_units
     i = int(np.searchsorted(cw, (1 - alpha) - _TOL, side="left"))
     return float(r[o][min(i, r.size - 1)])
 
@@ -168,12 +211,13 @@ class PixelConformal:
         Seed of the subsample.
     """
 
-    def __init__(self, max_per_unit: int | None = 1000, equal_unit_weight: bool = True, random_state: int = 0):
+    def __init__(self, max_per_unit: int | None = 1000, equal_unit_weight: bool = True,
+                 random_state: int = 0):
         self.max_per_unit = max_per_unit
         self.equal_unit_weight = equal_unit_weight
         self.random_state = random_state
 
-    def fit(self, residuals, units, sampling_units=None) -> PixelConformal:
+    def fit(self, residuals, units, sampling_units=None, weights=None) -> PixelConformal:
         """Store calibration residuals ``y - prediction`` and their unit identifiers.
 
         Parameters
@@ -185,10 +229,15 @@ class PixelConformal:
         sampling_units : array-like, optional
             Identifier of the independent sampling unit (for example the farm), if coarser than
             ``units``. The guarantee then refers to a pixel of a random unit of a new sampling unit.
+        weights : array-like, optional
+            Pixel weights inside units, for example area fractions of boundary pixels; the guarantee
+            then refers to a point drawn in proportion to these weights.
         """
         cols = {"e": np.asarray(residuals, dtype=float), "u": np.asarray(units)}
         if sampling_units is not None:
             cols["s"] = np.asarray(sampling_units)
+        if weights is not None:
+            cols["w"] = np.asarray(weights, dtype=float)
         d = pd.DataFrame(cols)
         if self.max_per_unit is not None:
             d = d.sample(frac=1.0, random_state=self.random_state)
@@ -196,15 +245,19 @@ class PixelConformal:
         self.residuals_ = d.e.to_numpy()
         self.units_ = d.u.to_numpy()
         self.sampling_units_ = d.s.to_numpy() if "s" in d else None
+        self.pixel_weights_ = d.w.to_numpy() if "w" in d else None
         self.groups_ = [self.units_] if self.sampling_units_ is None else [self.units_, self.sampling_units_]
-        self.weights_ = hierarchical_weights(self.groups_) if self.equal_unit_weight else None
+        self.weights_ = (hierarchical_weights(self.groups_, self.pixel_weights_) if self.equal_unit_weight
+                         else None)
         self.n_sampling_units_ = len(np.unique(self.groups_[-1]))
         return self
 
     def quantile(self, alpha: float, warn: bool = True) -> float:
         """Half-width of the ``1 - alpha`` pixel interval."""
-        g = self.groups_ if self.equal_unit_weight else None
-        return conformal_quantile(self.residuals_, alpha, groups=g, warn=warn)
+        if not self.equal_unit_weight:
+            return conformal_quantile(self.residuals_, alpha, warn=warn)
+        return conformal_quantile(self.residuals_, alpha, groups=self.groups_, score_weights=self.pixel_weights_,
+                                  warn=warn)
 
     def interval(self, prediction, alpha: float):
         """Lower and upper bounds ``prediction -/+ quantile(alpha)``."""

@@ -44,3 +44,15 @@ def test_mean_variance_matches_monte_carlo():
 def test_single_pixel():
     cov = ExpCovariance(0.2, 0.3, 10.0)
     assert mean_error_variance([0.0], [0.0], cov) == pytest.approx(0.5)
+
+
+def test_weighted_mean_variance_by_hand():
+    cov = ExpCovariance(nugget=0.1, sill=0.5, range_=10.0)
+    x, y, w = np.array([0.0, 10.0, 0.0]), np.array([0.0, 0.0, 20.0]), np.array([1.0, 0.5, 0.25])
+    h = np.hypot(x[:, None] - x[None], y[:, None] - y[None])
+    exact = w @ cov(h) @ w / w.sum() ** 2
+    assert mean_error_variance(x, y, cov, weights=w) == pytest.approx(exact, rel=1e-12)
+    assert mean_error_variance(x, y, cov, weights=np.full(3, 7.0)) == pytest.approx(mean_error_variance(x, y, cov))
+    assert mean_error_variance(x, y, cov, weights=[1.0, 0.0, 0.0]) == pytest.approx(0.6)   # one pixel
+    with pytest.raises(ValueError):
+        mean_error_variance(x, y, cov, weights=[1.0, -1.0, 1.0])

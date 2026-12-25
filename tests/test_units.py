@@ -75,3 +75,62 @@ def test_output_columns_and_unknown_method(nested):
     assert set(iv.columns) >= {"level", "unit", "n", "method", "half_width", "error", "covered"}
     with pytest.raises(ValueError):
         UnitIntervals(["unit"], methods=["nope"])
+
+
+def test_sampling_level_gives_hierarchical_direct_quantile():
+    from scalecov import conformal_quantile
+
+    d = nested_field(n_groups=40, units_per_group=3, unit_shape=(5, 5), sigma_group=0.5, random_state=4)
+    ui = UnitIntervals(["unit"], methods=["direct", "full"], sampling_level="group").fit(d)
+    m = d.groupby("unit", sort=False).agg(e=("error", "mean"), g=("group", "first"))
+    q = conformal_quantile(m.e, ALPHA, groups=[np.arange(len(m)), m.g.to_numpy()])
+    assert ui.direct_quantile("unit", ALPHA) == q
+    assert ui.n_calibration_units("unit") == 40 and ui.pixel_.n_sampling_units_ == 40
+    # without the sampling level the 120 units are taken as independent: a smaller quantile
+    assert UnitIntervals(["unit"], methods=["direct"]).fit(d).direct_quantile("unit", ALPHA) < q
+    iv = ui.intervals(d, ALPHA)
+    assert (iv.sampling_unit.to_numpy() == m.g.reindex(iv.unit).to_numpy()).all()
+
+
+def test_sampling_level_equal_to_a_level_changes_nothing_at_that_level(nested):
+    cal, _ = split(nested)
+    a = UnitIntervals(["unit", "group"], methods=["direct"]).fit(cal)
+    b = UnitIntervals(["unit", "group"], methods=["direct"], sampling_level="group").fit(cal)
+    assert a.direct_quantile("group", ALPHA) == b.direct_quantile("group", ALPHA)
+    assert b.n_calibration_units("unit") == cal.group.nunique()
+
+
+def test_estimand_coverage_weights_sampling_units():
+    import pandas as pd
+
+    # group 0 holds two units (one covered), group 1 one covered unit: (0.5 + 1) / 2, not 2 / 3
+    cal = nested_field(n_groups=30, units_per_group=1, unit_shape=(3, 3), sigma_group=0.0, sigma_unit=0.0,
+                       sigma_spatial=0.0, nugget=1.0, random_state=0)
+    ui = UnitIntervals(["unit"], methods=["full"], sampling_level="group").fit(cal)
+    q = ui.pixel_.quantile(ALPHA)
+    test = pd.DataFrame({"unit": [100, 100, 101, 101, 102, 102], "group": [50, 50, 50, 50, 51, 51],
+                         "error": [0.0, 0.0, 2 * q, 2 * q, 0.0, 0.0], "x": [0, 1] * 3, "y": 0.0})
+    rep = ui.coverage(test, ALPHA).iloc[0]
+    assert rep.coverage == pytest.approx(0.75)
+
+
+def test_pixel_weights_in_unit_means():
+    import pandas as pd
+
+    d = nested_field(n_groups=30, units_per_group=2, unit_shape=(6, 6), random_state=6)
+    rng = np.random.default_rng(0)
+    d["w"] = rng.uniform(0.1, 1.0, len(d))
+    ui = UnitIntervals(["unit", "group"], methods=["independent", "variogram", "direct"], weight="w").fit(d)
+    iv = ui.intervals(d, ALPHA).query("level == 'unit' and method == 'independent'").set_index("unit")
+    g = d.groupby("unit")
+    mean_w = (d.error * d.w).groupby(d.unit).sum() / g.w.sum()
+    n_eff = g.w.sum() ** 2 / g.w.apply(lambda s: (s ** 2).sum())
+    assert np.allclose(iv.error, mean_w.reindex(iv.index))
+    assert np.allclose(iv.area, g.w.sum().reindex(iv.index))
+    assert np.allclose(iv.half_width, ui.pixel_.quantile(ALPHA) / np.sqrt(n_eff.reindex(iv.index)))
+    # equal weights reproduce the unweighted results
+    a = UnitIntervals(["unit", "group"], methods=["variogram", "direct"]).fit(d).intervals(d, ALPHA)
+    b = UnitIntervals(["unit", "group"], methods=["variogram", "direct"], weight="c").fit(d.assign(c=2.0)) \
+        .intervals(d.assign(c=2.0), ALPHA)
+    pd.testing.assert_series_equal(a.half_width, b.half_width)
+    pd.testing.assert_series_equal(a.error, b.error)

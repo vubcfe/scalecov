@@ -44,7 +44,7 @@ import scalecov as sc
 d = sc.simulate.nested_field(n_groups=200, units_per_group=3, sigma_group=0.4, sigma_unit=0.6, random_state=0)
 d["fold"] = d.group % 5
 
-res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,))
+res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,), sampling_level="group")
 print(sc.summarise(res))
 ```
 
@@ -52,9 +52,10 @@ The input is one row per pixel, with these columns:
 - the residual `error = observation - prediction`, out of fold;
 - one column per nested level, finest first (here `unit`, then `group`);
 - pixel coordinates `x` and `y`, needed only for the variogram constructions;
-- the fold.
+- the fold;
+- optionally, the independent sampling unit (`sampling_level`, here the group) and a pixel weight (`weight`, for example the area fraction of boundary pixels).
 
-Folds should keep dependent units together: for example, all fields of a farm, or farms that share land.
+Folds must hold whole sampling units: for example, all fields of a farm, or farms that share land. Inputs are checked before fitting, and errors name the problem (units not nested, duplicate pixels, missing residuals, too few folds).
 
 In the simulated example, nominal 90 % intervals for unit means cover 13 % of units when pixel errors are treated as independent, 27 % with a within-unit variogram, and 90 % with direct calibration. For group means, adding a unit random effect is not enough (81 %), because units of a group share errors too. See [examples/quickstart.py](examples/quickstart.py).
 
@@ -68,7 +69,7 @@ In the simulated example, nominal 90 % intervals for unit means cover 13 % of un
 - **`direct`** is the only construction that adapts to error shared at every level, because it is calibrated at that level. It needs only the unit aggregates (mean residuals of calibration units).
 - **`variogram`** fits the covariance to residuals centred on their unit means. It cannot see an error shared by all pixels of a unit. When the correlation range is not small relative to the unit size, it is also biased low.
 - **`variogram_re`** adds the unit-level variance that the within-unit covariance does not explain. It treats units of the same group as independent.
-- **Conformal guarantees are marginal** over exchangeable calibration and test units. Cross-fold calibration is cross-conformal, so the finite-sample guarantee of split conformal prediction does not apply exactly. Always check coverage empirically, which is what this package is for.
+- **Conformal guarantees are marginal** over exchangeable sampling units, and refer to a random unit of a random sampling unit. They hold for every fold of `cross_calibrate` when the residuals do not depend on the folds (a map made by others); when the model is refitted in every fold, the scheme is a cross-validation scheme without that guarantee. With fewer than $(1-\alpha)/\alpha$ calibration units the intervals are infinite, and ScaleCov warns. Always check coverage empirically, which is what this package is for: `summarise` reports coverage with a bootstrap interval over sampling units and the interval score.
 
 ## Citation
 

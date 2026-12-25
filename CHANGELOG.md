@@ -10,6 +10,16 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - `PixelConformal.fit(..., sampling_units=None)`: independent sampling unit coarser than the finest unit.
 - `min_calibration_units` and `InsufficientCalibrationWarning`: infinite quantiles are announced instead of passing silently.
 - `k_dense_coverage` uses the hierarchical quantile, so fewer than `min_calibration_units(alpha)` dense units give infinite intervals.
+- **Sampling level.** `UnitIntervals(..., sampling_level=)` and `cross_calibrate(..., sampling_level=)`: the independent sampling unit (one of the levels or another column holding whole finest units). Pixel and `direct` intervals then use hierarchical conformal prediction over sampling units, and folds must hold whole sampling units. Default: the finest units are independent, as before.
+- **Target of coverage.** Coverage gives every sampling unit the same weight and its units equal shares (a random unit of a random sampling unit). Pixel coverage is reported per unit (`pixel_units` in the result of `cross_calibrate`), with `coverage_pixel_weighted` as a separate, area-weighted figure.
+- **Infinite intervals** are counted (`n_infinite`), excluded from coverage, width and score, and announced by one `InsufficientCalibrationWarning` per call; `covered` is missing (not True) for them.
+- **Interval score** (`interval_score`, Winkler 1972) for every unit, and its mean in summaries.
+- **Uncertainty of coverage.** `coverage_by_sampling_unit` gives the results of every test sampling unit. `summarise` reports a percentile bootstrap over test sampling units (`boot_lo`, `boot_hi`, 2000 resamples, at least 10 sampling units) and a `verdict` ("under-coverage detected", "over-coverage detected", "no departure detected", "not assessed"). The binomial interval and range are kept as `binomial_lo`, `binomial_hi` and `binomial_consistent`. Breaking: `coverage_lo`, `coverage_hi` and `consistent` are replaced by these columns.
+- `pooled_cdf_quantile`: the pooled within-unit distribution (Dunn, Wasserman and Ramdas 2023), never infinite. Breaking: `k_dense_coverage` reports both methods (`hcp_*` and `pooled_*` columns), the share of infinite hierarchical quantiles and the lower bound of the pooled one.
+- **Pixel weights.** `weight=` in `UnitIntervals` and `cross_calibrate`; `score_weights=` in `conformal_quantile` and `hierarchical_weights`; `weights=` in `PixelConformal.fit`, `mean_error_variance` and `pixel_coverage_by_unit`. Unit means, effective pixel numbers, variances of unit means and the pixel quantile use them. Equal weights reproduce the unweighted results.
+- **Input checks** with specific error messages: missing columns, missing identifiers, levels not nested or not finest first, sampling level cutting through units, non-finite residuals or coordinates, duplicate pixels, invalid weights, fewer than two folds, units or sampling units spanning folds, alpha outside (0, 1).
+- `kappa` raises an error when the unit-mean quantile is zero or infinite; `coverage_vs_kappa(..., test_units=)` weights test units equally.
+- Fix: `rho_within` failed with scipy 1.8, the declared minimum version.
 
 ## [0.2.0] - 2026-11-25
 

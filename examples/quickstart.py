@@ -13,9 +13,14 @@ d = sc.simulate.nested_field(n_groups=200, units_per_group=3, unit_shape=(12, 12
                              sigma_unit=0.6, sigma_spatial=0.6, range_m=30.0, nugget=0.4, random_state=0)
 d["fold"] = d.group % 5          # folds group whole groups, so calibration and test are exchangeable
 
-# 2. Cross-fold calibration: every fold is evaluated with intervals calibrated on the other folds.
-res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,))
-print(sc.summarise(res).round(3).to_string(index=False))
+# 2. Cross-fold calibration: every fold is evaluated with intervals calibrated on the other folds. Groups
+#    were sampled independently and share an error, so they are the sampling level: pixel and direct
+#    intervals then use hierarchical conformal prediction over groups, and coverage is bootstrapped over
+#    groups.
+res = sc.cross_calibrate(d, fold="fold", levels=["unit", "group"], alphas=(0.1,), sampling_level="group")
+cols = ["level", "method", "coverage", "mean_width", "interval_score", "n_infinite", "boot_lo", "boot_hi",
+        "verdict"]
+print(sc.summarise(res)[cols].round(3).to_string(index=False))
 
 # 3. Only aggregates in the target region: borrow kappa or use a few dense units.
 cal, test = d[d.fold != 0], d[d.fold == 0]
@@ -25,7 +30,9 @@ k = sc.kappa(cal.error, cal.unit, alpha=0.1)
 q_unit = sc.unit_quantile(cal.error, cal.unit, alpha=0.1)
 print("\nkappa =", round(k["kappa"], 2))
 print(sc.coverage_vs_kappa(test.error, q_unit, [0.5 * k["kappa"], k["kappa"], 2 * k["kappa"]]).round(3))
-print(sc.k_dense_coverage(cal.error, cal.unit, test.error, alpha=0.1, ks=(1, 5, 20), n_draws=100).round(3))
+kd = sc.k_dense_coverage(cal.error, cal.unit, test.error, alpha=0.1, ks=(1, 5, 20), n_draws=100)
+print(kd[["k", "hcp_coverage_mean", "hcp_frac_infinite", "pooled_coverage_mean", "pooled_lower_bound"]].round(3)
+      .to_string(index=False))
 
 # 4. Skill inside units, with a block-bootstrap interval over groups.
 r = sc.block_bootstrap_r2_within(d.truth, d.pred, d.unit, d.group, n_boot=500)

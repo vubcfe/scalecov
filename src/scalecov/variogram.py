@@ -105,24 +105,34 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
     return ExpCovariance(nugget=var - s, sill=s, range_=float(a))
 
 
-def mean_error_variance(x, y, cov: ExpCovariance, max_pixels: int = 400, random_state: int = 0) -> float:
-    """Variance of the mean of within-unit errors over the pixels of one unit.
+def mean_error_variance(x, y, cov: ExpCovariance, max_pixels: int = 400, random_state: int = 0,
+                        weights=None) -> float:
+    """Variance of the (weighted) mean of within-unit errors over the pixels of one unit.
 
-    For more than ``max_pixels`` pixels, the mean pair covariance is estimated on a random
-    subsample, and the diagonal term is scaled to the full number of pixels.
+    With pixel weights ``w`` (equal by default) and ``W = sum(w)``, the variance is
+    ``[C(0) sum(w^2) + (W^2 - sum(w^2)) c_bar] / W^2``, where ``c_bar`` is the weighted mean covariance
+    over distinct pixel pairs (weights ``w_i w_j``). For more than ``max_pixels`` pixels, ``c_bar`` is
+    estimated on a random subsample of pixels; the other terms use all pixels.
     """
     x, y = np.asarray(x, float), np.asarray(y, float)
     n_all = len(x)
     if n_all == 0:
         return float("nan")
+    w = np.ones(n_all) if weights is None else np.asarray(weights, float)
+    if w.shape != (n_all,) or np.any(~np.isfinite(w)) or np.any(w < 0) or w.sum() <= 0:
+        raise ValueError("weights must be finite, non-negative, one per pixel and not all zero")
+    big_w, sum_w2 = float(w.sum()), float(np.sum(w ** 2))
+    c0 = cov.nugget + cov.sill
+    if big_w ** 2 - sum_w2 <= 1e-12 * big_w ** 2:          # a single pixel carries all the weight
+        return float(c0)
     if n_all > max_pixels:
         k = np.random.default_rng(random_state).choice(n_all, max_pixels, replace=False)
-        x, y = x[k], y[k]
-    m = len(x)
-    if m == 1:
-        return float(cov.nugget + cov.sill)
+        x, y, ws = x[k], y[k], w[k]
+    else:
+        ws = w
     h = np.hypot(x[:, None] - x[None], y[:, None] - y[None])
     c = cov.sill * np.exp(-h / cov.range_)
-    np.fill_diagonal(c, 0.0)
-    off = c.sum() / (m * (m - 1))
-    return float(off + (cov.nugget + cov.sill - off) / n_all)
+    ww = ws[:, None] * ws[None]
+    np.fill_diagonal(ww, 0.0)
+    off = float((ww * c).sum() / ww.sum()) if ww.sum() > 0 else float(cov.sill)
+    return float((c0 * sum_w2 + (big_w ** 2 - sum_w2) * off) / big_w ** 2)
