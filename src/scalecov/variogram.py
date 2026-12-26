@@ -88,31 +88,31 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
         max_lag = float(np.hypot(ext.dx, ext.dy).max() / 2)
     if bin_width is None:
         bin_width = max_lag / 20
-    hs, ps = [], []
+    nb = int(np.floor(max_lag / bin_width)) + 1
+    sum_h, sum_p, cnt = np.zeros(nb), np.zeros(nb), np.zeros(nb)   # bin sums accumulated unit by unit
+    used = 0
     for _, g in d.groupby("u"):
         if len(g) < min_pixels:
             continue
         if len(g) > max_pixels_per_unit:
             g = g.sample(max_pixels_per_unit, random_state=int(rng.integers(1 << 30)))
+        used += 1
         i, j = np.triu_indices(len(g), 1)
         h = np.hypot(g.x.values[i] - g.x.values[j], g.y.values[i] - g.y.values[j])
         m = (h > 0) & (h <= max_lag)
-        hs.append(h[m])
+        h = h[m]
         if estimator == "demean":
-            ps.append(g.ec.values[i[m]] * g.ec.values[j[m]])
+            p = g.ec.values[i[m]] * g.ec.values[j[m]]
         else:
-            ps.append(0.5 * (g.e.values[i[m]] - g.e.values[j[m]]) ** 2)
-    if not hs:
+            p = 0.5 * (g.e.values[i[m]] - g.e.values[j[m]]) ** 2
+        b = np.minimum(np.floor(h / bin_width).astype(int), nb - 1)
+        sum_h += np.bincount(b, weights=h, minlength=nb)
+        sum_p += np.bincount(b, weights=p, minlength=nb)
+        cnt += np.bincount(b, minlength=nb)
+    if not used:
         raise ValueError("no unit has enough pixels to fit a covariance")
-    h, p = np.concatenate(hs), np.concatenate(ps)
-    b = np.floor(h / bin_width).astype(int)
-    hc, cc = [], []
-    for k in np.unique(b):
-        m = b == k
-        if m.sum() >= min_pairs_per_bin:
-            hc.append(h[m].mean())
-            cc.append(p[m].mean())
-    hc, cc = np.array(hc), np.array(cc)
+    keep = cnt >= min_pairs_per_bin
+    hc, cc = sum_h[keep] / cnt[keep], sum_p[keep] / cnt[keep]
     if len(hc) == 0:
         raise ValueError("no distance bin has enough pixel pairs; lower min_pairs_per_bin or widen bin_width")
     grid = np.geomspace(bin_width / 4, max_lag * 20, 80)
