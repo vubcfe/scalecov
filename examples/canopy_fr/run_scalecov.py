@@ -4,7 +4,8 @@
 
 Nested levels: 10 m pixel < forest compartment < forest. The map was not fitted to these LiDAR data, so its
 errors are out of sample; the map is evaluated as it is, without any model fitting here. Folds hold out whole
-forests (5 folds, balanced by pixels, seeds 0-2 change the assignment of forests to folds).
+forests (5 folds, balanced by pixels, seeds 0-2 change the assignment of forests to folds), and forests are
+the sampling units (``sampling_level="forest"``): every calibration quantile weights the forests equally.
 
 Besides the five constructions of ScaleCov, the map's own per-pixel standard deviation is used as users would
 use it: pixel interval +/- z * sd; for a compartment mean, +/- z * sqrt(mean(sd^2) / N) if pixel errors are
@@ -25,6 +26,7 @@ from scipy.stats import norm
 import scalecov as sc
 
 LEVELS = ["compartment", "forest"]
+ALPHAS = (0.2, 0.1, 0.05, 0.01)
 
 
 def forest_folds(px: pd.DataFrame, k: int, seed: int) -> pd.Series:
@@ -67,8 +69,9 @@ def main():
     tabs = []
     for seed in (0, 1, 2):
         px["fold"] = forest_folds(px, 5, seed)
-        res = sc.cross_calibrate(px, fold="fold", levels=LEVELS, alphas=(a.alpha,), x="x", y="y",
-                                 random_state=seed, covariance_kwargs={"max_lag": 200.0, "bin_width": 10.0})
+        res = sc.cross_calibrate(px, fold="fold", levels=LEVELS, alphas=ALPHAS, x="x", y="y",
+                                 sampling_level="forest", random_state=seed,
+                                 covariance_kwargs={"max_lag": 200.0, "bin_width": 10.0})
         t = sc.summarise(res)
         t["seed"] = seed
         tabs.append(t)

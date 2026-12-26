@@ -28,6 +28,9 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - BARC example: `model.py --fold-level year` (leave-one-year-out) and `prepare.py --min-points` (harvester points per pixel).
 - Documentation: deployment protocol for new maps (what is guaranteed, fixed split versus cross-fold assessment), test inventory.
 - **Warnings**: `SamplingLevelWarning` when coarser levels are given without a sampling level; `CovarianceWarning` when the within-unit covariance is poorly determined (fewer than three distance bins, or a range at the upper end of the search grid).
+- **Offline example** (`examples/offline`): the BARC coverage tables of the paper from residuals stored in the repository (U.S. public domain), checked against reference output by `check.py`.
+- Continuous integration: Linux, macOS and Windows, each with Python 3.9 and the lowest supported numpy, pandas and scipy, and with Python 3.12 and the newest; the offline example is checked on every run.
+- Examples: the BARC and canopy scripts use farms and forests as sampling units, nested calibration residuals (BARC) and the nominal levels 80, 90, 95 and 99 %.
 - Optional constructions (`EXTRA_METHODS`): `nested_re`, nested random effects at every level, estimated by the method of moments; `direct_studentized`, conformal calibration of mean errors divided by the `variogram_re` standard deviation, whose width adapts to unit size and geometry.
 
 ## [0.2.0] - 2026-11-25

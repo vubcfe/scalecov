@@ -44,6 +44,10 @@ Issues = "https://github.com/vubcfe/scalecov/issues"
 [tool.hatch.version]
 path = "src/scalecov/_version.py"
 
+[tool.hatch.build.targets.sdist]
+# the residual file of the offline example (3 MB) stays in the repository, not in the source distribution
+exclude = ["examples/offline/data", "examples/*/data", "examples/*/results"]
+
 [tool.ruff]
 line-length = 110
 target-version = "py39"
