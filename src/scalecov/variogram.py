@@ -4,14 +4,14 @@
 
 The covariance is fitted only to pairs of pixels inside the same unit, with one of two estimators:
 
-``demean`` (default)
+``demean``
     products of residuals centred on their unit means, with the sill fixed to the within-unit residual
     variance. By construction it cannot see an error component shared by all pixels of a unit; that
     component is estimated separately from unit means (see :class:`scalecov.UnitIntervals`). Removing
     unit means also removes the part of a spatial field that varies on scales comparable to the unit:
     when the correlation range is not small relative to the unit size, the fitted range and the
     implied variance of unit means are biased low;
-``semivariogram``
+``semivariogram`` (default since version 0.3)
     half squared differences of residuals of pixel pairs, ``(e_i - e_j)^2 / 2``, with a free sill. An
     error shared by all pixels of a unit cancels in the differences, so no unit mean is removed and the
     demeaning bias does not arise; the sill is extrapolated from lags inside units, so it is uncertain
@@ -48,7 +48,7 @@ class ExpCovariance:
 
 def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = None, bin_width: float | None = None,
                                max_pixels_per_unit: int = 300, min_pixels: int = 30, min_pairs_per_bin: int = 50,
-                               random_state: int = 0, estimator: str = "demean") -> ExpCovariance:
+                               random_state: int = 0, estimator: str = "semivariogram") -> ExpCovariance:
     """Fit an exponential covariance with nugget to pairs of pixels inside the same unit.
 
     Parameters
@@ -65,8 +65,8 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
         Units with fewer pixels are ignored.
     min_pairs_per_bin : int
         Bins with fewer pairs are ignored.
-    estimator : {"demean", "semivariogram"}
-        ``demean``: least squares fit of ``sill * exp(-h / range)`` to binned products of residuals
+    estimator : {"semivariogram", "demean"}
+        Default ``semivariogram``; ``demean`` was the only estimator of version 0.2. ``demean``: least squares fit of ``sill * exp(-h / range)`` to binned products of residuals
         centred on their unit means, with ``nugget + sill`` equal to their variance. ``semivariogram``:
         least squares fit of ``nugget + sill * (1 - exp(-h / range))`` to binned half squared
         differences of residuals, with nugget and sill free and non-negative.

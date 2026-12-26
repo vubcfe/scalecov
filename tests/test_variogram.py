@@ -20,7 +20,7 @@ def test_fit_is_biased_when_range_is_long_relative_to_units():
     # documented limitation: demeaning inside small units shortens the apparent range
     d = nested_field(n_groups=60, units_per_group=2, unit_shape=(12, 12), sigma_group=0.0, sigma_unit=0.0,
                      sigma_spatial=0.8, range_m=60.0, nugget=0.4, random_state=4)
-    c = fit_within_unit_covariance(d.error, d.unit, d.x, d.y)
+    c = fit_within_unit_covariance(d.error, d.unit, d.x, d.y, estimator="demean")
     assert c.range_ < 60.0
     assert c.nugget + c.sill == pytest.approx(d.error.sub(d.groupby("unit").error.transform("mean")).var())
 

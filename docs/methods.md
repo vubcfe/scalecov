@@ -44,8 +44,10 @@ The error of a unit mean is $\bar e_u = A_u^{-1}\sum_{i\in u} w_i e_i$, and its 
 
 **Within-unit covariance.** $C(h) = s\,e^{-h/a}$ for $h>0$, and $C(0) = s + \tau^2$. Two estimators use pairs of pixels in the same unit (`fit_within_unit_covariance(estimator=)`):
 
-- `demean` (default): least squares on binned products of residuals centred on their unit means, with $s + \tau^2$ equal to the within-unit residual variance. Centring removes the part of the field that varies at the scale of the unit, so the range and $V_u$ are biased low when the range is not small relative to the unit;
-- `semivariogram`: least squares of $\tau^2 + s\,(1-e^{-h/a})$ on binned half squared differences $(e_i-e_j)^2/2$, with $\tau^2$ and $s$ free and non-negative. A constant shared by the pixels of a unit cancels in the differences, so nothing is removed, but the sill is extrapolated from lags inside units.
+- `demean` (the estimator of version 0.2): least squares on binned products of residuals centred on their unit means, with $s + \tau^2$ equal to the within-unit residual variance. Centring removes the part of the field that varies at the scale of the unit, so the range and $V_u$ are biased low when the range is not small relative to the unit;
+- `semivariogram` (default): least squares of $\tau^2 + s\,(1-e^{-h/a})$ on binned half squared differences $(e_i-e_j)^2/2$, with $\tau^2$ and $s$ free and non-negative. A constant shared by the pixels of a unit cancels in the differences, so nothing is removed, but the sill is extrapolated from lags inside units.
+
+In simulation the semivariogram estimator cut the median absolute error of $V_u$ from 66–92 % to 6–15 % when the range was at least 60 m (units of 12 × 12 and 24 × 24 pixels of 10 m) and left the coverage of `variogram_re` within 2 points of that obtained by demeaning in every cell; it is therefore the default.
 
 **Variance of a unit mean.** With $W = A_u$,
 
