@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+from decimal import ROUND_HALF_UP, Decimal
 import pathlib
 
 import pandas as pd
@@ -23,8 +24,17 @@ LABELS = {"conformal": "pixel interval", "independent": "(a) independent", "full
 ORDER = ["conformal", "independent", "full", "variogram", "variogram_re", "nested_re", "direct", "direct_studentized"]
 
 
+def fixed(v, dec):
+    """v with dec decimals, rounded half up after removing floating-point noise (12 significant digits), so that exact
+    ties such as 15/16 = 93.75 % print the same whatever the summation order of the installed pandas or NumPy."""
+    v = float(v)
+    if not math.isfinite(v):
+        return f"{v:.{dec}f}"
+    return str(Decimal(f"{v:.12g}").quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP))
+
+
 def pct(x, dec=1):
-    return "--" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{100 * x:.{dec}f}"
+    return "--" if x is None or (isinstance(x, float) and math.isnan(x)) else fixed(100 * x, dec)
 
 
 def write(name, body: str):
@@ -68,7 +78,7 @@ def t_e1():
     rows = rows[:-1]
     write("e1", table("tab:s-e1",
                       r"E1: coverage (\%) of a random pixel of a new unit, range over the 18 cells of each $K$ and "
-                      r"nominal level (unit sizes, within-unit dependence, distributions); 20\,000 repetitions per cell. "
+                      r"nominal level (unit sizes, within-unit dependence, distributions); 20{,}000 repetitions per cell. "
                       r"Upper bound: $1-\alpha+2/(K+1)$, which applies for $\rho<1$ (--: infinite quantile or bound of 100\,\% or more).",
                       "@{}rrlrl@{}", r"Nominal & $K$ & Hierarchical (Eq.~1) & Upper bound & Version 0.2 rule", rows))
 
@@ -115,7 +125,7 @@ def t_e3ii():
         side = size[1:]
         rows.append(f"{rng[1:]} & {side}$\\times${side} & {effects[eff]} & "
                     + " & ".join(pct(v.loc[cl, ("vu_med_abs", e)]) for e in ("demean", "semivariogram")) + " & "
-                    + " & ".join(f"{v.loc[cl, ('unit_var', e)]:.2f}" for e in ("demean", "semivariogram")) + " & "
+                    + " & ".join(f"{fixed(v.loc[cl, ('unit_var', e)], 2)}" for e in ("demean", "semivariogram")) + " & "
                     + " & ".join(pct(c.loc[cl, (m, e)]) for m in ("variogram", "variogram_re")
                                  for e in ("demean", "semivariogram")))
     hdr = (r"& & & \multicolumn{2}{c}{$|$rel.\ error $V_U|$ (\%)} & \multicolumn{2}{c}{$\hat\sigma_u^2$} & "
@@ -156,7 +166,7 @@ def t_e2():
                 cells.append(f"{pct(q.cov_mean.min())}--{pct(q.cov_mean.max())}" if len(q) else "--")
         q = t[(t.run == run) & (t.level == lv) & (t.method == m) & (t.alpha == 0.1)]
         wo = q.width_over_oracle.median()
-        rows.append(f"{lvname} & {mname} & " + " & ".join(cells) + f" & {'--' if pd.isna(wo) else f'{wo:.2f}'}")
+        rows.append(f"{lvname} & {mname} & " + " & ".join(cells) + f" & {'--' if pd.isna(wo) else f'{fixed(wo, 2)}'}")
     hdr = (r"Level & Construction & \multicolumn{2}{c}{80\,\%} & \multicolumn{2}{c}{90\,\%} & "
            r"\multicolumn{2}{c}{95\,\%} & Width/ \\ & & shared & none & shared & none & shared & none & oracle")
     write("e2", table("tab:s-e2",
@@ -206,7 +216,7 @@ def t_barc():
             r = b[(b.level == lv) & (b.method == m) & (b.alpha == 0.2)].coverage
             rng = "--" if r.isna().any() else f"{pct(r.min())}--{pct(r.max())}"
             rows.append(f"{lvname[lv]} & {LABELS[m]} & " + " & ".join(covs)
-                        + f" & {'inf' if pd.isna(w) else f'{w:.2f}'} & {'inf' if pd.isna(sc_) else f'{sc_:.2f}'} & {rng}")
+                        + f" & {'inf' if pd.isna(w) else f'{fixed(w, 2)}'} & {'inf' if pd.isna(sc_) else f'{fixed(sc_, 2)}'} & {rng}")
         n = s0[(s0.level == "record") & (s0.alpha == 0.2)].n_units.iloc[0]
         hdr = (r"Level & Construction & 80\,\% & 90\,\% & 95\,\% & 99\,\% & Width & IS & Seeds 0--2 \\ "
                r"& & \multicolumn{4}{c}{coverage (\%), seed 0} & \multicolumn{2}{c}{80\,\%, t\,ha$^{-1}$} & 80\,\% (\%)")
@@ -226,7 +236,7 @@ def farm_name(f):
 
 
 def signed(x, dec=2):
-    v = f"{x:.{dec}f}"
+    v = fixed(x, dec)
     return "$-$" + v[1:] if v.startswith("-") else v
 
 
@@ -278,20 +288,22 @@ def t_barc_farm():
     f = f[(f.config == "farm_s0") & (f.scheme == "nested") & (f.sampling == "farm") & (f.alpha == 0.2)]
     rows = []
     for crop in ("CORN", "SOYBEAN"):
-        rows.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{{crop.capitalize()}}}}}")
+        rows.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\emph{{{crop.capitalize()}}}}}")
         q = f[f.crop == crop]
         for farm in sorted(q.farm.unique()):
             g = q[q.farm == farm].set_index("method")
             e = g.loc["direct"]
-            rows.append(rf"\quad {farm_name(farm)} & {int(e.n_records)} & {signed(e.mean_error)} & {e.sd_error:.2f} & "
-                        rf"{pct(g.loc['pixel'].coverage)} & {pct(e.coverage)}")
-    hdr = (r"Held-out farm & Field-seasons & Mean error & SD & \multicolumn{2}{c}{Coverage at 80\,\% (\%)} \\ "
-           r"& & \multicolumn{2}{c}{of field-season means (t\,ha$^{-1}$)} & pixels & (e)")
+            rows.append(rf"\quad {farm_name(farm)} & {int(e.n_records)} & {signed(e.mean_error)} & {fixed(e.sd_error, 2)} & "
+                        rf"{pct(g.loc['pixel'].coverage)} & {pct(e.coverage)} & "
+                        rf"{fixed(2 * g.loc['pixel'].width, 2)} & {fixed(2 * e.width, 2)}")
+    hdr = (r"Held-out farm & Field-seasons & Mean error & SD & \multicolumn{2}{c}{Coverage at 80\,\% (\%)} "
+           r"& \multicolumn{2}{c}{Width at 80\,\% (t\,ha$^{-1}$)} \\ "
+           r"& & \multicolumn{2}{c}{of field-season means (t\,ha$^{-1}$)} & pixels & (e) & pixels & (e)")
     write("barc_farm", table("tab:s-barc-farm",
           r"BARC: results for each farm when it is held out (five folds of whole farms, farms as sampling units, "
           r"nested calibration residuals, seed 0). Mean and SD of the field-season mean errors; coverage of the "
           r"pixel interval and of the direct interval (e) for field-season means at 80\,\%, the only level at which "
-          r"they are finite.", "@{}lrrrrr@{}", hdr, rows))
+          r"they are finite, and their mean full widths.", "@{}lrrrrrrr@{}", hdr, rows))
 
 
 
@@ -321,7 +333,7 @@ def t_canopy():
         b = f"{pct(r90.boot_lo)}--{pct(r90.boot_hi)}" if not pd.isna(r90.boot_lo) else "--"
         rng = c[(c.level == lv) & (c.method == m) & (c.alpha == 0.1)].coverage
         rows.append(f"{lv.capitalize()} & {LABELS[m]} & " + " & ".join(cells)
-                    + f" & {b} & {pct(rng.min())}--{pct(rng.max())} & {r90.mean_width:.2f} & {r90.interval_score:.2f}")
+                    + f" & {b} & {pct(rng.min())}--{pct(rng.max())} & {fixed(r90.mean_width, 2)} & {fixed(r90.interval_score, 2)}")
     hdr = (r"Level & Construction & 80\,\% & 90\,\% & 95\,\% & 99\,\% & Bootstrap & Seeds 0--2 & Width & IS \\ "
            r"& & \multicolumn{4}{c}{coverage (\%), seed 0} & \multicolumn{2}{c}{90\,\% (\%)} & \multicolumn{2}{c}{90\,\%, m}")
     write("canopy", table("tab:s-canopy",
@@ -397,7 +409,7 @@ def t_canopy_sd():
             cells = ["inf" if q.loc[a].n_infinite == q.loc[a].n_units else pct(q.loc[a].coverage)
                      for a in (0.2, 0.1, 0.05, 0.01)]
             r = q.loc[0.1]
-            w = "inf" if r.n_infinite == r.n_units else f"{r.mean_width:.2f} & {r.interval_score:.2f}"
+            w = "inf" if r.n_infinite == r.n_units else f"{fixed(r.mean_width, 2)} & {fixed(r.interval_score, 2)}"
             rows.append(f"{lab[m]} & {lv} & " + " & ".join(cells) + f" & {w}")
     hdr = (r"Use of the map's SD & Level & 80\,\% & 90\,\% & 95\,\% & 99\,\% & Width & IS \\ "
            r"& & \multicolumn{4}{c}{coverage (\%)} & \multicolumn{2}{c}{90\,\%, m}")
@@ -430,7 +442,7 @@ def t_canopy_cond():
             e2 = q[(q.group == g) & (q.method == "direct_studentized")].iloc[0]
             gl = {"R_A": "Oise", "R_B": "Pas-de-Calais", "R_C": "Aisne, Nord, Somme"}.get(g.split(" (")[0], g)
             rows.append(f"{name if i == 0 else ''} & {gl} & {int(e.n_units)} & {pct(e.coverage)} & "
-                        f"{2 * e.mean_width:.2f} & {pct(e2.coverage)} & {2 * e2.mean_width:.2f}")
+                        f"{fixed(2 * e.mean_width, 2)} & {pct(e2.coverage)} & {fixed(2 * e2.mean_width, 2)}")
     hdr = r"Subset & Group & Compartments & \multicolumn{2}{c}{(e)} & \multicolumn{2}{c}{(e2)} \\ & & & cov.\ (\%) & width (m) & cov.\ (\%) & width (m)"
     write("canopy_cond", table("tab:s-canopy-cond",
           r"Canopy height map: coverage and mean full width of 90\,\% intervals for compartment means by subset "
@@ -450,6 +462,59 @@ def t_pending():
 
 
 
+def t_e7():
+    f = RES / "e7_compare" / "comparison.csv"
+    if not f.exists():
+        return missing("e7", "E7")
+    c = pd.read_csv(f)
+    lv = {"pixel": "Pixel", "record": "Field-season", "farm_year": "Farm-year"}
+    mt = {"pixel": "pixel interval", "independent": "(a) independent", "variogram": "(c) variogram",
+          "direct": "(e) direct"}
+    rows, last = [], None
+    for crop in ("CORN", "SOYBEAN"):
+        for level in ("pixel", "record", "farm_year"):
+            for m in ("pixel", "independent", "variogram", "direct"):
+                q = c[(c.crop == crop) & (c.level == level) & (c.method == m)]
+                if q.empty:
+                    continue
+                r = q.iloc[0]
+                if last is not None and crop != last:
+                    rows.append(r"\addlinespace")
+                last = crop
+                rows.append(f"{crop.capitalize()} & {lv[level]} & {mt[m]} & {pct(r.coverage_mapie_gstat)} & "
+                            f"{pct(r.coverage_scalecov)} & {fixed(r.mean_half_width_mapie_gstat, 3)} & "
+                            f"{fixed(r.mean_half_width_scalecov, 3)} & {fixed(r.half_width_ratio, 2)}")
+    hdr = (r"& & & \multicolumn{2}{c}{Coverage (\%)} & \multicolumn{2}{c}{Mean half-width (t\,ha$^{-1}$)} & \\"
+           r" \cmidrule(lr){4-5}\cmidrule(lr){6-7}" "\n"
+           r"Crop & Level & Construction & hand-made & ScaleCov & hand-made & ScaleCov & Ratio")
+    write("e7", table("tab:s-e7",
+                      r"E7: the BARC analysis written with MAPIE, pandas and gstat (hand-made) and with ScaleCov, "
+                      r"at 90\,\%, five farm folds, nested calibration residuals, seed 0, every unit taken as "
+                      r"independent. Ratio: ScaleCov half-width over hand-made half-width.",
+                      "@{}lllrrrrr@{}", hdr, rows, size=r"\scriptsize", sep="4pt"))
+
+
+def t_bench():
+    f = RES / "e8_benchmark" / "benchmark.csv"
+    if not f.exists():
+        return missing("bench", "E8")
+    b = pd.read_csv(f)
+    names = {"pixels": "Pixels", "budget": "Pair budget", "levels": "Levels", "folds": "Folds"}
+    rows, last = [], None
+    for _, r in b.iterrows():
+        if last is not None and r.set != last:
+            rows.append(r"\addlinespace")
+        last = r.set
+        rows.append(f"{names[r.set]} & {int(r.n_pixels_actual):,} & {int(r.side)}$\\times${int(r.side)} & "
+                    f"{int(r.levels)} & {int(r.folds)} & {int(r.budget):,} & {fixed(r.seconds_median, 1)} & "
+                    f"{fixed(r.peak_rss_mb / 1024, 2)}".replace(",", "{,}"))
+    hdr = r"Varied & Pixels & Unit & Levels & Folds & Pair budget & Time (s) & Peak memory (GB)"
+    write("bench", table("tab:s-bench",
+                         r"E8: wall time (median of three runs, fresh process each) and peak resident memory of "
+                         r"\code{cross\_calibrate} followed by \code{summarise}: all seven constructions, $\alpha$ = "
+                         r"0.2, 0.1 and 0.05, the top level as sampling level, 2000 bootstrap resamples.",
+                         "@{}lrrrrrrr@{}", hdr, rows, size=r"\footnotesize", sep="4pt"))
+
 def t_kappa():
     cs, bs = RES / "e6_kappa" / "canopy_summary.csv", RES / "e6_kappa" / "barc_summary.csv"
     if not (cs.exists() and bs.exists()):
@@ -461,10 +526,10 @@ def t_kappa():
     for d, src in ((c, "the other regions"), (b, "the other crop")):
         for tg, g in d.groupby("target", sort=True):
             s0 = g[g.seed == 0].iloc[0]
-            boot = (f"{s0.kappa_boot_lo:.2f}--{s0.kappa_boot_hi:.2f} & {pct(s0.coverage_at_kappa_lo)}--"
+            boot = (f"{fixed(s0.kappa_boot_lo, 2)}--{fixed(s0.kappa_boot_hi, 2)} & {pct(s0.coverage_at_kappa_lo)}--"
                     f"{pct(s0.coverage_at_kappa_hi)}") if "kappa_boot_lo" in g and not pd.isna(s0.get("kappa_boot_lo")) \
                 else "-- & --"
-            rows.append(f"{names[tg]} & {src} & {g.kappa_source.mean():.2f} & {g.kappa_target_dense.mean():.2f} & "
+            rows.append(f"{names[tg]} & {src} & {fixed(g.kappa_source.mean(), 2)} & {fixed(g.kappa_target_dense.mean(), 2)} & "
                         f"{pct(g.coverage_borrowed.mean())} ({pct(g.coverage_borrowed.min())}--{pct(g.coverage_borrowed.max())}) & "
                         f"{pct(g.coverage_dense.mean())} ({pct(g.coverage_dense.min())}--{pct(g.coverage_dense.max())}) & {boot}")
     hdr = (r"Target & $\kappa$ from & $\kappa$ & $\kappa$ of target & \multicolumn{2}{c}{Pixel coverage at 90\,\% (\%)} "
@@ -479,7 +544,7 @@ def t_kappa():
           size=r"\scriptsize", sep="3pt"))
 
 
-STEPS = [t_pending, t_e1, t_e2, t_e3i, t_e3ii, t_barc, t_barc_sens, t_barc_farm, t_canopy, t_canopy_h5, t_canopy_sd, t_canopy_cond, t_kappa]
+STEPS = [t_pending, t_e1, t_e2, t_e3i, t_e3ii, t_barc, t_barc_sens, t_barc_farm, t_canopy, t_canopy_h5, t_canopy_sd, t_canopy_cond, t_kappa, t_e7, t_bench]
 
 if __name__ == "__main__":
     for s in STEPS:

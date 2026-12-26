@@ -1,0 +1,1 @@
+{"n_tests": 91, "package_commit": "36eba02", "command": "pytest --collect-only -q", "date": "2026-12-26"}

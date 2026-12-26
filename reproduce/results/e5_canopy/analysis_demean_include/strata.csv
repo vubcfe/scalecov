@@ -1,80 +1,80 @@
 seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdict
-0,0.01,2021-2022,compartment,direct,0.0,120,8,,,not assessed (no finite intervals)
-0,0.01,2021-2022,compartment,direct_studentized,0.0,120,8,,,not assessed (no finite intervals)
-0,0.01,2021-2022,compartment,full,0.0,120,8,,,not assessed (no finite intervals)
-0,0.01,2021-2022,compartment,independent,0.0,120,8,,,not assessed (no finite intervals)
-0,0.01,2021-2022,compartment,nested_re,0.9916666666666665,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.01,2021-2022,compartment,direct,,120,8,,,not assessed (no finite intervals)
+0,0.01,2021-2022,compartment,direct_studentized,,120,8,,,not assessed (no finite intervals)
+0,0.01,2021-2022,compartment,full,,120,8,,,not assessed (no finite intervals)
+0,0.01,2021-2022,compartment,independent,,120,8,,,not assessed (no finite intervals)
+0,0.01,2021-2022,compartment,nested_re,0.9916666666666664,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.01,2021-2022,compartment,variogram,0.5916666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.01,2021-2022,compartment,variogram_re,0.9916666666666665,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.01,2021-2022,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-0,0.01,2023,compartment,direct,0.0,410,28,,,not assessed (no finite intervals)
-0,0.01,2023,compartment,direct_studentized,0.0,410,28,,,not assessed (no finite intervals)
-0,0.01,2023,compartment,full,0.0,410,28,,,not assessed (no finite intervals)
-0,0.01,2023,compartment,independent,0.0,410,28,,,not assessed (no finite intervals)
-0,0.01,2023,compartment,nested_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761905,no departure detected
+0,0.01,2021-2022,compartment,variogram_re,0.9916666666666664,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.01,2021-2022,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+0,0.01,2023,compartment,direct,,410,28,,,not assessed (no finite intervals)
+0,0.01,2023,compartment,direct_studentized,,410,28,,,not assessed (no finite intervals)
+0,0.01,2023,compartment,full,,410,28,,,not assessed (no finite intervals)
+0,0.01,2023,compartment,independent,,410,28,,,not assessed (no finite intervals)
+0,0.01,2023,compartment,nested_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761904,no departure detected
 0,0.01,2023,compartment,variogram,0.5001962323390894,410,28,0.4045640371533229,0.6022115384615385,under-coverage detected
-0,0.01,2023,compartment,variogram_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761905,no departure detected
-0,0.01,2023,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-0,0.01,2024-2025,compartment,direct,0.0,178,13,,,not assessed (no finite intervals)
-0,0.01,2024-2025,compartment,direct_studentized,0.0,178,13,,,not assessed (no finite intervals)
-0,0.01,2024-2025,compartment,full,0.0,178,13,,,not assessed (no finite intervals)
-0,0.01,2024-2025,compartment,independent,0.0,178,13,,,not assessed (no finite intervals)
-0,0.01,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
+0,0.01,2023,compartment,variogram_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761904,no departure detected
+0,0.01,2023,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+0,0.01,2024-2025,compartment,direct,,178,13,,,not assessed (no finite intervals)
+0,0.01,2024-2025,compartment,direct_studentized,,178,13,,,not assessed (no finite intervals)
+0,0.01,2024-2025,compartment,full,,178,13,,,not assessed (no finite intervals)
+0,0.01,2024-2025,compartment,independent,,178,13,,,not assessed (no finite intervals)
+0,0.01,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
 0,0.01,2024-2025,compartment,variogram,0.5788211788211788,178,13,0.4508158508158508,0.7078404928404928,under-coverage detected
-0,0.01,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
-0,0.01,2024-2025,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-0,0.05,2021-2022,compartment,direct,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,compartment,direct_studentized,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,compartment,full,0.9999999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,compartment,independent,0.13333333333333336,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,compartment,nested_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.01,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
+0,0.01,2024-2025,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+0,0.05,2021-2022,compartment,direct,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,compartment,direct_studentized,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,compartment,full,1.0,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,compartment,independent,0.1333333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,compartment,nested_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.05,2021-2022,compartment,variogram,0.5,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,compartment,variogram_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2021-2022,pixel,pixel,0.9782005242850211,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2023,compartment,direct,0.9666666666666666,410,28,0.9452380952380953,0.9857142857142858,no departure detected
-0,0.05,2023,compartment,direct_studentized,0.9666666666666666,410,28,0.9452380952380953,0.9857142857142858,no departure detected
-0,0.05,2023,compartment,full,0.9880952380952379,410,28,0.9761904761904763,0.9976190476190476,over-coverage detected
-0,0.05,2023,compartment,independent,0.07396323914181055,410,28,0.045238095238095244,0.10813244047619047,under-coverage detected
-0,0.05,2023,compartment,nested_re,0.9476190476190474,410,28,0.9142857142857144,0.9738095238095239,no departure detected
-0,0.05,2023,compartment,variogram,0.3950941915227629,410,28,0.3047583071690214,0.49132653061224485,under-coverage detected
-0,0.05,2023,compartment,variogram_re,0.9476190476190474,410,28,0.9142857142857144,0.9738095238095239,no departure detected
-0,0.05,2023,pixel,pixel,0.9733353564951672,410,28,0.9624823616980993,0.9825434066542893,over-coverage detected
-0,0.05,2024-2025,compartment,direct,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.05,2024-2025,compartment,direct_studentized,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.05,2024-2025,compartment,full,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.05,2024-2025,compartment,independent,0.09573759573759573,178,13,0.05164835164835165,0.14899350649350646,under-coverage detected
-0,0.05,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.05,2024-2025,compartment,variogram,0.45827505827505827,178,13,0.33153513153513153,0.5934065934065933,under-coverage detected
-0,0.05,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.05,2024-2025,pixel,pixel,0.9768130100057795,178,13,0.9663815756755785,0.9859814731811816,over-coverage detected
-0,0.1,2021-2022,compartment,direct,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2021-2022,compartment,direct_studentized,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,compartment,variogram_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2021-2022,pixel,pixel,0.9782005242850212,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.05,2023,compartment,direct,0.9666666666666666,410,28,0.9452380952380952,0.9857142857142858,no departure detected
+0,0.05,2023,compartment,direct_studentized,0.9666666666666666,410,28,0.9452380952380952,0.9857142857142858,no departure detected
+0,0.05,2023,compartment,full,0.988095238095238,410,28,0.9761904761904764,0.9976190476190476,over-coverage detected
+0,0.05,2023,compartment,independent,0.0739632391418105,410,28,0.0452380952380952,0.1081324404761904,under-coverage detected
+0,0.05,2023,compartment,nested_re,0.9476190476190474,410,28,0.9142857142857144,0.973809523809524,no departure detected
+0,0.05,2023,compartment,variogram,0.3950941915227629,410,28,0.3047583071690214,0.4913265306122448,under-coverage detected
+0,0.05,2023,compartment,variogram_re,0.9476190476190474,410,28,0.9142857142857144,0.973809523809524,no departure detected
+0,0.05,2023,pixel,pixel,0.9733353564951672,410,28,0.9624823616980992,0.9825434066542892,over-coverage detected
+0,0.05,2024-2025,compartment,direct,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.05,2024-2025,compartment,direct_studentized,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.05,2024-2025,compartment,full,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.05,2024-2025,compartment,independent,0.0957375957375957,178,13,0.0516483516483516,0.1489935064935064,under-coverage detected
+0,0.05,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.05,2024-2025,compartment,variogram,0.4582750582750582,178,13,0.3315351315351315,0.5934065934065933,under-coverage detected
+0,0.05,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.05,2024-2025,pixel,pixel,0.9768130100057796,178,13,0.9663815756755784,0.9859814731811816,over-coverage detected
+0,0.1,2021-2022,compartment,direct,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.1,2021-2022,compartment,direct_studentized,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.1,2021-2022,compartment,full,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2021-2022,compartment,independent,0.08333333333333334,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2021-2022,compartment,nested_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2021-2022,compartment,variogram,0.44166666666666665,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2021-2022,compartment,variogram_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.1,2021-2022,compartment,independent,0.0833333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.1,2021-2022,compartment,nested_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.1,2021-2022,compartment,variogram,0.4416666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.1,2021-2022,compartment,variogram_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.1,2021-2022,pixel,pixel,0.9253127992022832,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2023,compartment,direct,0.8945054945054942,410,28,0.8285714285714285,0.9476190476190477,no departure detected
-0,0.1,2023,compartment,direct_studentized,0.8945054945054942,410,28,0.8285714285714285,0.9476190476190477,no departure detected
-0,0.1,2023,compartment,full,0.9738095238095237,410,28,0.9571428571428572,0.9880952380952381,over-coverage detected
-0,0.1,2023,compartment,independent,0.059975143903715326,410,28,0.0336996336996337,0.08936862244897957,under-coverage detected
-0,0.1,2023,compartment,nested_re,0.8948717948717947,410,28,0.830952380952381,0.9472527472527473,no departure detected
-0,0.1,2023,compartment,variogram,0.32379317111459965,410,28,0.24217670722135012,0.4101696592098377,under-coverage detected
-0,0.1,2023,compartment,variogram_re,0.8948717948717947,410,28,0.830952380952381,0.9472527472527473,no departure detected
-0,0.1,2023,pixel,pixel,0.9135194678827064,410,28,0.8910136051199038,0.9344968193590455,no departure detected
-0,0.1,2024-2025,compartment,direct,0.9637362637362636,178,13,0.9274633699633701,0.9945054945054945,over-coverage detected
-0,0.1,2024-2025,compartment,direct_studentized,0.9688644688644688,178,13,0.9380952380952382,0.9945054945054945,over-coverage detected
-0,0.1,2024-2025,compartment,full,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-0,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.04138278388278388,0.08724608724608725,under-coverage detected
-0,0.1,2024-2025,compartment,nested_re,0.9534798534798534,178,13,0.9172161172161174,0.9842490842490843,over-coverage detected
+0,0.1,2023,compartment,direct,0.8945054945054942,410,28,0.8285714285714285,0.9476190476190476,no departure detected
+0,0.1,2023,compartment,direct_studentized,0.8945054945054942,410,28,0.8285714285714285,0.9476190476190476,no departure detected
+0,0.1,2023,compartment,full,0.9738095238095236,410,28,0.9571428571428572,0.988095238095238,over-coverage detected
+0,0.1,2023,compartment,independent,0.0599751439037153,410,28,0.0336996336996337,0.0893686224489795,under-coverage detected
+0,0.1,2023,compartment,nested_re,0.8948717948717947,410,28,0.830952380952381,0.9472527472527472,no departure detected
+0,0.1,2023,compartment,variogram,0.3237931711145996,410,28,0.2421767072213501,0.4101696592098377,under-coverage detected
+0,0.1,2023,compartment,variogram_re,0.8948717948717947,410,28,0.830952380952381,0.9472527472527472,no departure detected
+0,0.1,2023,pixel,pixel,0.9135194678827064,410,28,0.8910136051199038,0.9344968193590456,no departure detected
+0,0.1,2024-2025,compartment,direct,0.9637362637362636,178,13,0.92746336996337,0.9945054945054944,over-coverage detected
+0,0.1,2024-2025,compartment,direct_studentized,0.9688644688644688,178,13,0.9380952380952382,0.9945054945054944,over-coverage detected
+0,0.1,2024-2025,compartment,full,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+0,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.0413827838827838,0.0872460872460872,under-coverage detected
+0,0.1,2024-2025,compartment,nested_re,0.9534798534798534,178,13,0.9172161172161174,0.9842490842490844,over-coverage detected
 0,0.1,2024-2025,compartment,variogram,0.406993006993007,178,13,0.2825158175158175,0.5487179487179487,under-coverage detected
-0,0.1,2024-2025,compartment,variogram_re,0.9534798534798534,178,13,0.9172161172161174,0.9842490842490843,over-coverage detected
-0,0.1,2024-2025,pixel,pixel,0.9433822118737147,178,13,0.9268831217259378,0.957918958882179,over-coverage detected
+0,0.1,2024-2025,compartment,variogram_re,0.9534798534798534,178,13,0.9172161172161174,0.9842490842490844,over-coverage detected
+0,0.1,2024-2025,pixel,pixel,0.9433822118737148,178,13,0.9268831217259378,0.957918958882179,over-coverage detected
 0,0.2,2021-2022,compartment,direct,0.8749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,compartment,direct_studentized,0.8666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,compartment,full,0.9666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.2,2021-2022,compartment,independent,0.06666666666666668,120,8,,,not assessed (fewer sampling units than min_clusters)
+0,0.2,2021-2022,compartment,independent,0.0666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,compartment,nested_re,0.8833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,compartment,variogram,0.3333333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,compartment,variogram_re,0.8833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
@@ -82,210 +82,210 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 0,0.2,2023,compartment,direct,0.7815018315018314,410,28,0.7095238095238098,0.8481822344322346,no departure detected
 0,0.2,2023,compartment,direct_studentized,0.779120879120879,410,28,0.7082280219780219,0.8457875457875458,no departure detected
 0,0.2,2023,compartment,full,0.9115384615384614,410,28,0.8571428571428571,0.9564102564102565,over-coverage detected
-0,0.2,2023,compartment,independent,0.05266221873364729,410,28,0.02893772893772894,0.07924597723704867,under-coverage detected
+0,0.2,2023,compartment,independent,0.0526622187336472,410,28,0.0289377289377289,0.0792459772370486,under-coverage detected
 0,0.2,2023,compartment,nested_re,0.8032967032967032,410,28,0.7375457875457877,0.8642857142857144,no departure detected
-0,0.2,2023,compartment,variogram,0.25708398744113026,410,28,0.19047619047619052,0.3278082482993196,under-coverage detected
+0,0.2,2023,compartment,variogram,0.2570839874411302,410,28,0.1904761904761905,0.3278082482993196,under-coverage detected
 0,0.2,2023,compartment,variogram_re,0.8032967032967032,410,28,0.7375457875457877,0.8642857142857144,no departure detected
 0,0.2,2023,pixel,pixel,0.7965165345575362,410,28,0.7540819682176155,0.8371837534463509,no departure detected
-0,0.2,2024-2025,compartment,direct,0.8471195471195472,178,13,0.77018648018648,0.9145371295371295,no departure detected
-0,0.2,2024-2025,compartment,direct_studentized,0.8471195471195472,178,13,0.77018648018648,0.9145371295371295,no departure detected
-0,0.2,2024-2025,compartment,full,0.9688644688644688,178,13,0.9380952380952382,0.9945054945054945,over-coverage detected
-0,0.2,2024-2025,compartment,independent,0.04362304362304362,178,13,0.020512820512820513,0.06747585747585742,under-coverage detected
+0,0.2,2024-2025,compartment,direct,0.8471195471195472,178,13,0.77018648018648,0.9145371295371296,no departure detected
+0,0.2,2024-2025,compartment,direct_studentized,0.8471195471195472,178,13,0.77018648018648,0.9145371295371296,no departure detected
+0,0.2,2024-2025,compartment,full,0.9688644688644688,178,13,0.9380952380952382,0.9945054945054944,over-coverage detected
+0,0.2,2024-2025,compartment,independent,0.0436230436230436,178,13,0.0205128205128205,0.0674758574758574,under-coverage detected
 0,0.2,2024-2025,compartment,nested_re,0.8727605727605727,178,13,0.7960522810522812,0.9366391941391942,no departure detected
 0,0.2,2024-2025,compartment,variogram,0.3256077256077256,178,13,0.2154412254412254,0.4455661005661005,under-coverage detected
 0,0.2,2024-2025,compartment,variogram_re,0.8727605727605727,178,13,0.7960522810522812,0.9366391941391942,no departure detected
 0,0.2,2024-2025,pixel,pixel,0.8609322865341622,178,13,0.8277235906608125,0.8916499741026265,over-coverage detected
-1,0.01,2021-2022,compartment,direct,0.0,120,8,,,not assessed (no finite intervals)
-1,0.01,2021-2022,compartment,direct_studentized,0.0,120,8,,,not assessed (no finite intervals)
-1,0.01,2021-2022,compartment,full,0.0,120,8,,,not assessed (no finite intervals)
-1,0.01,2021-2022,compartment,independent,0.0,120,8,,,not assessed (no finite intervals)
+1,0.01,2021-2022,compartment,direct,,120,8,,,not assessed (no finite intervals)
+1,0.01,2021-2022,compartment,direct_studentized,,120,8,,,not assessed (no finite intervals)
+1,0.01,2021-2022,compartment,full,,120,8,,,not assessed (no finite intervals)
+1,0.01,2021-2022,compartment,independent,,120,8,,,not assessed (no finite intervals)
 1,0.01,2021-2022,compartment,nested_re,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.01,2021-2022,compartment,variogram,0.6166666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.01,2021-2022,compartment,variogram_re,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.01,2021-2022,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-1,0.01,2023,compartment,direct,0.0,410,28,,,not assessed (no finite intervals)
-1,0.01,2023,compartment,direct_studentized,0.0,410,28,,,not assessed (no finite intervals)
-1,0.01,2023,compartment,full,0.0,410,28,,,not assessed (no finite intervals)
-1,0.01,2023,compartment,independent,0.0,410,28,,,not assessed (no finite intervals)
-1,0.01,2023,compartment,nested_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761905,no departure detected
+1,0.01,2021-2022,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+1,0.01,2023,compartment,direct,,410,28,,,not assessed (no finite intervals)
+1,0.01,2023,compartment,direct_studentized,,410,28,,,not assessed (no finite intervals)
+1,0.01,2023,compartment,full,,410,28,,,not assessed (no finite intervals)
+1,0.01,2023,compartment,independent,,410,28,,,not assessed (no finite intervals)
+1,0.01,2023,compartment,nested_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761904,no departure detected
 1,0.01,2023,compartment,variogram,0.5025771847200419,410,28,0.3977874803767662,0.5998596938775509,under-coverage detected
-1,0.01,2023,compartment,variogram_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761905,no departure detected
-1,0.01,2023,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-1,0.01,2024-2025,compartment,direct,0.0,178,13,,,not assessed (no finite intervals)
-1,0.01,2024-2025,compartment,direct_studentized,0.0,178,13,,,not assessed (no finite intervals)
-1,0.01,2024-2025,compartment,full,0.0,178,13,,,not assessed (no finite intervals)
-1,0.01,2024-2025,compartment,independent,0.0,178,13,,,not assessed (no finite intervals)
-1,0.01,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
+1,0.01,2023,compartment,variogram_re,0.9785714285714284,410,28,0.961904761904762,0.9904761904761904,no departure detected
+1,0.01,2023,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+1,0.01,2024-2025,compartment,direct,,178,13,,,not assessed (no finite intervals)
+1,0.01,2024-2025,compartment,direct_studentized,,178,13,,,not assessed (no finite intervals)
+1,0.01,2024-2025,compartment,full,,178,13,,,not assessed (no finite intervals)
+1,0.01,2024-2025,compartment,independent,,178,13,,,not assessed (no finite intervals)
+1,0.01,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
 1,0.01,2024-2025,compartment,variogram,0.589077589077589,178,13,0.4615917415917416,0.7238278388278387,under-coverage detected
-1,0.01,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
-1,0.01,2024-2025,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-1,0.05,2021-2022,compartment,direct,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2021-2022,compartment,direct_studentized,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2021-2022,compartment,full,0.9999999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.01,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
+1,0.01,2024-2025,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+1,0.05,2021-2022,compartment,direct,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.05,2021-2022,compartment,direct_studentized,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.05,2021-2022,compartment,full,1.0,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.05,2021-2022,compartment,independent,0.125,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2021-2022,compartment,nested_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.05,2021-2022,compartment,nested_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.05,2021-2022,compartment,variogram,0.5,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2021-2022,compartment,variogram_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.05,2021-2022,compartment,variogram_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.05,2021-2022,pixel,pixel,0.9784145140831226,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2023,compartment,direct,0.9738095238095237,410,28,0.9547619047619048,0.9880952380952381,over-coverage detected
-1,0.05,2023,compartment,direct_studentized,0.9738095238095237,410,28,0.9547619047619048,0.9880952380952381,over-coverage detected
-1,0.05,2023,compartment,full,0.9880952380952379,410,28,0.9738095238095239,0.9976190476190476,over-coverage detected
-1,0.05,2023,compartment,independent,0.07396323914181055,410,28,0.04322344322344323,0.10978806907378331,under-coverage detected
-1,0.05,2023,compartment,nested_re,0.9476190476190474,410,28,0.911904761904762,0.9761904761904763,no departure detected
+1,0.05,2023,compartment,direct,0.9738095238095236,410,28,0.9547619047619048,0.988095238095238,over-coverage detected
+1,0.05,2023,compartment,direct_studentized,0.9738095238095236,410,28,0.9547619047619048,0.988095238095238,over-coverage detected
+1,0.05,2023,compartment,full,0.988095238095238,410,28,0.973809523809524,0.9976190476190476,over-coverage detected
+1,0.05,2023,compartment,independent,0.0739632391418105,410,28,0.0432234432234432,0.1097880690737833,under-coverage detected
+1,0.05,2023,compartment,nested_re,0.9476190476190474,410,28,0.911904761904762,0.9761904761904764,no departure detected
 1,0.05,2023,compartment,variogram,0.3950941915227629,410,28,0.297985347985348,0.4903358843537415,under-coverage detected
-1,0.05,2023,compartment,variogram_re,0.9476190476190474,410,28,0.911904761904762,0.9761904761904763,no departure detected
+1,0.05,2023,compartment,variogram_re,0.9476190476190474,410,28,0.911904761904762,0.9761904761904764,no departure detected
 1,0.05,2023,pixel,pixel,0.9727943317216756,410,28,0.9616827096740816,0.9822741295854646,over-coverage detected
-1,0.05,2024-2025,compartment,direct,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.05,2024-2025,compartment,direct_studentized,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.05,2024-2025,compartment,full,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.05,2024-2025,compartment,independent,0.09573759573759574,178,13,0.0476098901098901,0.15558108558108558,under-coverage detected
-1,0.05,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.05,2024-2025,compartment,variogram,0.46853146853146854,178,13,0.3451215451215451,0.6092091242091241,under-coverage detected
-1,0.05,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.05,2024-2025,pixel,pixel,0.9769728585278349,178,13,0.9677657347268612,0.9856257419243238,over-coverage detected
-1,0.1,2021-2022,compartment,direct,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2021-2022,compartment,direct_studentized,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.05,2024-2025,compartment,direct,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.05,2024-2025,compartment,direct_studentized,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.05,2024-2025,compartment,full,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.05,2024-2025,compartment,independent,0.0957375957375957,178,13,0.0476098901098901,0.1555810855810855,under-coverage detected
+1,0.05,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.05,2024-2025,compartment,variogram,0.4685314685314685,178,13,0.3451215451215451,0.6092091242091241,under-coverage detected
+1,0.05,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.05,2024-2025,pixel,pixel,0.9769728585278348,178,13,0.9677657347268612,0.9856257419243238,over-coverage detected
+1,0.1,2021-2022,compartment,direct,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.1,2021-2022,compartment,direct_studentized,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,2021-2022,compartment,full,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2021-2022,compartment,independent,0.08333333333333334,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2021-2022,compartment,nested_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2021-2022,compartment,variogram,0.44166666666666665,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2021-2022,compartment,variogram_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.1,2021-2022,compartment,independent,0.0833333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.1,2021-2022,compartment,nested_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.1,2021-2022,compartment,variogram,0.4416666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.1,2021-2022,compartment,variogram_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,2021-2022,pixel,pixel,0.9251571503476574,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,2023,compartment,direct,0.89010989010989,410,28,0.8258150183150182,0.9425,no departure detected
 1,0.1,2023,compartment,direct_studentized,0.8924908424908423,410,28,0.8278388278388279,0.9452380952380952,no departure detected
-1,0.1,2023,compartment,full,0.9738095238095237,410,28,0.9547619047619048,0.9880952380952381,over-coverage detected
-1,0.1,2023,compartment,independent,0.059975143903715326,410,28,0.0336996336996337,0.09102531397174247,under-coverage detected
-1,0.1,2023,compartment,nested_re,0.8996336996336995,410,28,0.8353479853479854,0.9500000000000001,no departure detected
-1,0.1,2023,compartment,variogram,0.3309360282574568,410,28,0.24322344322344322,0.4204183836996337,under-coverage detected
-1,0.1,2023,compartment,variogram_re,0.8996336996336995,410,28,0.8353479853479854,0.9500000000000001,no departure detected
+1,0.1,2023,compartment,full,0.9738095238095236,410,28,0.9547619047619048,0.988095238095238,over-coverage detected
+1,0.1,2023,compartment,independent,0.0599751439037153,410,28,0.0336996336996337,0.0910253139717424,under-coverage detected
+1,0.1,2023,compartment,nested_re,0.8996336996336995,410,28,0.8353479853479854,0.95,no departure detected
+1,0.1,2023,compartment,variogram,0.3309360282574568,410,28,0.2432234432234432,0.4204183836996337,under-coverage detected
+1,0.1,2023,compartment,variogram_re,0.8996336996336995,410,28,0.8353479853479854,0.95,no departure detected
 1,0.1,2023,pixel,pixel,0.9143992759796316,410,28,0.8919257121029904,0.9362945828754672,no departure detected
-1,0.1,2024-2025,compartment,direct,0.9637362637362639,178,13,0.9274725274725276,0.9948717948717949,over-coverage detected
-1,0.1,2024-2025,compartment,direct_studentized,0.9637362637362639,178,13,0.9274725274725276,0.9948717948717949,over-coverage detected
-1,0.1,2024-2025,compartment,full,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-1,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.04139194139194139,0.0879137529137529,under-coverage detected
-1,0.1,2024-2025,compartment,nested_re,0.9637362637362639,178,13,0.9274725274725276,0.9948717948717949,over-coverage detected
+1,0.1,2024-2025,compartment,direct,0.963736263736264,178,13,0.9274725274725276,0.9948717948717948,over-coverage detected
+1,0.1,2024-2025,compartment,direct_studentized,0.963736263736264,178,13,0.9274725274725276,0.9948717948717948,over-coverage detected
+1,0.1,2024-2025,compartment,full,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+1,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.0413919413919413,0.0879137529137529,under-coverage detected
+1,0.1,2024-2025,compartment,nested_re,0.963736263736264,178,13,0.9274725274725276,0.9948717948717948,over-coverage detected
 1,0.1,2024-2025,compartment,variogram,0.4223776223776224,178,13,0.2993389943389943,0.5656327006327003,under-coverage detected
-1,0.1,2024-2025,compartment,variogram_re,0.9637362637362639,178,13,0.9274725274725276,0.9948717948717949,over-coverage detected
-1,0.1,2024-2025,pixel,pixel,0.9436738835655027,178,13,0.9284251845971735,0.9565308472163616,over-coverage detected
+1,0.1,2024-2025,compartment,variogram_re,0.963736263736264,178,13,0.9274725274725276,0.9948717948717948,over-coverage detected
+1,0.1,2024-2025,pixel,pixel,0.9436738835655027,178,13,0.9284251845971736,0.9565308472163616,over-coverage detected
 1,0.2,2021-2022,compartment,direct,0.875,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,compartment,direct_studentized,0.875,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,compartment,full,0.9666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.2,2021-2022,compartment,independent,0.06666666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
+1,0.2,2021-2022,compartment,independent,0.0666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,compartment,nested_re,0.8833333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,compartment,variogram,0.3416666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,compartment,variogram_re,0.8833333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,pixel,pixel,0.8440349424230917,120,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2023,compartment,direct,0.7890109890109889,410,28,0.7166666666666668,0.8566071428571428,no departure detected
 1,0.2,2023,compartment,direct_studentized,0.7838827838827838,410,28,0.7093269230769231,0.8529304029304029,no departure detected
-1,0.2,2023,compartment,full,0.9190476190476189,410,28,0.8714285714285716,0.9571428571428573,over-coverage detected
-1,0.2,2023,compartment,independent,0.05266221873364729,410,28,0.028932005494505496,0.08028126635269489,under-coverage detected
+1,0.2,2023,compartment,full,0.9190476190476188,410,28,0.8714285714285716,0.9571428571428572,over-coverage detected
+1,0.2,2023,compartment,independent,0.0526622187336472,410,28,0.0289320054945054,0.0802812663526948,under-coverage detected
 1,0.2,2023,compartment,nested_re,0.8036630036630036,410,28,0.7333104395604396,0.8679487179487181,no departure detected
-1,0.2,2023,compartment,variogram,0.25261970172684456,410,28,0.18506017791732082,0.32256868131868127,under-coverage detected
+1,0.2,2023,compartment,variogram,0.2526197017268445,410,28,0.1850601779173208,0.3225686813186812,under-coverage detected
 1,0.2,2023,compartment,variogram_re,0.8036630036630036,410,28,0.7333104395604396,0.8679487179487181,no departure detected
 1,0.2,2023,pixel,pixel,0.7978135694299829,410,28,0.7541916597855384,0.838387815168779,no departure detected
 1,0.2,2024-2025,compartment,direct,0.8727605727605727,178,13,0.8055944055944055,0.9318772893772894,over-coverage detected
 1,0.2,2024-2025,compartment,direct_studentized,0.8676323676323676,178,13,0.8032542457542458,0.9241816516816518,over-coverage detected
-1,0.2,2024-2025,compartment,full,0.968864468864469,178,13,0.9384615384615386,0.9948717948717949,over-coverage detected
-1,0.2,2024-2025,compartment,independent,0.043623043623043624,178,13,0.020512820512820513,0.0697369297369297,under-coverage detected
+1,0.2,2024-2025,compartment,full,0.968864468864469,178,13,0.9384615384615386,0.9948717948717948,over-coverage detected
+1,0.2,2024-2025,compartment,independent,0.0436230436230436,178,13,0.0205128205128205,0.0697369297369297,under-coverage detected
 1,0.2,2024-2025,compartment,nested_re,0.8848817848817849,178,13,0.8301873126873127,0.9362728937728938,over-coverage detected
-1,0.2,2024-2025,compartment,variogram,0.32374292374292374,178,13,0.2065934065934066,0.45123210123210106,under-coverage detected
+1,0.2,2024-2025,compartment,variogram,0.3237429237429237,178,13,0.2065934065934066,0.451232101232101,under-coverage detected
 1,0.2,2024-2025,compartment,variogram_re,0.8848817848817849,178,13,0.8301873126873127,0.9362728937728938,over-coverage detected
 1,0.2,2024-2025,pixel,pixel,0.8617922146230222,178,13,0.8308121032452789,0.8904989148711481,over-coverage detected
-2,0.01,2021-2022,compartment,direct,0.0,120,8,,,not assessed (no finite intervals)
-2,0.01,2021-2022,compartment,direct_studentized,0.0,120,8,,,not assessed (no finite intervals)
-2,0.01,2021-2022,compartment,full,0.0,120,8,,,not assessed (no finite intervals)
-2,0.01,2021-2022,compartment,independent,0.0,120,8,,,not assessed (no finite intervals)
+2,0.01,2021-2022,compartment,direct,,120,8,,,not assessed (no finite intervals)
+2,0.01,2021-2022,compartment,direct_studentized,,120,8,,,not assessed (no finite intervals)
+2,0.01,2021-2022,compartment,full,,120,8,,,not assessed (no finite intervals)
+2,0.01,2021-2022,compartment,independent,,120,8,,,not assessed (no finite intervals)
 2,0.01,2021-2022,compartment,nested_re,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.01,2021-2022,compartment,variogram,0.5916666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.01,2021-2022,compartment,variogram_re,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.01,2021-2022,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-2,0.01,2023,compartment,direct,0.0,410,28,,,not assessed (no finite intervals)
-2,0.01,2023,compartment,direct_studentized,0.0,410,28,,,not assessed (no finite intervals)
-2,0.01,2023,compartment,full,0.0,410,28,,,not assessed (no finite intervals)
-2,0.01,2023,compartment,independent,0.0,410,28,,,not assessed (no finite intervals)
-2,0.01,2023,compartment,nested_re,0.9785714285714283,410,28,0.961904761904762,0.9928571428571429,no departure detected
-2,0.01,2023,compartment,variogram,0.5001962323390894,410,28,0.40475765306122446,0.5974489795918366,under-coverage detected
-2,0.01,2023,compartment,variogram_re,0.9785714285714283,410,28,0.961904761904762,0.9928571428571429,no departure detected
-2,0.01,2023,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-2,0.01,2024-2025,compartment,direct,0.0,178,13,,,not assessed (no finite intervals)
-2,0.01,2024-2025,compartment,direct_studentized,0.0,178,13,,,not assessed (no finite intervals)
-2,0.01,2024-2025,compartment,full,0.0,178,13,,,not assessed (no finite intervals)
-2,0.01,2024-2025,compartment,independent,0.0,178,13,,,not assessed (no finite intervals)
-2,0.01,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
-2,0.01,2024-2025,compartment,variogram,0.589077589077589,178,13,0.45520979020979013,0.7179487179487178,under-coverage detected
-2,0.01,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,no departure detected
-2,0.01,2024-2025,pixel,pixel,0.0,0,0,,,not assessed (no finite intervals)
-2,0.05,2021-2022,compartment,direct,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2021-2022,compartment,direct_studentized,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2021-2022,compartment,full,0.9999999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.01,2021-2022,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+2,0.01,2023,compartment,direct,,410,28,,,not assessed (no finite intervals)
+2,0.01,2023,compartment,direct_studentized,,410,28,,,not assessed (no finite intervals)
+2,0.01,2023,compartment,full,,410,28,,,not assessed (no finite intervals)
+2,0.01,2023,compartment,independent,,410,28,,,not assessed (no finite intervals)
+2,0.01,2023,compartment,nested_re,0.9785714285714284,410,28,0.961904761904762,0.9928571428571428,no departure detected
+2,0.01,2023,compartment,variogram,0.5001962323390894,410,28,0.4047576530612244,0.5974489795918366,under-coverage detected
+2,0.01,2023,compartment,variogram_re,0.9785714285714284,410,28,0.961904761904762,0.9928571428571428,no departure detected
+2,0.01,2023,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+2,0.01,2024-2025,compartment,direct,,178,13,,,not assessed (no finite intervals)
+2,0.01,2024-2025,compartment,direct_studentized,,178,13,,,not assessed (no finite intervals)
+2,0.01,2024-2025,compartment,full,,178,13,,,not assessed (no finite intervals)
+2,0.01,2024-2025,compartment,independent,,178,13,,,not assessed (no finite intervals)
+2,0.01,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
+2,0.01,2024-2025,compartment,variogram,0.589077589077589,178,13,0.4552097902097901,0.7179487179487178,under-coverage detected
+2,0.01,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,no departure detected
+2,0.01,2024-2025,pixel,pixel,,0,0,,,not assessed (no finite intervals)
+2,0.05,2021-2022,compartment,direct,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2021-2022,compartment,direct_studentized,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2021-2022,compartment,full,1.0,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.05,2021-2022,compartment,independent,0.125,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2021-2022,compartment,nested_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2021-2022,compartment,nested_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.05,2021-2022,compartment,variogram,0.5,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2021-2022,compartment,variogram_re,0.9749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2021-2022,pixel,pixel,0.9784353953518911,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2023,compartment,direct,0.9690476190476188,410,28,0.9476190476190477,0.9857142857142858,no departure detected
-2,0.05,2023,compartment,direct_studentized,0.9690476190476188,410,28,0.9476190476190477,0.9857142857142858,no departure detected
-2,0.05,2023,compartment,full,0.9880952380952379,410,28,0.9738095238095239,0.9976190476190476,over-coverage detected
-2,0.05,2023,compartment,independent,0.07634419152276295,410,28,0.046276818419675556,0.11176085818942962,under-coverage detected
-2,0.05,2023,compartment,nested_re,0.9499999999999997,410,28,0.9190476190476191,0.9761904761904763,no departure detected
-2,0.05,2023,compartment,variogram,0.3950941915227629,410,28,0.30498430141287286,0.4901919806384092,under-coverage detected
-2,0.05,2023,compartment,variogram_re,0.9499999999999997,410,28,0.9190476190476191,0.9761904761904763,no departure detected
+2,0.05,2021-2022,compartment,variogram_re,0.975,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2021-2022,pixel,pixel,0.9784353953518912,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2023,compartment,direct,0.9690476190476188,410,28,0.9476190476190476,0.9857142857142858,no departure detected
+2,0.05,2023,compartment,direct_studentized,0.9690476190476188,410,28,0.9476190476190476,0.9857142857142858,no departure detected
+2,0.05,2023,compartment,full,0.988095238095238,410,28,0.973809523809524,0.9976190476190476,over-coverage detected
+2,0.05,2023,compartment,independent,0.0763441915227629,410,28,0.0462768184196755,0.1117608581894296,under-coverage detected
+2,0.05,2023,compartment,nested_re,0.9499999999999996,410,28,0.9190476190476192,0.9761904761904764,no departure detected
+2,0.05,2023,compartment,variogram,0.3950941915227629,410,28,0.3049843014128728,0.4901919806384092,under-coverage detected
+2,0.05,2023,compartment,variogram_re,0.9499999999999996,410,28,0.9190476190476192,0.9761904761904764,no departure detected
 2,0.05,2023,pixel,pixel,0.972962487053004,410,28,0.9615763709452866,0.982172143994042,over-coverage detected
-2,0.05,2024-2025,compartment,direct,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-2,0.05,2024-2025,compartment,direct_studentized,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
+2,0.05,2024-2025,compartment,direct,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+2,0.05,2024-2025,compartment,direct_studentized,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
 2,0.05,2024-2025,compartment,full,0.9897435897435898,178,13,0.9743589743589745,1.0,over-coverage detected
-2,0.05,2024-2025,compartment,independent,0.09573759573759573,178,13,0.04725274725274726,0.15058275058275059,under-coverage detected
-2,0.05,2024-2025,compartment,nested_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-2,0.05,2024-2025,compartment,variogram,0.47365967365967365,178,13,0.3344405594405595,0.6106826506826506,under-coverage detected
-2,0.05,2024-2025,compartment,variogram_re,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-2,0.05,2024-2025,pixel,pixel,0.9775837521000031,178,13,0.9679485765614327,0.9866419947988714,over-coverage detected
-2,0.1,2021-2022,compartment,direct,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,compartment,direct_studentized,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.05,2024-2025,compartment,independent,0.0957375957375957,178,13,0.0472527472527472,0.1505827505827505,under-coverage detected
+2,0.05,2024-2025,compartment,nested_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+2,0.05,2024-2025,compartment,variogram,0.4736596736596736,178,13,0.3344405594405595,0.6106826506826506,under-coverage detected
+2,0.05,2024-2025,compartment,variogram_re,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+2,0.05,2024-2025,pixel,pixel,0.9775837521000031,178,13,0.9679485765614328,0.9866419947988714,over-coverage detected
+2,0.1,2021-2022,compartment,direct,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2021-2022,compartment,direct_studentized,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.1,2021-2022,compartment,full,0.9833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,compartment,independent,0.08333333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,compartment,nested_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,compartment,variogram,0.44166666666666665,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,compartment,variogram_re,0.9583333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2021-2022,pixel,pixel,0.9252796382524315,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2023,compartment,direct,0.8972527472527472,410,28,0.8285714285714285,0.9492673992673993,no departure detected
+2,0.1,2021-2022,compartment,independent,0.0833333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2021-2022,compartment,nested_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2021-2022,compartment,variogram,0.4416666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2021-2022,compartment,variogram_re,0.9583333333333331,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2021-2022,pixel,pixel,0.9252796382524316,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.1,2023,compartment,direct,0.8972527472527472,410,28,0.8285714285714285,0.9492673992673992,no departure detected
 2,0.1,2023,compartment,direct_studentized,0.8972527472527472,410,28,0.8333333333333334,0.9465201465201466,no departure detected
-2,0.1,2023,compartment,full,0.9738095238095236,410,28,0.9547619047619049,0.9880952380952381,over-coverage detected
-2,0.1,2023,compartment,independent,0.05997514390371533,410,28,0.0336996336996337,0.08894557823129252,under-coverage detected
+2,0.1,2023,compartment,full,0.9738095238095236,410,28,0.9547619047619048,0.988095238095238,over-coverage detected
+2,0.1,2023,compartment,independent,0.0599751439037153,410,28,0.0336996336996337,0.0889455782312925,under-coverage detected
 2,0.1,2023,compartment,nested_re,0.8945054945054944,410,28,0.8357142857142856,0.942857142857143,no departure detected
-2,0.1,2023,compartment,variogram,0.326174123495552,410,28,0.24662333202511774,0.41160395408163253,under-coverage detected
+2,0.1,2023,compartment,variogram,0.326174123495552,410,28,0.2466233320251177,0.4116039540816325,under-coverage detected
 2,0.1,2023,compartment,variogram_re,0.8945054945054944,410,28,0.8357142857142856,0.942857142857143,no departure detected
-2,0.1,2023,pixel,pixel,0.9142019552910784,410,28,0.8918424085376409,0.9352067733625201,no departure detected
-2,0.1,2024-2025,compartment,direct,0.9637362637362638,178,13,0.9230769230769232,0.9945054945054945,over-coverage detected
-2,0.1,2024-2025,compartment,direct_studentized,0.9637362637362638,178,13,0.9230769230769232,0.9945054945054945,over-coverage detected
-2,0.1,2024-2025,compartment,full,0.9846153846153847,178,13,0.9692307692307692,1.0,over-coverage detected
-2,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.041025641025641026,0.08684648684648683,under-coverage detected
-2,0.1,2024-2025,compartment,nested_re,0.9586080586080586,178,13,0.9215201465201467,0.9893772893772894,over-coverage detected
-2,0.1,2024-2025,compartment,variogram,0.4121212121212121,178,13,0.28498168498168497,0.5425690975690974,under-coverage detected
-2,0.1,2024-2025,compartment,variogram_re,0.9586080586080586,178,13,0.9215201465201467,0.9893772893772894,over-coverage detected
+2,0.1,2023,pixel,pixel,0.9142019552910784,410,28,0.8918424085376409,0.93520677336252,no departure detected
+2,0.1,2024-2025,compartment,direct,0.9637362637362638,178,13,0.9230769230769232,0.9945054945054944,over-coverage detected
+2,0.1,2024-2025,compartment,direct_studentized,0.9637362637362638,178,13,0.9230769230769232,0.9945054945054944,over-coverage detected
+2,0.1,2024-2025,compartment,full,0.9846153846153848,178,13,0.9692307692307692,1.0,over-coverage detected
+2,0.1,2024-2025,compartment,independent,0.0645021645021645,178,13,0.041025641025641,0.0868464868464868,under-coverage detected
+2,0.1,2024-2025,compartment,nested_re,0.9586080586080586,178,13,0.9215201465201468,0.9893772893772894,over-coverage detected
+2,0.1,2024-2025,compartment,variogram,0.4121212121212121,178,13,0.2849816849816849,0.5425690975690974,under-coverage detected
+2,0.1,2024-2025,compartment,variogram_re,0.9586080586080586,178,13,0.9215201465201468,0.9893772893772894,over-coverage detected
 2,0.1,2024-2025,pixel,pixel,0.94443116310218,178,13,0.9284803073934093,0.9581485980203892,over-coverage detected
 2,0.2,2021-2022,compartment,direct,0.8749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2021-2022,compartment,direct_studentized,0.8749999999999999,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2021-2022,compartment,full,0.9666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.2,2021-2022,compartment,independent,0.06666666666666667,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.2,2021-2022,compartment,independent,0.0666666666666666,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2021-2022,compartment,nested_re,0.8833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.2,2021-2022,compartment,variogram,0.33333333333333337,120,8,,,not assessed (fewer sampling units than min_clusters)
+2,0.2,2021-2022,compartment,variogram,0.3333333333333333,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2021-2022,compartment,variogram_re,0.8833333333333332,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2021-2022,pixel,pixel,0.8432888834258747,120,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,2023,compartment,direct,0.7886446886446885,410,28,0.7166666666666668,0.8523809523809524,no departure detected
 2,0.2,2023,compartment,direct_studentized,0.7886446886446885,410,28,0.7166666666666668,0.8523809523809524,no departure detected
 2,0.2,2023,compartment,full,0.9163003663003662,410,28,0.8690476190476192,0.9547619047619048,over-coverage detected
-2,0.2,2023,compartment,independent,0.052662218733647306,410,28,0.029081632653061223,0.07930550104657248,under-coverage detected
+2,0.2,2023,compartment,independent,0.0526622187336473,410,28,0.0290816326530612,0.0793055010465724,under-coverage detected
 2,0.2,2023,compartment,nested_re,0.8005494505494504,410,28,0.7309203296703297,0.8624542124542124,no departure detected
-2,0.2,2023,compartment,variogram,0.2523220826792255,410,28,0.18780743066457348,0.3227359693877551,under-coverage detected
+2,0.2,2023,compartment,variogram,0.2523220826792255,410,28,0.1878074306645734,0.3227359693877551,under-coverage detected
 2,0.2,2023,compartment,variogram_re,0.8005494505494504,410,28,0.7309203296703297,0.8624542124542124,no departure detected
 2,0.2,2023,pixel,pixel,0.7979240112001842,410,28,0.7554432869150461,0.8376731648803004,no departure detected
 2,0.2,2024-2025,compartment,direct,0.8522477522477523,178,13,0.7855710955710956,0.911364468864469,no departure detected
 2,0.2,2024-2025,compartment,direct_studentized,0.8522477522477523,178,13,0.7855710955710956,0.911364468864469,no departure detected
-2,0.2,2024-2025,compartment,full,0.968864468864469,178,13,0.9384615384615386,0.9945054945054945,over-coverage detected
-2,0.2,2024-2025,compartment,independent,0.043623043623043624,178,13,0.020512820512820513,0.06934731934731926,under-coverage detected
-2,0.2,2024-2025,compartment,nested_re,0.884881784881785,178,13,0.8181152181152181,0.9421245421245421,over-coverage detected
-2,0.2,2024-2025,compartment,variogram,0.3237429237429237,178,13,0.20512820512820512,0.4430419580419579,under-coverage detected
-2,0.2,2024-2025,compartment,variogram_re,0.884881784881785,178,13,0.8181152181152181,0.9421245421245421,over-coverage detected
+2,0.2,2024-2025,compartment,full,0.968864468864469,178,13,0.9384615384615386,0.9945054945054944,over-coverage detected
+2,0.2,2024-2025,compartment,independent,0.0436230436230436,178,13,0.0205128205128205,0.0693473193473192,under-coverage detected
+2,0.2,2024-2025,compartment,nested_re,0.884881784881785,178,13,0.8181152181152181,0.942124542124542,over-coverage detected
+2,0.2,2024-2025,compartment,variogram,0.3237429237429237,178,13,0.2051282051282051,0.4430419580419579,under-coverage detected
+2,0.2,2024-2025,compartment,variogram_re,0.884881784881785,178,13,0.8181152181152181,0.942124542124542,over-coverage detected
 2,0.2,2024-2025,pixel,pixel,0.8617611104338339,178,13,0.8289496449308462,0.8899580220758333,over-coverage detected
 0,0.01,2021-2022,forest,direct,,8,8,,,not assessed (no finite intervals)
 0,0.01,2021-2022,forest,direct_studentized,,8,8,,,not assessed (no finite intervals)
@@ -298,8 +298,8 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 0,0.01,2023,forest,direct_studentized,,27,27,,,not assessed (no finite intervals)
 0,0.01,2023,forest,full,,27,27,,,not assessed (no finite intervals)
 0,0.01,2023,forest,independent,,27,27,,,not assessed (no finite intervals)
-0,0.01,2023,forest,nested_re,0.9629629629629629,27,27,0.8888888888888888,1.0,no departure detected
-0,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.07407407407407407,0.37037037037037035,under-coverage detected
+0,0.01,2023,forest,nested_re,0.9629629629629628,27,27,0.8888888888888888,1.0,no departure detected
+0,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.074074074074074,0.3703703703703703,under-coverage detected
 0,0.01,2023,forest,variogram_re,0.6296296296296297,27,27,0.4444444444444444,0.8148148148148148,under-coverage detected
 0,0.01,2024-2025,forest,direct,,12,12,,,not assessed (no finite intervals)
 0,0.01,2024-2025,forest,direct_studentized,,12,12,,,not assessed (no finite intervals)
@@ -322,17 +322,17 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 0,0.05,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.05,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.05,2021-2022,forest,variogram_re,0.75,8,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.05,2023,forest,direct,0.9629629629629629,27,27,0.8888888888888888,1.0,no departure detected
-0,0.05,2023,forest,direct_studentized,0.9629629629629629,27,27,0.8888888888888888,1.0,no departure detected
+0,0.05,2023,forest,direct,0.9629629629629628,27,27,0.8888888888888888,1.0,no departure detected
+0,0.05,2023,forest,direct_studentized,0.9629629629629628,27,27,0.8888888888888888,1.0,no departure detected
 0,0.05,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-0,0.05,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+0,0.05,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 0,0.05,2023,forest,nested_re,0.8888888888888888,27,27,0.7777777777777778,1.0,no departure detected
-0,0.05,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
+0,0.05,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
 0,0.05,2023,forest,variogram_re,0.5925925925925926,27,27,0.4074074074074074,0.7777777777777778,under-coverage detected
 0,0.05,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.05,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.05,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-0,0.05,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+0,0.05,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 0,0.05,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.05,2024-2025,forest,variogram,0.5833333333333334,12,12,0.3333333333333333,0.8333333333333334,under-coverage detected
 0,0.05,2024-2025,forest,variogram_re,0.8333333333333334,12,12,0.5833333333333334,1.0,no departure detected
@@ -350,19 +350,19 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 0,0.1,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.1,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.1,2021-2022,forest,variogram_re,0.75,8,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
-0,0.1,2023,forest,direct_studentized,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
+0,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
+0,0.1,2023,forest,direct_studentized,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
 0,0.1,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-0,0.1,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
-0,0.1,2023,forest,nested_re,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,under-coverage detected
-0,0.1,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
-0,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.25925925925925924,0.6296296296296297,under-coverage detected
+0,0.1,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
+0,0.1,2023,forest,nested_re,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,under-coverage detected
+0,0.1,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
+0,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.2592592592592592,0.6296296296296297,under-coverage detected
 0,0.1,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.1,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.1,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-0,0.1,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+0,0.1,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 0,0.1,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
-0,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.16666666666666666,0.6666666666666666,under-coverage detected
+0,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.1666666666666666,0.6666666666666666,under-coverage detected
 0,0.1,2024-2025,forest,variogram_re,0.8333333333333334,12,12,0.5833333333333334,1.0,no departure detected
 0,0.1,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 0,0.1,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
@@ -378,19 +378,19 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 0,0.2,2021-2022,forest,nested_re,0.875,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,forest,variogram,0.25,8,8,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,2021-2022,forest,variogram_re,0.625,8,8,,,not assessed (fewer sampling units than min_clusters)
-0,0.2,2023,forest,direct,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,no departure detected
-0,0.2,2023,forest,direct_studentized,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,no departure detected
+0,0.2,2023,forest,direct,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,no departure detected
+0,0.2,2023,forest,direct_studentized,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,no departure detected
 0,0.2,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-0,0.2,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
-0,0.2,2023,forest,nested_re,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,no departure detected
-0,0.2,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
-0,0.2,2023,forest,variogram_re,0.2962962962962963,27,27,0.14814814814814814,0.48148148148148145,under-coverage detected
+0,0.2,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
+0,0.2,2023,forest,nested_re,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,no departure detected
+0,0.2,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
+0,0.2,2023,forest,variogram_re,0.2962962962962963,27,27,0.1481481481481481,0.4814814814814814,under-coverage detected
 0,0.2,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.2,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 0,0.2,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-0,0.2,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+0,0.2,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 0,0.2,2024-2025,forest,nested_re,0.9166666666666666,12,12,0.75,1.0,no departure detected
-0,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.08333333333333333,0.5833333333333334,under-coverage detected
+0,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.0833333333333333,0.5833333333333334,under-coverage detected
 0,0.2,2024-2025,forest,variogram_re,0.75,12,12,0.5,1.0,no departure detected
 0,0.2,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 0,0.2,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
@@ -411,7 +411,7 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 1,0.01,2023,forest,full,,27,27,,,not assessed (no finite intervals)
 1,0.01,2023,forest,independent,,27,27,,,not assessed (no finite intervals)
 1,0.01,2023,forest,nested_re,1.0,27,27,1.0,1.0,over-coverage detected
-1,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.07407407407407407,0.37037037037037035,under-coverage detected
+1,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.074074074074074,0.3703703703703703,under-coverage detected
 1,0.01,2023,forest,variogram_re,0.6296296296296297,27,27,0.4444444444444444,0.8148148148148148,under-coverage detected
 1,0.01,2024-2025,forest,direct,,12,12,,,not assessed (no finite intervals)
 1,0.01,2024-2025,forest,direct_studentized,,12,12,,,not assessed (no finite intervals)
@@ -434,17 +434,17 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 1,0.05,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.05,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.05,2021-2022,forest,variogram_re,0.875,8,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.05,2023,forest,direct,0.9259259259259259,27,27,0.8148148148148148,1.0,no departure detected
-1,0.05,2023,forest,direct_studentized,0.9629629629629629,27,27,0.8888888888888888,1.0,no departure detected
+1,0.05,2023,forest,direct,0.925925925925926,27,27,0.8148148148148148,1.0,no departure detected
+1,0.05,2023,forest,direct_studentized,0.9629629629629628,27,27,0.8888888888888888,1.0,no departure detected
 1,0.05,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-1,0.05,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
-1,0.05,2023,forest,nested_re,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
-1,0.05,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
+1,0.05,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
+1,0.05,2023,forest,nested_re,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
+1,0.05,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
 1,0.05,2023,forest,variogram_re,0.5925925925925926,27,27,0.4074074074074074,0.7777777777777778,under-coverage detected
 1,0.05,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.05,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.05,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-1,0.05,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+1,0.05,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 1,0.05,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.05,2024-2025,forest,variogram,0.5833333333333334,12,12,0.3333333333333333,0.8333333333333334,under-coverage detected
 1,0.05,2024-2025,forest,variogram_re,0.9166666666666666,12,12,0.75,1.0,no departure detected
@@ -462,19 +462,19 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 1,0.1,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,2021-2022,forest,variogram_re,0.75,8,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
-1,0.1,2023,forest,direct_studentized,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
+1,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
+1,0.1,2023,forest,direct_studentized,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
 1,0.1,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-1,0.1,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+1,0.1,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 1,0.1,2023,forest,nested_re,0.7037037037037037,27,27,0.5185185185185185,0.8518518518518519,under-coverage detected
-1,0.1,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
-1,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.25925925925925924,0.6296296296296297,under-coverage detected
+1,0.1,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
+1,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.2592592592592592,0.6296296296296297,under-coverage detected
 1,0.1,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.1,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.1,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-1,0.1,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+1,0.1,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 1,0.1,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
-1,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.16666666666666666,0.6666666666666666,under-coverage detected
+1,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.1666666666666666,0.6666666666666666,under-coverage detected
 1,0.1,2024-2025,forest,variogram_re,0.75,12,12,0.5,1.0,no departure detected
 1,0.1,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 1,0.1,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
@@ -490,19 +490,19 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 1,0.2,2021-2022,forest,nested_re,0.875,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,forest,variogram,0.25,8,8,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,2021-2022,forest,variogram_re,0.625,8,8,,,not assessed (fewer sampling units than min_clusters)
-1,0.2,2023,forest,direct,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,no departure detected
-1,0.2,2023,forest,direct_studentized,0.6666666666666666,27,27,0.48148148148148145,0.8518518518518519,no departure detected
+1,0.2,2023,forest,direct,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,no departure detected
+1,0.2,2023,forest,direct_studentized,0.6666666666666666,27,27,0.4814814814814814,0.8518518518518519,no departure detected
 1,0.2,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-1,0.2,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+1,0.2,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 1,0.2,2023,forest,nested_re,0.6296296296296297,27,27,0.4444444444444444,0.8148148148148148,no departure detected
-1,0.2,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
-1,0.2,2023,forest,variogram_re,0.2962962962962963,27,27,0.14814814814814814,0.48148148148148145,under-coverage detected
+1,0.2,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
+1,0.2,2023,forest,variogram_re,0.2962962962962963,27,27,0.1481481481481481,0.4814814814814814,under-coverage detected
 1,0.2,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.2,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 1,0.2,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-1,0.2,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+1,0.2,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 1,0.2,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
-1,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.08333333333333333,0.5833333333333334,under-coverage detected
+1,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.0833333333333333,0.5833333333333334,under-coverage detected
 1,0.2,2024-2025,forest,variogram_re,0.75,12,12,0.5,1.0,no departure detected
 1,0.2,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 1,0.2,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
@@ -523,7 +523,7 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 2,0.01,2023,forest,full,,27,27,,,not assessed (no finite intervals)
 2,0.01,2023,forest,independent,,27,27,,,not assessed (no finite intervals)
 2,0.01,2023,forest,nested_re,1.0,27,27,1.0,1.0,over-coverage detected
-2,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.07407407407407407,0.37037037037037035,under-coverage detected
+2,0.01,2023,forest,variogram,0.2222222222222222,27,27,0.074074074074074,0.3703703703703703,under-coverage detected
 2,0.01,2023,forest,variogram_re,0.6296296296296297,27,27,0.4444444444444444,0.8148148148148148,under-coverage detected
 2,0.01,2024-2025,forest,direct,,12,12,,,not assessed (no finite intervals)
 2,0.01,2024-2025,forest,direct_studentized,,12,12,,,not assessed (no finite intervals)
@@ -546,17 +546,17 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 2,0.05,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.05,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.05,2021-2022,forest,variogram_re,0.875,8,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.05,2023,forest,direct,0.9259259259259259,27,27,0.8148148148148148,1.0,no departure detected
-2,0.05,2023,forest,direct_studentized,0.9259259259259259,27,27,0.8148148148148148,1.0,no departure detected
+2,0.05,2023,forest,direct,0.925925925925926,27,27,0.8148148148148148,1.0,no departure detected
+2,0.05,2023,forest,direct_studentized,0.925925925925926,27,27,0.8148148148148148,1.0,no departure detected
 2,0.05,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-2,0.05,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+2,0.05,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 2,0.05,2023,forest,nested_re,0.8888888888888888,27,27,0.7407407407407407,1.0,no departure detected
-2,0.05,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
+2,0.05,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
 2,0.05,2023,forest,variogram_re,0.5925925925925926,27,27,0.4074074074074074,0.7777777777777778,under-coverage detected
 2,0.05,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.05,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.05,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-2,0.05,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+2,0.05,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 2,0.05,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.05,2024-2025,forest,variogram,0.5833333333333334,12,12,0.3333333333333333,0.8333333333333334,under-coverage detected
 2,0.05,2024-2025,forest,variogram_re,0.9166666666666666,12,12,0.75,1.0,no departure detected
@@ -574,19 +574,19 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 2,0.1,2021-2022,forest,nested_re,1.0,8,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.1,2021-2022,forest,variogram,0.375,8,8,,,not assessed (fewer sampling units than min_clusters)
 2,0.1,2021-2022,forest,variogram_re,0.75,8,8,,,not assessed (fewer sampling units than min_clusters)
-2,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629629,no departure detected
-2,0.1,2023,forest,direct_studentized,0.8148148148148148,27,27,0.6666666666666666,0.9629629629629629,no departure detected
+2,0.1,2023,forest,direct,0.8518518518518519,27,27,0.7037037037037037,0.9629629629629628,no departure detected
+2,0.1,2023,forest,direct_studentized,0.8148148148148148,27,27,0.6666666666666666,0.9629629629629628,no departure detected
 2,0.1,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-2,0.1,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+2,0.1,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 2,0.1,2023,forest,nested_re,0.7037037037037037,27,27,0.5185185185185185,0.8518518518518519,under-coverage detected
-2,0.1,2023,forest,variogram,0.18518518518518517,27,27,0.037037037037037035,0.3333333333333333,under-coverage detected
-2,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.25925925925925924,0.6296296296296297,under-coverage detected
+2,0.1,2023,forest,variogram,0.1851851851851851,27,27,0.037037037037037,0.3333333333333333,under-coverage detected
+2,0.1,2023,forest,variogram_re,0.4444444444444444,27,27,0.2592592592592592,0.6296296296296297,under-coverage detected
 2,0.1,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.1,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.1,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-2,0.1,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+2,0.1,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 2,0.1,2024-2025,forest,nested_re,1.0,12,12,1.0,1.0,over-coverage detected
-2,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.16666666666666666,0.6666666666666666,under-coverage detected
+2,0.1,2024-2025,forest,variogram,0.4166666666666667,12,12,0.1666666666666666,0.6666666666666666,under-coverage detected
 2,0.1,2024-2025,forest,variogram_re,0.8333333333333334,12,12,0.5833333333333334,1.0,no departure detected
 2,0.1,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 2,0.1,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
@@ -605,16 +605,16 @@ seed,alpha,stratum,level,method,coverage,n_units,n_forests,boot_lo,boot_hi,verdi
 2,0.2,2023,forest,direct,0.7037037037037037,27,27,0.5185185185185185,0.8518518518518519,no departure detected
 2,0.2,2023,forest,direct_studentized,0.7037037037037037,27,27,0.5185185185185185,0.8518518518518519,no departure detected
 2,0.2,2023,forest,full,1.0,27,27,1.0,1.0,over-coverage detected
-2,0.2,2023,forest,independent,0.07407407407407407,27,27,0.0,0.18518518518518517,under-coverage detected
+2,0.2,2023,forest,independent,0.074074074074074,27,27,0.0,0.1851851851851851,under-coverage detected
 2,0.2,2023,forest,nested_re,0.6296296296296297,27,27,0.4444444444444444,0.8148148148148148,no departure detected
-2,0.2,2023,forest,variogram,0.14814814814814814,27,27,0.037037037037037035,0.2962962962962963,under-coverage detected
-2,0.2,2023,forest,variogram_re,0.25925925925925924,27,27,0.1111111111111111,0.4444444444444444,under-coverage detected
+2,0.2,2023,forest,variogram,0.1481481481481481,27,27,0.037037037037037,0.2962962962962963,under-coverage detected
+2,0.2,2023,forest,variogram_re,0.2592592592592592,27,27,0.1111111111111111,0.4444444444444444,under-coverage detected
 2,0.2,2024-2025,forest,direct,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.2,2024-2025,forest,direct_studentized,1.0,12,12,1.0,1.0,over-coverage detected
 2,0.2,2024-2025,forest,full,1.0,12,12,1.0,1.0,over-coverage detected
-2,0.2,2024-2025,forest,independent,0.08333333333333333,12,12,0.0,0.25,under-coverage detected
+2,0.2,2024-2025,forest,independent,0.0833333333333333,12,12,0.0,0.25,under-coverage detected
 2,0.2,2024-2025,forest,nested_re,0.9166666666666666,12,12,0.75,1.0,no departure detected
-2,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.08333333333333333,0.5833333333333334,under-coverage detected
+2,0.2,2024-2025,forest,variogram,0.3333333333333333,12,12,0.0833333333333333,0.5833333333333334,under-coverage detected
 2,0.2,2024-2025,forest,variogram_re,0.75,12,12,0.5,1.0,no departure detected
 2,0.2,mixed,forest,direct,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)
 2,0.2,mixed,forest,direct_studentized,1.0,1,1,,,not assessed (fewer sampling units than min_clusters)

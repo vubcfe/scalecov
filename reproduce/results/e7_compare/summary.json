@@ -1,0 +1,50 @@
+{
+ "experiment": "E7 (PREREG_R1)",
+ "lines_of_code": {
+  "mapie_gstat": 82,
+  "scalecov": 15
+ },
+ "seconds_median": {
+  "mapie_gstat": 6.423443408042658,
+  "scalecov": 2.677405191992875
+ },
+ "seconds_all": {
+  "mapie_gstat": [
+   6.423443408042658,
+   6.559643486980349,
+   6.383730745990761
+  ],
+  "scalecov": [
+   2.6933742180117406,
+   2.677405191992875,
+   2.662380922003649
+  ]
+ },
+ "missing_in_hand_workflow": [
+  "pixel quantile that accounts for correlated pixels of a unit (hierarchical conformal prediction); MAPIE treats every pixel as exchangeable",
+  "choice of the independent sampling unit and the matching target of coverage",
+  "warning and counting of infinite intervals when calibration units are too few",
+  "cluster bootstrap of coverage, verdicts and interval score",
+  "input checks: nesting of levels, units or sampling units split across folds, duplicate pixels, missing values",
+  "unit-random-effect, nested and studentized constructions (d), (d2), (e2)"
+ ],
+ "versions_hand_workflow": {
+  "mapie": "1.6.0",
+  "scikit-learn": "1.9.0",
+  "pandas": "2.3.3",
+  "numpy": "2.4.3",
+  "gstat": "2.1.6"
+ },
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "b0dee642bdb3f2702f1f2473b86d2cfa3eb16b4ea71fd1ff3bd8a2267d7c3886",
+ "package_git": {
+  "commit": "36eba02"
+ },
+ "paper_git": {
+  "commit": "5ad059b"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda"
+}

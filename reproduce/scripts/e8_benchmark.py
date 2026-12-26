@@ -94,6 +94,7 @@ def main():
         return
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    load_start = os.getloadavg()
     import scalecov
     qs = pathlib.Path(a.quickstart or pathlib.Path(scalecov.__file__).resolve().parents[2] / "examples" / "quickstart.py")
     qs_times = []
@@ -130,6 +131,8 @@ def main():
             "quickstart_seconds_all": qs_times, "loglog_slope_time": slope, "loglog_slope_memory": slope_mem,
             "linear_claim_allowed": slope <= 1.2, "machine": {"cpu": cpu, "cores": os.cpu_count(),
                                                              "platform": platform.platform(),
+                                                             "cpus_used": sorted(os.sched_getaffinity(0)),
+                                                             "load_average_at_start": load_start,
                                                              "load_average_at_end": os.getloadavg()},
             "threads": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS")},
             **provenance(a)}

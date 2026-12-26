@@ -142,7 +142,9 @@ def _iscore(err, h, alpha):
 
 
 def _wcov(t, covered, forest):
-    """Estimand-weighted mean (forests equal, their units equal shares)."""
+    """Estimand-weighted mean (forests equal, their units equal shares); NaN when no interval is finite."""
+    if len(t) == 0:
+        return np.nan
     ew = estimand_weights(pd.Series(forest).reset_index(drop=True))
     return float(np.sum(ew * np.asarray(covered, float)))
 

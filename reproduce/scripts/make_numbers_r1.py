@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import json
 import math
+from decimal import ROUND_HALF_UP, Decimal
 import pathlib
+import re
 import sys
 
 import pandas as pd
@@ -46,16 +48,25 @@ class Numbers:
             yield rf"\expandafter\def\csname res@{e}@{k}@{m}\endcsname{{{v}}}"
 
 
+def fixed(v, dec):
+    """v with dec decimals, rounded half up after removing floating-point noise (12 significant digits), so that exact
+    ties such as 15/16 = 93.75 % print the same whatever the summation order of the installed pandas or NumPy."""
+    v = float(v)
+    if not math.isfinite(v):
+        return f"{v:.{dec}f}"
+    return str(Decimal(f"{v:.12g}").quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP))
+
+
 def pct(x, dec=1):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "--"
-    return f"{100 * x:.{dec}f}"
+    return fixed(100 * x, dec)
 
 
 def num(x, dec=2):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "--"
-    s = f"{x:.{dec}f}"
+    s = fixed(x, dec)
     return r"\ensuremath{-}" + s[1:] if s.startswith("-") else s
 
 
@@ -249,6 +260,79 @@ def e3_real(n: Numbers):
                 n.put("e3", f"real_canopy_{lv}", "c_sv", pct(q.coverage_sv.iloc[0]))
 
 
+def e7(n: Numbers):
+    s, c = load("e7_compare/summary.json"), load("e7_compare/comparison.csv")
+    if s is None or c is None:
+        n.missing.append("e7"); return
+    for k in ("mapie_gstat", "scalecov"):
+        n.put("e7", "loc", k, str(s["lines_of_code"][k]))
+        n.put("e7", "seconds", k, num(s["seconds_median"][k], 1))
+    v = s["versions_hand_workflow"]
+    n.put("e7", "versions", "mapie", v["mapie"])
+    n.put("e7", "versions", "gstat", v["gstat"].replace(".", "-", 2).replace("-", ".", 1))
+    d = c[c.method == "direct"]
+    px, vg, ind = (c[c.method == m] for m in ("pixel", "variogram", "independent"))
+    same = bool((d.coverage_diff.abs() < 1e-9).all() and ((d.half_width_ratio - 1).abs() < 1e-9).all())
+    n.put("e7", "direct", "identical", "yes" if same else "no")
+    txt = (("Construction (e) gave identical coverage and widths in both workflows. " if same else
+            r"Construction (e) differed between the workflows (largest coverage difference "
+            + pct(d.coverage_diff.abs().max()) + r"\,points). ")
+           + r"The pixel intervals differed because MAPIE treats all pixels as exchangeable, whereas ScaleCov uses the "
+           r"hierarchical quantile: ScaleCov's pixel half-width was " + num(px.half_width_ratio.min()) + "--"
+           + num(px.half_width_ratio.max()) + r" times MAPIE's, and (a), which divides the pixel quantile by "
+           r"$\sqrt{N}$, inherits this ratio (" + num(ind.half_width_ratio.min()) + "--" + num(ind.half_width_ratio.max())
+           + r"). Construction (c) was " + num(vg.half_width_ratio.min()) + "--" + num(vg.half_width_ratio.max())
+           + r" times as wide with ScaleCov, because gstat fits a semivariogram with a free sill to the demeaned "
+           r"residuals, whereas ScaleCov's demeaning estimator, used here to match it, fixes the sill to their variance.")
+    n.put("e7", "text", "differences", txt)
+    main = ((r"Both workflows gave the same direct intervals (e). " if same else
+             r"The direct intervals (e) differed by at most " + pct(d.coverage_diff.abs().max()) + r"\,points of coverage. ")
+            + r"The pixel intervals differed (ScaleCov's were " + num(px.half_width_ratio.min()) + "--"
+            + num(px.half_width_ratio.max()) + r" times as wide), because MAPIE treats all pixels as exchangeable, "
+            r"and so did (c) (" + num(vg.half_width_ratio.min()) + "--" + num(vg.half_width_ratio.max())
+            + r" times), because gstat and ScaleCov fit the covariance differently.")
+    n.put("e7", "text", "main", main)
+    for k in ("pixel", "variogram", "independent"):
+        q = c[c.method == k]
+        n.put("e7", f"ratio_{k}", "min", num(q.half_width_ratio.min()))
+        n.put("e7", f"ratio_{k}", "max", num(q.half_width_ratio.max()))
+
+
+def e8(n: Numbers):
+    s, b = load("e8_benchmark/summary.json"), load("e8_benchmark/benchmark.csv")
+    if s is None or b is None:
+        n.missing.append("e8"); return
+    cpu = s["machine"]["cpu"].replace("(R)", "").replace("(TM)", "")
+    m = re.search(r"\s(\d+)-Cores?\b", cpu)                 # AMD model strings end with "24-Cores"
+    cpu = " ".join(re.sub(r"\s\d+-Cores?\b", "", cpu).split())
+    phys = f"{m.group(1)} cores, " if m else ""
+    n.put("e8", "machine", "cpu", f"{cpu} ({phys}{s['machine']['cores']} logical cores)")
+    n.put("e8", "scaling", "min_pixels", intc(b[b.set == "pixels"].n_pixels_actual.min()))
+    n.put("e8", "machine", "threads", str(s["threads"]["OMP_NUM_THREADS"]))
+    n.put("e8", "scaling", "slope_time", num(s["loglog_slope_time"]))
+    n.put("e8", "scaling", "slope_memory", num(s["loglog_slope_memory"]))
+    n.put("e8", "scaling", "linear", "yes" if s["linear_claim_allowed"] else "no")
+    px = b[b.set == "pixels"].set_index("n_pixels")
+    if 10 ** 7 not in px.index:
+        n.missing.append("e8 pixels up to 1e7")
+    else:
+        n.put("e8", "scaling", "seconds_1e6", num(px.loc[10 ** 6, "seconds_median"], 0))
+        n.put("e8", "scaling", "seconds_1e7", num(px.loc[10 ** 7, "seconds_median"], 0))
+        n.put("e8", "scaling", "max_memory_gb", num(px.loc[10 ** 7, "peak_rss_mb"] / 1024, 1))
+    n.put("e8", "quickstart", "seconds", num(s["quickstart_seconds_median"], 0))
+    t = load("e8_benchmark/tests.json")
+    if t is not None:
+        n.put("e8", "tests", "n", str(t["n_tests"]))
+    else:
+        n.missing.append("e8 tests")
+    ci = load("ci_r1.json")
+    if ci is not None:
+        n.put("e8", "ci", "sentence", ci["sentence"])
+        n.put("e8", "ci", "short", ci["short"])
+    else:
+        n.missing.append("e8 ci")
+
+
 def chosen():
     f = RES / "defaults_r1.json"
     d = json.loads(f.read_text()) if f.exists() else {"estimator": "demean", "bias": "include"}
@@ -319,6 +403,7 @@ def e4(n: Numbers):
                                 ].set_index(["alpha", "level"]).coverage
         ref = sel("farm_s0")
         d = pd.concat([(sel(cfg) - ref).abs() for cfg in ("mp1_s0", "mp5_s0")])
+        d = d[d.index.get_level_values("alpha").isin([0.2, 0.1])]      # the text reports 80 and 90 %
         n.put("e4", f"thresh_{cr}", "max_abs_delta", pct(d.max()))
         y = sel("year_s0")
         n.put("e4", f"year_{cr}", "px90", pct(y[(0.1, "pixel")]))
@@ -393,6 +478,14 @@ def e5(n: Numbers):
         n.put("e5", key, "cov", "infinite" if inf else pct(r.coverage))
         n.put("e5", key, "width", "infinite" if inf else num(r.mean_width))
         n.put("e5", key, "is", "infinite" if inf else num(r.interval_score))
+    # S4 against (e) at 90 %, seed 0: relative width and interval score (main text, Section 3.2)
+    for lv in ("compartment", "forest"):
+        s4 = sd[(sd.seed == 0) & (sd.alpha == 0.1) & (sd.level == lv) & (sd.method == "S4_correlated_recalibrated")]
+        de = c[(c.variant == "main") & (c.sampling == "forest") & (c.seed == 0) & (c.alpha == 0.1) & (c.level == lv)
+               & (c.method == "direct")]
+        if len(s4) == 1 and len(de) == 1:
+            n.put("e5", f"s4_vs_direct_{CLV[lv]}", "width_pct", pct(s4.mean_width.iloc[0] / de.mean_width.iloc[0] - 1, 0))
+            n.put("e5", f"s4_vs_direct_{CLV[lv]}", "is_pct", pct(s4.interval_score.iloc[0] / de.interval_score.iloc[0] - 1, 0))
     fz = load(f"{base}/fits.csv")
     fz = fz[(fz.variant == "main") & (fz.sampling == "forest")]
     for col, dec in (("range", 0), ("sill", 1), ("nugget", 1), ("unit_var", 1), ("shared_var_forest", 1)):
@@ -461,7 +554,18 @@ def e6_real(n: Numbers):
         n.put("e6", f"canopy_{tg}", "n_forests", str(nf))
 
 
-STEPS = [e1, e2, e3_subsample, e3_estimator, e3_real, e6_sim, e4, e5, e6_real]
+# --------------------------------------------------------------------------------------------------- release
+def meta(n: Numbers):
+    """Version DOI of the release described in the paper (results/release_r1.json, written after Zenodo archived it)."""
+    r = load("release_r1.json")
+    if r is None:
+        n.missing.append("release (Zenodo DOI)"); return
+    n.put("meta", "zenodo", "doi", f"doi:{r['doi']}")
+    n.put("meta", "zenodo", "url", rf"\url{{https://doi.org/{r['doi']}}}")
+    n.put("meta", "release", "version", r["version"])
+
+
+STEPS = [e1, e2, e3_subsample, e3_estimator, e3_real, e6_sim, e4, e5, e6_real, e7, e8, meta]
 
 
 def main():

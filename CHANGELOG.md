@@ -2,7 +2,7 @@
 
 All notable changes are documented here. The project follows [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-26
 
 - **Fix: finite-sample correction of the pixel quantile.** `conformal_quantile` with groups now implements hierarchical conformal prediction (Lee, Barber and Willett, 2026, Eq. 6): the test point receives the mass of a whole calibration unit, not of one pixel. The earlier correction was too small for correlated pixels (8 units of identical pixels gave a finite 90 % interval with 8/9 coverage). Pixel quantiles, `kappa` and the pixel-based unit constructions `independent` and `full` change; `direct` is unchanged.
 - `conformal_quantile(scores, alpha, *, groups=None, warn=True)`: `groups` replaces `weights` and is keyword-only, so that v0.2 calls with positional weights fail instead of silently changing meaning.
