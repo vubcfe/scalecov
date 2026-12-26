@@ -89,7 +89,8 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         :meth:`scalecov.UnitIntervals.intervals`, plus ``fold`` and ``alpha``); ``pixel_units``: one row
         per test unit of the finest level, fold and alpha with the pixel half-width, the unit's pixel
         coverage and mean interval score; ``pixels``: one row per fold and alpha; ``fits``: fitted
-        covariance, unit variance and number of independent calibration units per fold.
+        covariance, unit variance, bias, shared variances (``nested_re``) and number of independent
+        calibration units per fold.
     """
     alphas = tuple(check_alpha(a) for a in alphas)
     ui0 = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, sampling_level=sampling_level,
@@ -105,7 +106,9 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         ui = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, max_per_unit=max_per_unit,
                            random_state=random_state, covariance_kwargs=covariance_kwargs,
                            sampling_level=sampling_level, weight=weight, bias=bias).fit(cal, validate=False)
-        f = {"fold": k, "unit_var": ui.unit_var_, "n_sampling_units": ui.pixel_.n_sampling_units_}
+        f = {"fold": k, "unit_var": ui.unit_var_, "bias": ui.bias_, "n_sampling_units": ui.pixel_.n_sampling_units_}
+        for lv, v in getattr(ui, "shared_var_", {}).items():
+            f[f"shared_var_{lv}"] = v
         if hasattr(ui, "cov_"):
             f.update(nugget=ui.cov_.nugget, sill=ui.cov_.sill, range=ui.cov_.range_)
         fits.append(f)
