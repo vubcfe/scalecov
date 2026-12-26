@@ -82,6 +82,14 @@ With aggregates only, $\bar e_u$ is observable, so $q_U$, the conformal quantile
 
 Before fitting, ScaleCov raises a `ValueError` with a specific message if: a column is missing; an identifier, fold or level has missing values; levels are not nested or not given finest first; the sampling level cuts through units of the finest level; residuals (or, for the variogram constructions, coordinates) are missing or not finite; two pixels of one unit share coordinates; weights are negative, not finite or sum to zero in a unit; there are fewer than two folds; a unit or sampling unit spans several folds; or $\alpha \notin (0, 1)$.
 
+## Warnings
+
+- `InsufficientCalibrationWarning`: an interval is infinite because there are fewer than $(1-\alpha)/\alpha$ independent calibration units; such intervals are counted, never treated as covered.
+- `SamplingLevelWarning`: `sampling_level` is not set although coarser levels are given, so every finest unit is taken as an independent sampling unit. If units of the same coarser unit share errors, coverage is overstated.
+- `CovarianceWarning`: the within-unit covariance is poorly determined (fewer than three distance bins with enough pairs, or a fitted range at the upper end of the search grid, meaning the covariance does not decay at the lags inside units). Constructions (c), (d) and (d2) then rest on extrapolation.
+
+ScaleCov cannot detect from the data whether calibration and test units are exchangeable: the residuals must come from a model that did not see the units (see the section on calibration residuals), and calibration units must be drawn like the units the intervals are used for.
+
 ## Skill inside units
 
 $R^2_w = 1 - \sum_i [(y_i-\bar y_u)-(\hat y_i-\bar{\hat y}_u)]^2 / \sum_i (y_i-\bar y_u)^2$. It is unchanged when predictions are shifted per unit, for example to match a known aggregate. $\rho_w$ is the median over units of the within-unit Spearman correlation. `block_bootstrap_r2_within` resamples blocks of units with replacement and recomputes the pooled $R^2_w$.

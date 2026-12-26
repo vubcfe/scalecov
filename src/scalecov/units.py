@@ -53,6 +53,18 @@ from .conformal import (
 )
 from .variogram import ExpCovariance, fit_within_unit_covariance, mean_error_variance
 
+
+class SamplingLevelWarning(UserWarning):
+    """No sampling level is set although coarser levels exist: units are taken as independent."""
+
+
+def warn_sampling_level(levels, sampling_level, stacklevel=3):
+    if sampling_level is None and len(levels) > 1:
+        warnings.warn(f"sampling_level is not set: every unit of '{levels[0]}' is taken as an independent sampling "
+                      f"unit. If units of the same '{levels[-1]}' (or of another coarser unit) share errors, "
+                      "coverage can be overstated; set sampling_level to the coarsest unit that was sampled "
+                      "independently", SamplingLevelWarning, stacklevel=stacklevel)
+
 __all__ = ["EXTRA_METHODS", "METHODS", "UnitIntervals", "interval_score"]
 
 METHODS = ("independent", "full", "variogram", "variogram_re", "direct")
@@ -229,6 +241,7 @@ class UnitIntervals:
         d = data
         if validate:
             self._validate(d)
+            warn_sampling_level(self.levels, self.sampling_level)
         u = self.levels[0]
         smap = sampling_map(d, u, self.sampling_level)
         self.pixel_ = PixelConformal(self.max_per_unit, random_state=self.random_state).fit(

@@ -19,12 +19,17 @@ The covariance is fitted only to pairs of pixels inside the same unit, with one 
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
-__all__ = ["ExpCovariance", "fit_within_unit_covariance", "mean_error_variance"]
+__all__ = ["CovarianceWarning", "ExpCovariance", "fit_within_unit_covariance", "mean_error_variance"]
+
+
+class CovarianceWarning(UserWarning):
+    """The within-unit covariance is poorly determined: intervals (c), (d) and (d2) may be unreliable."""
 
 
 @dataclass
@@ -132,6 +137,13 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
             if best is None or sse < best[0]:
                 best = (sse, float(coef[0]), float(coef[1]), a)
     _, nug, s, a = best
+    if len(hc) < 3:
+        warnings.warn(f"only {len(hc)} distance bin(s) with at least {min_pairs_per_bin} pixel pairs: the "
+                      "within-unit covariance is poorly determined", CovarianceWarning, stacklevel=2)
+    if s > 0 and a >= grid[-1] * (1 - 1e-9):
+        warnings.warn(f"the fitted range is at the upper end of the search grid ({a:g}, max_lag = {max_lag:g}): the "
+                      "covariance does not decay at the lags inside units, so the variance of unit means rests on "
+                      "extrapolation", CovarianceWarning, stacklevel=2)
     return ExpCovariance(nugget=nug, sill=s, range_=float(a))
 
 

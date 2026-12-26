@@ -85,3 +85,18 @@ def test_semivariogram_estimator_reduces_demeaning_bias_for_long_ranges():
             r.append(mean_error_variance(u.x, u.y, c) / mean_error_variance(u.x, u.y, true))
     assert np.median(ratios["demean"]) < 0.3                       # documented demeaning bias
     assert abs(np.median(ratios["semivariogram"]) - 1) < abs(np.median(ratios["demean"]) - 1) / 2
+
+
+def test_covariance_warnings():
+    from scalecov import CovarianceWarning
+    rng = np.random.default_rng(0)
+    # a linear trend inside every unit: the semivariogram grows like h^2 and never levels off
+    x, y = np.meshgrid(np.arange(12) * 10.0, np.arange(12) * 10.0)
+    units = np.repeat(np.arange(30), 144)
+    xx, yy = np.tile(x.ravel(), 30), np.tile(y.ravel(), 30)
+    e = np.concatenate([rng.normal() * (x.ravel() - 55) / 10 for _ in range(30)]) + 0.01 * rng.normal(size=units.size)
+    with pytest.warns(CovarianceWarning, match="upper end"):
+        fit_within_unit_covariance(e, units, xx, yy, max_lag=60.0, bin_width=10.0, estimator="semivariogram")
+    with pytest.warns(CovarianceWarning, match="distance bin"):
+        fit_within_unit_covariance(rng.normal(size=units.size), units, xx, yy, max_lag=25.0, bin_width=10.0,
+                                   min_pairs_per_bin=1)

@@ -24,7 +24,7 @@ from scipy.stats import beta, binom
 
 from ._validate import check_alpha, estimand_weights, sampling_map
 from .conformal import InsufficientCalibrationWarning
-from .units import METHODS, UnitIntervals
+from .units import METHODS, UnitIntervals, warn_sampling_level
 
 __all__ = ["check_folds", "coverage_by_sampling_unit", "coverage_interval", "cross_calibrate", "nominal_range",
            "pixel_coverage_by_unit", "summarise"]
@@ -121,6 +121,7 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
     check_folds(data, fold, list(levels) + extra)
     u = levels[0]
     smap = sampling_map(data, u, sampling_level)
+    warn_sampling_level(levels, sampling_level)
     folds = sorted(data[fold].unique())
     if calibration_residual is not None:
         _check_calibration_residual(data, fold, folds, calibration_residual)

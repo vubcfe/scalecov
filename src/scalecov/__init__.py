@@ -23,14 +23,16 @@ from .diagnostics import (
                           summarise,
 )
 from .metrics import block_bootstrap_r2_within, r2_unit_means, r2_within, rho_within, within_sums
-from .units import EXTRA_METHODS, METHODS, UnitIntervals, interval_score
-from .variogram import ExpCovariance, fit_within_unit_covariance, mean_error_variance
+from .units import EXTRA_METHODS, METHODS, SamplingLevelWarning, UnitIntervals, interval_score
+from .variogram import CovarianceWarning, ExpCovariance, fit_within_unit_covariance, mean_error_variance
 
 __all__ = [
+    "CovarianceWarning",
     "EXTRA_METHODS",
     "METHODS",
     "ExpCovariance",
     "InsufficientCalibrationWarning",
+    "SamplingLevelWarning",
     "PixelConformal",
     "UnitIntervals",
     "__version__",

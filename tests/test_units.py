@@ -183,3 +183,17 @@ def test_direct_studentized_equals_direct_for_identical_units_and_adapts_otherwi
     h = UnitIntervals(["unit"], methods=["direct_studentized"]).fit(cal).intervals(test2, ALPHA) \
         .set_index("unit").half_width
     assert h[h.index % 2 == 1].min() > h[h.index % 2 == 0].max()
+
+
+def test_sampling_level_warning():
+    import warnings as _w
+
+    from scalecov import SamplingLevelWarning
+    from scalecov.simulate import nested_field
+    d = nested_field(n_groups=20, units_per_group=2, unit_shape=(6, 6), random_state=2)
+    with pytest.warns(SamplingLevelWarning, match="sampling_level is not set"):
+        UnitIntervals(["unit", "group"], methods=["direct"]).fit(d)
+    with _w.catch_warnings():
+        _w.simplefilter("error", SamplingLevelWarning)
+        UnitIntervals(["unit", "group"], methods=["direct"], sampling_level="group").fit(d)
+        UnitIntervals(["unit"], methods=["direct"]).fit(d)

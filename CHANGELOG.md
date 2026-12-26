@@ -25,6 +25,7 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - `UnitIntervals(..., bias="separate")`: systematic bias estimated separately from the unit variance; `variogram_re` and `nested_re` intervals are centred on it (new `center` column in intervals). Default `"include"`, as before.
 - **Nested cross-validation.** `cross_calibrate(..., calibration_residual="error_cal_{fold}")`: calibration residuals for each test fold from models that never saw it. The BARC example (`model.py --nested`, now the default) builds them; its earlier calibration residuals came from models trained on the test fold.
 - BARC example: `model.py --fold-level year` (leave-one-year-out) and `prepare.py --min-points` (harvester points per pixel).
+- **Warnings**: `SamplingLevelWarning` when coarser levels are given without a sampling level; `CovarianceWarning` when the within-unit covariance is poorly determined (fewer than three distance bins, or a range at the upper end of the search grid).
 - Optional constructions (`EXTRA_METHODS`): `nested_re`, nested random effects at every level, estimated by the method of moments; `direct_studentized`, conformal calibration of mean errors divided by the `variogram_re` standard deviation, whose width adapts to unit size and geometry.
 
 ## [0.2.0] - 2026-11-25
