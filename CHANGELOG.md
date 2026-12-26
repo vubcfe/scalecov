@@ -22,6 +22,8 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - Fix: `rho_within` failed with scipy 1.8, the declared minimum version.
 - `fit_within_unit_covariance(..., estimator="semivariogram")`: semivariogram of pixel differences inside units, with a free sill; unaffected by errors shared by whole units and by the demeaning bias.
 - `UnitIntervals(..., bias="separate")`: systematic bias estimated separately from the unit variance; `variogram_re` and `nested_re` intervals are centred on it (new `center` column in intervals). Default `"include"`, as before.
+- **Nested cross-validation.** `cross_calibrate(..., calibration_residual="error_cal_{fold}")`: calibration residuals for each test fold from models that never saw it. The BARC example (`model.py --nested`, now the default) builds them; its earlier calibration residuals came from models trained on the test fold.
+- BARC example: `model.py --fold-level year` (leave-one-year-out) and `prepare.py --min-points` (harvester points per pixel).
 - Optional constructions (`EXTRA_METHODS`): `nested_re`, nested random effects at every level, estimated by the method of moments; `direct_studentized`, conformal calibration of mean errors divided by the `variogram_re` standard deviation, whose width adapts to unit size and geometry.
 
 ## [0.2.0] - 2026-11-25

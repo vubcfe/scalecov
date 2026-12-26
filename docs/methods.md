@@ -59,6 +59,10 @@ where $\bar C_u$ is the mean covariance over distinct pixel pairs of $u$, weight
 
 **Groups.** For a group, $\bar e_g = \sum_u v_u \bar e_u$ with area weights $v_u = A_u / \sum_{u\in g} A_u$. `variogram` and `variogram_re` use $\sum_u v_u^2 V_u$ and $\sum_u v_u^2 (V_u + \sigma^2_U)$, so they treat units of a group as independent. `direct` calibrates on group means.
 
+## Calibration residuals in cross-fold checks
+
+Conformal guarantees need calibration and test scores that are exchangeable. In a $K$-fold check where test fold $k$ is calibrated on the out-of-fold residuals of the other folds, the residual of a pixel in fold $j$ comes from the model trained on every fold except $j$, which includes fold $k$: the calibration residuals were produced with the test data in the training set, and the test residuals were not. Nested cross-validation removes this: for test fold $k$ and every $j \neq k$, a model trained on the folds other than $j$ and $k$ predicts fold $j$, and these residuals calibrate fold $k$; the test residuals stay those of the model trained on every fold except $k$. `cross_calibrate(..., calibration_residual="error_cal_{fold}")` takes them from one column per test fold. The deployed setting, in which the calibration residuals come from a held-out part of the data that the final model never saw, needs no nesting.
+
 ## Reading coverage
 
 `summarise` pools the test units of all folds.

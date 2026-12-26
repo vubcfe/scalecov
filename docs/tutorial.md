@@ -6,6 +6,7 @@ The full script is [`examples/quickstart.py`](https://github.com/vubcfe/scalecov
 
 One row per pixel with:
 - an **out-of-fold residual** (`error = observation - prediction`): the model that produced the prediction must not have seen the pixel's unit;
+- for cross-fold checks, **nested calibration residuals** (recommended): ordinary out-of-fold residuals of a calibration fold come from a model that was trained on the test fold, so calibration and test are not exchangeable. With columns `error_cal_<k>` holding, for every test fold `k`, residuals of models that saw neither `k` nor the pixel's own fold, `cross_calibrate(..., calibration_residual="error_cal_{fold}")` uses them (the BARC example builds them with `model.py --nested`, at the cost of K(K-1) extra models);
 - one column per **nested level**, finest first (for example `field`, then `farm`);
 - pixel **coordinates** in a metric unit (needed only for the variogram constructions);
 - a **fold** column that keeps dependent units together, for example all fields of a farm;

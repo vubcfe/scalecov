@@ -60,10 +60,24 @@ def check_folds(data: pd.DataFrame, fold: str, levels: Sequence[str]) -> None:
                              f"{bad.index[0]!r}); build folds from whole units of the coarsest level")
 
 
+def _check_calibration_residual(data, fold, folds, template):
+    if "{fold}" not in template:
+        raise ValueError("calibration_residual must contain '{fold}', for example 'error_cal_{fold}'")
+    missing = [template.format(fold=k) for k in folds if template.format(fold=k) not in data.columns]
+    if missing:
+        raise ValueError(f"calibration residual column(s) not found: {missing}")
+    for k in folds:
+        v = data.loc[data[fold] != k, template.format(fold=k)].to_numpy(float)
+        if not np.all(np.isfinite(v)):
+            raise ValueError(f"column {template.format(fold=k)!r} has non-finite values on calibration pixels "
+                             f"(folds other than {k!r})")
+
+
 def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas=(0.1,), residual: str = "error",
                     x: str = "x", y: str = "y", methods: Sequence[str] = METHODS, max_per_unit: int | None = 1000,
                     random_state: int = 0, covariance_kwargs: dict | None = None,
-                    sampling_level: str | None = None, weight: str | None = None, bias: str = "include") -> dict:
+                    sampling_level: str | None = None, weight: str | None = None, bias: str = "include",
+                    calibration_residual: str | None = None) -> dict:
     """Cross-fold calibration and evaluation of pixel and unit intervals.
 
     Parameters
@@ -81,6 +95,13 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         Column with pixel weights inside units.
     bias : {"include", "separate"}
         Treatment of a systematic bias in the unit random effect (see :class:`scalecov.UnitIntervals`).
+    calibration_residual : str, optional
+        Column-name template with ``{fold}`` (for example ``"error_cal_{fold}"``) for nested cross-validation.
+        When test fold ``k`` is evaluated, calibration pixels take their residual from column
+        ``calibration_residual.format(fold=k)``, which must hold residuals of a model that never saw fold ``k``
+        (nor the pixel's own fold); test pixels keep ``residual``. Without it, the residuals in ``residual`` are
+        used for calibration too, which is valid only if no calibration residual comes from a model trained on
+        the test fold (ordinary out-of-fold predictions do not meet this; see the methods page).
 
     Returns
     -------
@@ -100,9 +121,14 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
     check_folds(data, fold, list(levels) + extra)
     u = levels[0]
     smap = sampling_map(data, u, sampling_level)
+    folds = sorted(data[fold].unique())
+    if calibration_residual is not None:
+        _check_calibration_residual(data, fold, folds, calibration_residual)
     unit_rows, pu_rows, px_rows, fits = [], [], [], []
-    for k in sorted(data[fold].unique()):
+    for k in folds:
         cal, test = data[data[fold] != k], data[data[fold] == k]
+        if calibration_residual is not None:
+            cal = cal.assign(**{residual: cal[calibration_residual.format(fold=k)].to_numpy(float)})
         ui = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, max_per_unit=max_per_unit,
                            random_state=random_state, covariance_kwargs=covariance_kwargs,
                            sampling_level=sampling_level, weight=weight, bias=bias).fit(cal, validate=False)

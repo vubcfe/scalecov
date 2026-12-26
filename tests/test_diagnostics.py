@@ -168,3 +168,28 @@ def test_coverage_by_sampling_unit():
     t = coverage_by_sampling_unit(res)
     assert set(t.level) == {"pixel", "unit"} and (t.groupby("level").size() == 24).all()
     assert (t.n_infinite == 0).all() and t.coverage.between(0, 1).all()
+
+
+def test_calibration_residual_for_nested_cv():
+    d = nested_field(n_groups=45, units_per_group=2, unit_shape=(6, 6), random_state=5)
+    d["fold"] = d.group % 3
+    kw = {"alphas": (0.1,), "methods": ["independent", "direct"], "sampling_level": "group"}
+    base = cross_calibrate(d, "fold", ["unit", "group"], **kw)
+    for k in range(3):
+        d[f"error_cal_{k}"] = np.where(d.fold == k, np.nan, d.error)
+    same = cross_calibrate(d, "fold", ["unit", "group"], calibration_residual="error_cal_{fold}", **kw)
+    pd.testing.assert_frame_equal(base["units"], same["units"])
+    # doubled calibration residuals double every half-width; test errors are unchanged
+    for k in range(3):
+        d[f"error_cal_{k}"] = np.where(d.fold == k, np.nan, 2 * d.error)
+    dbl = cross_calibrate(d, "fold", ["unit", "group"], calibration_residual="error_cal_{fold}", **kw)
+    assert np.allclose(dbl["units"].half_width, 2 * base["units"].half_width)
+    assert np.allclose(dbl["units"].error, base["units"].error)
+    assert np.allclose(dbl["pixels"].q_px, 2 * base["pixels"].q_px)
+    with pytest.raises(ValueError, match="fold"):
+        cross_calibrate(d, "fold", ["unit"], calibration_residual="error_cal", **kw)
+    with pytest.raises(ValueError, match="not found"):
+        cross_calibrate(d, "fold", ["unit"], calibration_residual="nope_{fold}", **kw)
+    d.loc[d.fold == 1, "error_cal_0"] = np.nan
+    with pytest.raises(ValueError, match="non-finite"):
+        cross_calibrate(d, "fold", ["unit"], calibration_residual="error_cal_{fold}", **kw)

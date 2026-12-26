@@ -81,6 +81,8 @@ def main():
     ap.add_argument("--raw", default="data/raw")
     ap.add_argument("--out", default="data")
     ap.add_argument("--margin", type=float, default=40.0, help="site margin around each field (m)")
+    ap.add_argument("--min-points", type=int, default=MIN_POINTS,
+                    help="minimum number of cleaned harvester points per 10 m pixel (default 3)")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -102,7 +104,7 @@ def main():
                 ix = np.floor(pts.x / PIXEL).astype(np.int64)
                 iy = np.floor(pts.y / PIXEL).astype(np.int64)
                 g = pts.assign(ix=ix, iy=iy).groupby(["ix", "iy"]).yield_bu_ac.agg(["mean", "size"]).reset_index()
-                g = g[g["size"] >= MIN_POINTS]
+                g = g[g["size"] >= a.min_points]
                 record = f"{meta['field']} {meta['year']} {meta['crop']}"
                 kg = KG_PER_BU.get(meta["crop"])
                 p = pd.DataFrame({"record": record, **meta, "x": (g.ix + 0.5) * PIXEL, "y": (g.iy + 0.5) * PIXEL,
