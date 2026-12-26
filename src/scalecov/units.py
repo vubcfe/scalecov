@@ -119,12 +119,15 @@ class UnitIntervals:
         intervals are centred on zero. ``separate``: the bias ``b = mean(e_U)`` is estimated, the unit
         variance is ``max(0, var(e_U) - mean(V_U))``, and ``variogram_re`` and ``nested_re`` intervals are
         centred on ``b``.
+    pair_budget : int
+        Largest number of pixels of a unit whose pairs are summed for the variance of its mean
+        (:func:`scalecov.mean_error_variance`); larger units use a random subsample of this size.
     """
 
     def __init__(self, levels: Sequence[str], x: str = "x", y: str = "y", residual: str = "error",
                  methods: Sequence[str] = METHODS, max_per_unit: int | None = 1000, random_state: int = 0,
                  covariance_kwargs: dict | None = None, sampling_level: str | None = None,
-                 weight: str | None = None, bias: str = "include"):
+                 weight: str | None = None, bias: str = "include", pair_budget: int = 3200):
         unknown = set(methods) - set(METHODS) - set(EXTRA_METHODS)
         if unknown:
             raise ValueError(f"unknown methods: {sorted(unknown)}")
@@ -136,6 +139,9 @@ class UnitIntervals:
         self.max_per_unit = max_per_unit
         self.random_state = random_state
         self.covariance_kwargs = dict(covariance_kwargs or {})
+        if int(pair_budget) < 2:
+            raise ValueError("pair_budget must be at least 2")
+        self.pair_budget = int(pair_budget)
         self.sampling_level = sampling_level
         self.weight = weight
         self.bias = bias
@@ -170,7 +176,8 @@ class UnitIntervals:
         if self._needs_cov():
             v = {}
             for k, g in d.groupby(u, sort=False):
-                v[k] = mean_error_variance(g[self.x], g[self.y], self.cov_, random_state=self.random_state,
+                v[k] = mean_error_variance(g[self.x], g[self.y], self.cov_, max_pixels=self.pair_budget,
+                                           random_state=self.random_state,
                                            weights=g[self.weight] if self.weight else None)
             t["v_within"] = pd.Series(v)
         return t.drop(columns=["ew"])

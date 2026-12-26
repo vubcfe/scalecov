@@ -19,6 +19,7 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - **Pixel weights.** `weight=` in `UnitIntervals` and `cross_calibrate`; `score_weights=` in `conformal_quantile` and `hierarchical_weights`; `weights=` in `PixelConformal.fit`, `mean_error_variance` and `pixel_coverage_by_unit`. Unit means, effective pixel numbers, variances of unit means and the pixel quantile use them. Equal weights reproduce the unweighted results.
 - **Input checks** with specific error messages: missing columns, missing identifiers, levels not nested or not finest first, sampling level cutting through units, non-finite residuals or coordinates, duplicate pixels, invalid weights, fewer than two folds, units or sampling units spanning folds, alpha outside (0, 1).
 - `kappa` raises an error when the unit-mean quantile is zero or infinite; `coverage_vs_kappa(..., test_units=)` weights test units equally.
+- `UnitIntervals(..., pair_budget=3200)` and `cross_calibrate(..., pair_budget=)`: pixels per unit for the variance of unit means.
 - `mean_error_variance`: default `max_pixels` raised from 400 to 3200 (relative error of the variance of unit means below 1 % instead of up to 6 % for units of 6400 pixels); the pair sum is computed in blocks of rows.
 - Fix: `rho_within` failed with scipy 1.8, the declared minimum version.
 - `fit_within_unit_covariance(..., estimator="semivariogram")`: semivariogram of pixel differences inside units, with a free sill; unaffected by errors shared by whole units and by the demeaning bias.

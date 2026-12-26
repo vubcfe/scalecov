@@ -77,7 +77,7 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
                     x: str = "x", y: str = "y", methods: Sequence[str] = METHODS, max_per_unit: int | None = 1000,
                     random_state: int = 0, covariance_kwargs: dict | None = None,
                     sampling_level: str | None = None, weight: str | None = None, bias: str = "include",
-                    calibration_residual: str | None = None) -> dict:
+                    calibration_residual: str | None = None, pair_budget: int = 3200) -> dict:
     """Cross-fold calibration and evaluation of pixel and unit intervals.
 
     Parameters
@@ -102,6 +102,9 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         (nor the pixel's own fold); test pixels keep ``residual``. Without it, the residuals in ``residual`` are
         used for calibration too, which is valid only if no calibration residual comes from a model trained on
         the test fold (ordinary out-of-fold predictions do not meet this; see the methods page).
+
+    pair_budget : int
+        Pixels per unit for the variance of unit means (see :class:`scalecov.UnitIntervals`).
 
     Returns
     -------
@@ -132,7 +135,8 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
             cal = cal.assign(**{residual: cal[calibration_residual.format(fold=k)].to_numpy(float)})
         ui = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, max_per_unit=max_per_unit,
                            random_state=random_state, covariance_kwargs=covariance_kwargs,
-                           sampling_level=sampling_level, weight=weight, bias=bias).fit(cal, validate=False)
+                           sampling_level=sampling_level, weight=weight, bias=bias,
+                           pair_budget=pair_budget).fit(cal, validate=False)
         f = {"fold": k, "unit_var": ui.unit_var_, "bias": ui.bias_, "n_sampling_units": ui.pixel_.n_sampling_units_}
         for lv, v in getattr(ui, "shared_var_", {}).items():
             f[f"shared_var_{lv}"] = v
