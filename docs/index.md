@@ -13,7 +13,7 @@ It works with any model; the input is one row per pixel with an out-of-fold resi
 | Problem in practice | What ScaleCov provides |
 |---|---|
 | Large units dominate pixel calibration | `PixelConformal`: every calibration unit (or sampling unit) has equal weight |
-| Field means need intervals, but pixel errors are correlated | `UnitIntervals`: five constructions, from independent errors to direct calibration |
+| Field means need intervals, but pixel errors are correlated | `UnitIntervals`: seven constructions (five by default), from independent errors to direct calibration |
 | It is unclear which construction is valid | `cross_calibrate` and `summarise`: coverage by level and method on held-out folds |
 | Only aggregates are reported in the target region | `kappa`, `coverage_vs_kappa`, `k_dense_coverage` |
 | Pixel or field scores hide whether a map has any within-field pattern | `r2_within`, `rho_within`, `block_bootstrap_r2_within` |

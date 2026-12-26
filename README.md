@@ -13,12 +13,15 @@ A map with valid pixel intervals does not automatically give valid intervals for
 ## Features
 
 - **Pixel intervals:** hierarchical conformal prediction, in which every calibration unit has the same total weight.
-- **Intervals for unit and group means**, with five constructions:
+- **Intervals for unit and group means**, with seven constructions, five by default (`METHODS`) and two on request
+  (`EXTRA_METHODS`):
   - `independent`: pixel errors treated as independent;
   - `full`: pixel errors treated as fully correlated;
   - `variogram`: a within-unit exponential covariance;
   - `variogram_re`: the same plus a unit random effect;
-  - `direct`: conformal calibration at the scale of use.
+  - `direct`: conformal calibration at the scale of use;
+  - `nested_re` (on request): random effects at every coarser level;
+  - `direct_studentized` (on request): direct calibration of unit means scaled by their model standard deviation.
 - **Coverage diagnostics by scale**, with cross-fold calibration on out-of-fold residuals.
 - **Calibration from aggregates only:**
   - the ratio κ of pixel to unit-mean quantiles;
