@@ -134,3 +134,52 @@ def test_pixel_weights_in_unit_means():
         .intervals(d.assign(c=2.0), ALPHA)
     pd.testing.assert_series_equal(a.half_width, b.half_width)
     pd.testing.assert_series_equal(a.error, b.error)
+
+
+def test_bias_separate_centres_intervals_on_the_systematic_error():
+    d = nested_field(n_groups=120, units_per_group=3, unit_shape=(8, 8), sigma_group=0.0, sigma_unit=0.6,
+                     sigma_spatial=0.4, range_m=20.0, nugget=0.3, random_state=1)
+    shifted = d.assign(error=d.error + 0.5)
+    inc = UnitIntervals(["unit"], methods=["variogram_re"]).fit(shifted)
+    sep = UnitIntervals(["unit"], methods=["variogram_re"], bias="separate").fit(shifted)
+    base = UnitIntervals(["unit"], methods=["variogram_re"], bias="separate").fit(d)
+    assert inc.bias_ == 0.0 and sep.bias_ == pytest.approx(base.bias_ + 0.5)
+    assert sep.unit_var_ == pytest.approx(base.unit_var_, rel=1e-6)        # a shift changes no variance
+    assert inc.unit_var_ > sep.unit_var_ + 0.2                             # 'include' counts the bias as variance
+    iv = sep.intervals(shifted, ALPHA)
+    assert np.allclose(iv.center, sep.bias_)
+    assert (iv.covered.to_numpy(bool) == (np.abs(iv.error - iv.center) <= iv.half_width).to_numpy()).all()
+    with pytest.raises(ValueError, match="bias"):
+        UnitIntervals(["unit"], bias="maybe")
+
+
+def test_nested_random_effects_repair_group_means():
+    d = nested_field(n_groups=200, units_per_group=3, unit_shape=(8, 8), sigma_group=0.5, sigma_unit=0.6,
+                     sigma_spatial=0.4, range_m=20.0, nugget=0.3, random_state=2)
+    cal, test = split(d)
+    ui = UnitIntervals(["unit", "group"], methods=["variogram_re", "nested_re"]).fit(cal)
+    assert 0.1 < ui.shared_var_["group"] <= ui.unit_var_
+    iv = ui.intervals(test, ALPHA)
+    u = iv[iv.level == "unit"]
+    assert np.allclose(u[u.method == "nested_re"].half_width, u[u.method == "variogram_re"].half_width)
+    c = ui.coverage(test, ALPHA).set_index(["level", "method"]).coverage
+    assert c[("group", "nested_re")] > c[("group", "variogram_re")] + 0.05
+    # no shared group error: the shared variance is small and the group intervals barely change
+    d0 = nested_field(n_groups=200, units_per_group=3, unit_shape=(8, 8), sigma_group=0.0, sigma_unit=0.6,
+                      sigma_spatial=0.4, range_m=20.0, nugget=0.3, random_state=2)
+    assert UnitIntervals(["unit", "group"], methods=["nested_re"]).fit(d0).shared_var_["group"] < 0.08
+
+
+def test_direct_studentized_equals_direct_for_identical_units_and_adapts_otherwise():
+    d = nested_field(n_groups=60, units_per_group=2, unit_shape=(8, 8), random_state=9)
+    cal, test = split(d)
+    iv = UnitIntervals(["unit", "group"], methods=["direct", "direct_studentized"]).fit(cal).intervals(test, ALPHA)
+    for lv in ("unit", "group"):
+        a = iv[(iv.level == lv) & (iv.method == "direct")].half_width.to_numpy()
+        b = iv[(iv.level == lv) & (iv.method == "direct_studentized")].half_width.to_numpy()
+        assert np.allclose(a, b)
+    # units of different sizes: smaller units (fewer pixels) get wider studentized intervals
+    test2 = test[(test.unit % 2 == 0) | ((test.x < 40) & (test.y < 40))]
+    h = UnitIntervals(["unit"], methods=["direct_studentized"]).fit(cal).intervals(test2, ALPHA) \
+        .set_index("unit").half_width
+    assert h[h.index % 2 == 1].min() > h[h.index % 2 == 0].max()

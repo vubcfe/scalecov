@@ -37,10 +37,15 @@ The error of a unit mean is $\bar e_u = A_u^{-1}\sum_{i\in u} w_i e_i$, and its 
 | `variogram` | $z\,\sqrt{V_u}$, with $V_u$ from the within-unit covariance |
 | `variogram_re` | $z\,\sqrt{V_u + \sigma^2_U}$ |
 | `direct` | conformal quantile of $\lvert\bar e_u\rvert$ over calibration units |
+| `nested_re` (optional) | $z\,\sqrt{M_u}$, with nested random effects (below) |
+| `direct_studentized` (optional) | $\hat q_s\,\sqrt{V_u + \sigma^2_U}$, with $\hat q_s$ the conformal quantile of $\lvert\bar e_u\rvert / \sqrt{V_u+\sigma^2_U}$ |
 
-`independent` rescales a quantile, not a variance, so it is exact only for Gaussian errors. When the sampling level is coarser than the level of `direct`, the quantile of unit means is hierarchical, with the units of one sampling unit sharing its mass.
+`independent` rescales a quantile, not a variance, so it is exact only for Gaussian errors. `variogram` and `variogram_re` assume an approximately Gaussian mean error; with skewed or heavy-tailed unit effects their coverage can differ from the nominal level, which `cross_calibrate` shows. When the sampling level is coarser than the level of `direct`, the quantile of unit means is hierarchical, with the units of one sampling unit sharing its mass.
 
-**Within-unit covariance.** $C(h) = s\,e^{-h/a}$ for $h>0$, and $C(0) = s + \tau^2$. It is fitted by least squares to binned products of residuals centred on their unit means, over pairs of pixels in the same unit. The sum $s + \tau^2$ equals the within-unit residual variance.
+**Within-unit covariance.** $C(h) = s\,e^{-h/a}$ for $h>0$, and $C(0) = s + \tau^2$. Two estimators use pairs of pixels in the same unit (`fit_within_unit_covariance(estimator=)`):
+
+- `demean` (default): least squares on binned products of residuals centred on their unit means, with $s + \tau^2$ equal to the within-unit residual variance. Centring removes the part of the field that varies at the scale of the unit, so the range and $V_u$ are biased low when the range is not small relative to the unit;
+- `semivariogram`: least squares of $\tau^2 + s\,(1-e^{-h/a})$ on binned half squared differences $(e_i-e_j)^2/2$, with $\tau^2$ and $s$ free and non-negative. A constant shared by the pixels of a unit cancels in the differences, so nothing is removed, but the sill is extrapolated from lags inside units.
 
 **Variance of a unit mean.** With $W = A_u$,
 
@@ -48,7 +53,9 @@ $$V_u = \frac{C(0)\sum_i w_i^2 + \big(W^2 - \sum_i w_i^2\big)\,\bar C_u}{W^2},$$
 
 where $\bar C_u$ is the mean covariance over distinct pixel pairs of $u$, weighted by $w_i w_j$. With equal weights this is $\bar C_u + (C(0) - \bar C_u)/n_u$. For large units, $\bar C_u$ is estimated on a random subsample.
 
-**Unit random effect.** $\sigma^2_U = \max\{0,\ \overline{\bar e_u^2} - \overline{V_u}\}$ over calibration units. This is the variance of unit-mean errors that the within-unit covariance does not explain.
+**Unit random effect.** With `bias="include"` (default), $\sigma^2_U = \max\{0,\ \overline{\bar e_u^2} - \overline{V_u}\}$, a single truncation of the difference of two unweighted means over calibration units; a systematic map bias is then counted as variance and intervals are centred on zero. With `bias="separate"`, the bias $\hat b = \overline{\bar e_u}$ is estimated, $\sigma^2_U = \max\{0,\ \widehat{\mathrm{var}}(\bar e_u) - \overline{V_u}\}$, and `variogram_re` and `nested_re` intervals are centred on $\hat b$.
+
+**Nested random effects** (`nested_re`). For a unit $x$ of level $\ell$ with children $c$ and area weights $v_c$, $M_\ell(x) = \sum_c v_c^2 M_{\ell-1}(c) + (1-\sum_c v_c^2)\,S_\ell$, with $M_0(u) = V_u + \sigma^2_U$. $S_\ell$ is the covariance of two children of the same unit, estimated on calibration units of level $\ell$ by the method of moments, $\hat S_\ell = [\overline{\bar e_x^2} - \overline{\sum_c v_c^2 M_{\ell-1}(c)}] / \overline{(1-\sum_c v_c^2)}$, truncated to $[0, \hat S_{\ell-1}]$ with $\hat S_0 = \sigma^2_U$. It includes covariance between units of a group, whether from a shared effect or from spatial correlation across unit borders. At the finest level `nested_re` equals `variogram_re`.
 
 **Groups.** For a group, $\bar e_g = \sum_u v_u \bar e_u$ with area weights $v_u = A_u / \sum_{u\in g} A_u$. `variogram` and `variogram_re` use $\sum_u v_u^2 V_u$ and $\sum_u v_u^2 (V_u + \sigma^2_U)$, so they treat units of a group as independent. `direct` calibrates on group means.
 

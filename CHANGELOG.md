@@ -20,6 +20,9 @@ All notable changes are documented here. The project follows [Semantic Versionin
 - **Input checks** with specific error messages: missing columns, missing identifiers, levels not nested or not finest first, sampling level cutting through units, non-finite residuals or coordinates, duplicate pixels, invalid weights, fewer than two folds, units or sampling units spanning folds, alpha outside (0, 1).
 - `kappa` raises an error when the unit-mean quantile is zero or infinite; `coverage_vs_kappa(..., test_units=)` weights test units equally.
 - Fix: `rho_within` failed with scipy 1.8, the declared minimum version.
+- `fit_within_unit_covariance(..., estimator="semivariogram")`: semivariogram of pixel differences inside units, with a free sill; unaffected by errors shared by whole units and by the demeaning bias.
+- `UnitIntervals(..., bias="separate")`: systematic bias estimated separately from the unit variance; `variogram_re` and `nested_re` intervals are centred on it (new `center` column in intervals). Default `"include"`, as before.
+- Optional constructions (`EXTRA_METHODS`): `nested_re`, nested random effects at every level, estimated by the method of moments; `direct_studentized`, conformal calibration of mean errors divided by the `variogram_re` standard deviation, whose width adapts to unit size and geometry.
 
 ## [0.2.0] - 2026-11-25
 

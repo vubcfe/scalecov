@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Cao Vu Bui and the scalecov contributors
 """Intervals for the mean error of units and groups of units, from pixel-level information.
 
-The error of a unit mean is the (weighted) mean of its pixel errors. Five constructions are provided:
+The error of a unit mean is the (weighted) mean of its pixel errors. Five constructions are provided
+(:data:`METHODS`), and two optional ones (:data:`EXTRA_METHODS`):
 
 ``independent``
     pixel errors independent: half-width ``q_px / sqrt(n_eff)``, with ``n_eff`` the number of pixels
@@ -20,9 +21,19 @@ The error of a unit mean is the (weighted) mean of its pixel errors. Five constr
 ``direct``
     conformal calibration on the mean residuals of calibration units at the same level. If an
     independent sampling level coarser than that level is given, the hierarchical conformal quantile
-    is used, with every sampling unit weighted equally (see :func:`scalecov.conformal_quantile`).
+    is used, with every sampling unit weighted equally (see :func:`scalecov.conformal_quantile`);
+``nested_re`` (optional)
+    ``variogram_re`` plus a variance shared by the units of every coarser unit (field, farm, region),
+    estimated level by level from calibration means by the method of moments; it therefore includes
+    covariance between units of a group;
+``direct_studentized`` (optional)
+    conformal calibration of ``|mean error| / sd``, with ``sd`` the standard deviation of
+    ``variogram_re`` at that level; the half-width is the calibrated quantile times ``sd``, so that it
+    adapts to the size and geometry of each unit.
 
-Only ``direct`` adapts to error shared at every level, because it is calibrated at that level.
+Only ``direct`` and ``direct_studentized`` adapt to error shared at every level, because they are
+calibrated at that level. With ``bias="separate"``, the mean error of calibration units is estimated
+as a systematic bias, and ``variogram_re`` and ``nested_re`` intervals are centred on it.
 """
 from __future__ import annotations
 
@@ -42,9 +53,12 @@ from .conformal import (
 )
 from .variogram import ExpCovariance, fit_within_unit_covariance, mean_error_variance
 
-__all__ = ["METHODS", "UnitIntervals", "interval_score"]
+__all__ = ["EXTRA_METHODS", "METHODS", "UnitIntervals", "interval_score"]
 
 METHODS = ("independent", "full", "variogram", "variogram_re", "direct")
+EXTRA_METHODS = ("nested_re", "direct_studentized")
+_COV_METHODS = ("variogram", "variogram_re", "nested_re", "direct_studentized")
+_CENTRED = ("variogram_re", "nested_re")
 
 
 def interval_score(error, half_width, alpha: float):
@@ -71,7 +85,7 @@ class UnitIntervals:
     residual : str
         Column with residuals ``observation - prediction``.
     methods : sequence of str
-        Subset of :data:`METHODS`.
+        Subset of :data:`METHODS` and :data:`EXTRA_METHODS`.
     max_per_unit : int or None
         Pixel subsample per unit for the pixel quantile.
     random_state : int
@@ -87,15 +101,23 @@ class UnitIntervals:
     weight : str, optional
         Column with pixel weights inside units, for example the area fraction of boundary pixels. Unit
         means, ``n_eff``, the variance of unit means and the pixel quantile then use these weights.
+    bias : {"include", "separate"}
+        Treatment of a systematic map bias in the unit random effect. ``include``: the unit variance is
+        ``max(0, mean(e_U^2) - mean(V_U))`` over calibration units, so a bias is counted as variance and
+        intervals are centred on zero. ``separate``: the bias ``b = mean(e_U)`` is estimated, the unit
+        variance is ``max(0, var(e_U) - mean(V_U))``, and ``variogram_re`` and ``nested_re`` intervals are
+        centred on ``b``.
     """
 
     def __init__(self, levels: Sequence[str], x: str = "x", y: str = "y", residual: str = "error",
                  methods: Sequence[str] = METHODS, max_per_unit: int | None = 1000, random_state: int = 0,
                  covariance_kwargs: dict | None = None, sampling_level: str | None = None,
-                 weight: str | None = None):
-        unknown = set(methods) - set(METHODS)
+                 weight: str | None = None, bias: str = "include"):
+        unknown = set(methods) - set(METHODS) - set(EXTRA_METHODS)
         if unknown:
             raise ValueError(f"unknown methods: {sorted(unknown)}")
+        if bias not in ("include", "separate"):
+            raise ValueError("bias must be 'include' or 'separate'")
         self.levels = list(levels)
         self.x, self.y, self.residual = x, y, residual
         self.methods = list(methods)
@@ -104,10 +126,11 @@ class UnitIntervals:
         self.covariance_kwargs = dict(covariance_kwargs or {})
         self.sampling_level = sampling_level
         self.weight = weight
+        self.bias = bias
 
     # ------------------------------------------------------------------ helpers
     def _needs_cov(self) -> bool:
-        return any(m in self.methods for m in ("variogram", "variogram_re"))
+        return any(m in self.methods for m in _COV_METHODS)
 
     def _validate(self, d: pd.DataFrame, with_residual: bool = True, fold: str | None = None) -> None:
         validate(d, self.levels, self.residual if with_residual else None,
@@ -159,6 +182,42 @@ class UnitIntervals:
             g["v_re"] = (wu ** 2 * (t.v_within + self.unit_var_)).groupby(t[lv]).sum()
         return g
 
+    def _nested(self, t: pd.DataFrame, estimate: bool) -> dict:
+        """Variance of the mean error of every unit at every level under nested random effects.
+
+        ``M_0 = V_u + sigma_u^2`` for finest units; for a unit ``x`` of level ``l`` with children ``c``
+        (area weights ``v_c``), ``M_l(x) = sum v_c^2 M_{l-1}(c) + (1 - sum v_c^2) S_l``, where ``S_l``, the
+        covariance of two children of the same unit, is estimated on calibration units by the method of
+        moments, truncated to ``[0, S_{l-1}]`` (``S_0 = sigma_u^2``). Returns ``{level: Series}``.
+        """
+        lv0 = self.levels[0]
+        cur = pd.DataFrame({"error": t.error - self.bias_, "area": t.area, "m": t.v_within + self.unit_var_})
+        out = {lv0: cur.m}
+        s_prev = self.unit_var_
+        if estimate:
+            self.shared_var_ = {}
+        for li in range(1, len(self.levels)):
+            lv = self.levels[li]
+            par = t[lv] if li == 1 else t.groupby(self.levels[li - 1])[lv].first().reindex(cur.index)
+            par = pd.Series(np.asarray(par), index=cur.index)
+            v = cur.area / cur.area.groupby(par).transform("sum")
+            a = (v ** 2 * cur.m).groupby(par).sum()
+            dd = 1.0 - (v ** 2).groupby(par).sum()
+            e = (v * cur.error).groupby(par).sum()
+            if estimate:
+                den = float(dd.mean())
+                s_l = max((float(np.mean(e ** 2)) - float(a.mean())) / den, 0.0) if den > 1e-12 else 0.0
+                self.shared_var_[lv] = min(s_l, s_prev)
+            s_l = self.shared_var_[lv]
+            cur = pd.DataFrame({"error": e, "area": cur.area.groupby(par).sum(), "m": a + dd * s_l})
+            out[lv] = cur.m
+            s_prev = s_l
+        return out
+
+    def _sd_re(self, g: pd.DataFrame) -> np.ndarray:
+        sd = np.sqrt(g.v_re.to_numpy(float))
+        return np.maximum(sd, 1e-12 * max(float(np.max(sd)), 1e-300))
+
     def _sampling_of(self, d: pd.DataFrame, lv: str, units: pd.Index) -> np.ndarray:
         """Independent sampling unit of each unit of level ``lv`` (the unit itself when it is independent)."""
         m = sampling_map(d, lv, self.sampling_level)
@@ -179,26 +238,38 @@ class UnitIntervals:
             self.cov_: ExpCovariance = fit_within_unit_covariance(d[self.residual], d[u], d[self.x], d[self.y],
                                                                   random_state=self.random_state,
                                                                   **self.covariance_kwargs)
-        self.unit_var_ = 0.0
+        self.unit_var_, self.bias_ = 0.0, 0.0
         t = self._unit_table(d)
         if self._needs_cov():
-            self.unit_var_ = max(float(np.mean(t.error ** 2) - t.v_within.mean()), 0.0)
-        # mean residuals of calibration units at every level and their sampling units, for ``direct``
-        self.cal_means_, self.cal_sampling_ = {}, {}
+            if self.bias == "separate":
+                self.bias_ = float(np.mean(t.error))
+                var_e = float(np.var(t.error, ddof=1)) if len(t) > 1 else 0.0
+                self.unit_var_ = max(var_e - float(t.v_within.mean()), 0.0)
+            else:
+                self.unit_var_ = max(float(np.mean(t.error ** 2) - t.v_within.mean()), 0.0)
+        if "nested_re" in self.methods:
+            self._nested(t, estimate=True)
+        # mean residuals (and studentized scores) of calibration units at every level, and their sampling
+        # units, for ``direct`` and ``direct_studentized``
+        self.cal_means_, self.cal_sampling_, self.cal_scores_ = {}, {}, {}
         for li, lv in enumerate(self.levels):
             g = self._level_table(t, li)
             self.cal_means_[lv] = g.error.to_numpy()
+            if "direct_studentized" in self.methods:
+                self.cal_scores_[lv] = np.abs(g.error.to_numpy()) / self._sd_re(g)
             m = sampling_map(d, lv, self.sampling_level)
             self.cal_sampling_[lv] = None if m is None else m.reindex(g.index).to_numpy()
         return self
 
-    def direct_quantile(self, level: str, alpha: float, warn: bool = True) -> float:
-        """Half-width of the ``direct`` interval at ``level``."""
+    def direct_quantile(self, level: str, alpha: float, warn: bool = True, studentized: bool = False) -> float:
+        """Half-width of the ``direct`` interval at ``level`` (with ``studentized``, the calibrated
+        quantile of studentized scores of ``direct_studentized``)."""
+        scores = self.cal_scores_[level] if studentized else self.cal_means_[level]
         s = self.cal_sampling_[level]
         if s is None:
-            return conformal_quantile(self.cal_means_[level], alpha, warn=warn)
+            return conformal_quantile(scores, alpha, warn=warn)
         units = np.arange(len(s))
-        return conformal_quantile(self.cal_means_[level], alpha, groups=[units, s], warn=warn)
+        return conformal_quantile(scores, alpha, groups=[units, s], warn=warn)
 
     def n_calibration_units(self, level: str) -> int:
         """Number of independent calibration units behind the ``direct`` quantile at ``level``."""
@@ -213,9 +284,10 @@ class UnitIntervals:
         -------
         pandas.DataFrame
             Columns ``level``, ``unit``, ``sampling_unit`` (the independent unit that contains it), ``n``
-            (pixels), ``area`` (sum of pixel weights), ``method``, ``half_width`` and, when the residual
-            column is present, ``error`` (weighted mean residual of the unit), ``covered`` (missing when the
-            interval is infinite) and ``interval_score``.
+            (pixels), ``area`` (sum of pixel weights), ``method``, ``center`` and ``half_width`` (the interval
+            for the mean error is ``center +/- half_width``) and, when the residual column is present,
+            ``error`` (weighted mean residual of the unit), ``covered`` (missing when the interval is
+            infinite) and ``interval_score``.
         """
         alpha = check_alpha(alpha)
         has_err = self.residual in data
@@ -225,6 +297,7 @@ class UnitIntervals:
         z = norm.ppf(1 - alpha / 2)
         q_px = self.pixel_.quantile(alpha, warn=False)
         t = self._unit_table(d)
+        nested = self._nested(t, estimate=False) if "nested_re" in self.methods else None
         out = []
         for li, lv in enumerate(self.levels):
             g = self._level_table(t, li)
@@ -239,6 +312,11 @@ class UnitIntervals:
                 hw["variogram_re"] = z * np.sqrt(g.v_re.to_numpy())
             if "direct" in self.methods:
                 hw["direct"] = np.full(len(g), self.direct_quantile(lv, alpha, warn=False))
+            if "nested_re" in self.methods:
+                hw["nested_re"] = z * np.sqrt(nested[lv].reindex(g.index).to_numpy(float))
+            if "direct_studentized" in self.methods:
+                hw["direct_studentized"] = self.direct_quantile(lv, alpha, warn=False, studentized=True) * \
+                    self._sd_re(g)
             samp = self._sampling_of(d, lv, g.index)
             for m, h in hw.items():
                 if warn and np.isinf(h).any():
@@ -246,14 +324,17 @@ class UnitIntervals:
                     warnings.warn(f"'{m}' intervals at level '{lv}' are infinite: {k} independent calibration "
                                   f"unit(s), at least {min_calibration_units(alpha)} needed for "
                                   f"{1 - alpha:.0%}", InsufficientCalibrationWarning, stacklevel=2)
+                c = self.bias_ if m in _CENTRED else 0.0
                 r = pd.DataFrame({"level": lv, "unit": g.index.to_numpy(), "sampling_unit": samp,
-                                  "n": g.n.to_numpy(), "area": g.area.to_numpy(), "method": m, "half_width": h})
+                                  "n": g.n.to_numpy(), "area": g.area.to_numpy(), "method": m, "center": c,
+                                  "half_width": h})
                 if has_err:
                     r["error"] = g.error.to_numpy()
-                    cov = pd.array(np.abs(r.error.to_numpy()) <= h, dtype="boolean")
+                    dev = r.error.to_numpy() - c
+                    cov = pd.array(np.abs(dev) <= h, dtype="boolean")
                     cov[~np.isfinite(h)] = pd.NA
                     r["covered"] = cov
-                    r["interval_score"] = interval_score(r.error, h, alpha)
+                    r["interval_score"] = interval_score(dev, h, alpha)
                 out.append(r)
         return pd.concat(out, ignore_index=True)
 

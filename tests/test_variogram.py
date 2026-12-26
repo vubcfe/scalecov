@@ -56,3 +56,32 @@ def test_weighted_mean_variance_by_hand():
     assert mean_error_variance(x, y, cov, weights=[1.0, 0.0, 0.0]) == pytest.approx(0.6)   # one pixel
     with pytest.raises(ValueError):
         mean_error_variance(x, y, cov, weights=[1.0, -1.0, 1.0])
+
+
+def test_semivariogram_estimator_ignores_unit_effects_and_recovers_short_range():
+    kw = {"n_groups": 40, "units_per_group": 2, "unit_shape": (30, 30), "sigma_spatial": 0.8, "range_m": 20.0,
+          "nugget": 0.4, "random_state": 3}
+    d0 = nested_field(sigma_group=0.0, sigma_unit=0.0, **kw)
+    d1 = nested_field(sigma_group=0.5, sigma_unit=0.6, **kw)     # same draws plus constants per unit
+    a = fit_within_unit_covariance(d0.error, d0.unit, d0.x, d0.y, estimator="semivariogram")
+    b = fit_within_unit_covariance(d1.error, d1.unit, d1.x, d1.y, estimator="semivariogram")
+    assert (a.nugget, a.sill, a.range_) == pytest.approx((b.nugget, b.sill, b.range_), rel=1e-9)
+    assert a.nugget == pytest.approx(0.4 ** 2, abs=0.05)
+    assert a.sill == pytest.approx(0.8 ** 2, abs=0.1)
+    assert 14 < a.range_ < 28
+    with pytest.raises(ValueError, match="estimator"):
+        fit_within_unit_covariance(d0.error, d0.unit, d0.x, d0.y, estimator="nope")
+
+
+def test_semivariogram_estimator_reduces_demeaning_bias_for_long_ranges():
+    true = ExpCovariance(0.4 ** 2, 0.8 ** 2, 60.0)
+    ratios = {"demean": [], "semivariogram": []}
+    for s in range(4):
+        d = nested_field(n_groups=60, units_per_group=2, unit_shape=(12, 12), sigma_group=0.0, sigma_unit=0.0,
+                         sigma_spatial=0.8, range_m=60.0, nugget=0.4, random_state=s)
+        u = d[d.unit == 0]
+        for est, r in ratios.items():
+            c = fit_within_unit_covariance(d.error, d.unit, d.x, d.y, estimator=est)
+            r.append(mean_error_variance(u.x, u.y, c) / mean_error_variance(u.x, u.y, true))
+    assert np.median(ratios["demean"]) < 0.3                       # documented demeaning bias
+    assert abs(np.median(ratios["semivariogram"]) - 1) < abs(np.median(ratios["demean"]) - 1) / 2

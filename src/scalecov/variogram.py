@@ -2,16 +2,20 @@
 # Copyright (c) 2026 Cao Vu Bui and the scalecov contributors
 """Within-unit covariance of residuals and the variance of unit means it implies.
 
-The covariance is fitted only to pairs of pixels inside the same unit, after removing each unit's
-mean residual. It therefore describes how errors co-vary within a unit, and by construction it
-cannot see an error component shared by all pixels of a unit; that component is estimated
-separately from unit means (see :class:`scalecov.UnitIntervals`).
+The covariance is fitted only to pairs of pixels inside the same unit, with one of two estimators:
 
-Removing unit means also removes the part of a spatial field that varies on scales comparable to
-the unit: when the correlation range is not small relative to the unit size, the fitted range and
-the implied variance of unit means are biased low. This is the same blind spot as the shared unit
-error, and the reason why intervals for unit means should be calibrated at the unit scale
-(``direct``) or include a unit random effect (``variogram_re``).
+``demean`` (default)
+    products of residuals centred on their unit means, with the sill fixed to the within-unit residual
+    variance. By construction it cannot see an error component shared by all pixels of a unit; that
+    component is estimated separately from unit means (see :class:`scalecov.UnitIntervals`). Removing
+    unit means also removes the part of a spatial field that varies on scales comparable to the unit:
+    when the correlation range is not small relative to the unit size, the fitted range and the
+    implied variance of unit means are biased low;
+``semivariogram``
+    half squared differences of residuals of pixel pairs, ``(e_i - e_j)^2 / 2``, with a free sill. An
+    error shared by all pixels of a unit cancels in the differences, so no unit mean is removed and the
+    demeaning bias does not arise; the sill is extrapolated from lags inside units, so it is uncertain
+    when the range is long relative to the unit.
 """
 from __future__ import annotations
 
@@ -39,8 +43,8 @@ class ExpCovariance:
 
 def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = None, bin_width: float | None = None,
                                max_pixels_per_unit: int = 300, min_pixels: int = 30, min_pairs_per_bin: int = 50,
-                               random_state: int = 0) -> ExpCovariance:
-    """Fit an exponential covariance with nugget to residuals centred on their unit means.
+                               random_state: int = 0, estimator: str = "demean") -> ExpCovariance:
+    """Fit an exponential covariance with nugget to pairs of pixels inside the same unit.
 
     Parameters
     ----------
@@ -56,12 +60,19 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
         Units with fewer pixels are ignored.
     min_pairs_per_bin : int
         Bins with fewer pairs are ignored.
+    estimator : {"demean", "semivariogram"}
+        ``demean``: least squares fit of ``sill * exp(-h / range)`` to binned products of residuals
+        centred on their unit means, with ``nugget + sill`` equal to their variance. ``semivariogram``:
+        least squares fit of ``nugget + sill * (1 - exp(-h / range))`` to binned half squared
+        differences of residuals, with nugget and sill free and non-negative.
 
     Returns
     -------
     ExpCovariance
-        ``nugget + sill`` equals the within-unit residual variance.
+        With ``demean``, ``nugget + sill`` equals the within-unit residual variance.
     """
+    if estimator not in ("demean", "semivariogram"):
+        raise ValueError("estimator must be 'demean' or 'semivariogram'")
     rng = np.random.default_rng(random_state)
     d = pd.DataFrame({"e": np.asarray(residuals, float), "u": np.asarray(units), "x": np.asarray(x, float),
                       "y": np.asarray(y, float)})
@@ -82,7 +93,10 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
         h = np.hypot(g.x.values[i] - g.x.values[j], g.y.values[i] - g.y.values[j])
         m = (h > 0) & (h <= max_lag)
         hs.append(h[m])
-        ps.append(g.ec.values[i[m]] * g.ec.values[j[m]])
+        if estimator == "demean":
+            ps.append(g.ec.values[i[m]] * g.ec.values[j[m]])
+        else:
+            ps.append(0.5 * (g.e.values[i[m]] - g.e.values[j[m]]) ** 2)
     if not hs:
         raise ValueError("no unit has enough pixels to fit a covariance")
     h, p = np.concatenate(hs), np.concatenate(ps)
@@ -94,15 +108,31 @@ def fit_within_unit_covariance(residuals, units, x, y, max_lag: float | None = N
             hc.append(h[m].mean())
             cc.append(p[m].mean())
     hc, cc = np.array(hc), np.array(cc)
+    if len(hc) == 0:
+        raise ValueError("no distance bin has enough pixel pairs; lower min_pairs_per_bin or widen bin_width")
+    grid = np.geomspace(bin_width / 4, max_lag * 20, 80)
     best = None
-    for a in np.geomspace(bin_width / 4, max_lag * 20, 80):
-        g = np.exp(-hc / a)
-        s = min(max(float(g @ cc / (g @ g)), 0.0), var)
-        sse = float(np.sum((cc - s * g) ** 2))
-        if best is None or sse < best[0]:
-            best = (sse, s, a)
-    _, s, a = best
-    return ExpCovariance(nugget=var - s, sill=s, range_=float(a))
+    if estimator == "demean":
+        for a in grid:
+            g = np.exp(-hc / a)
+            s = min(max(float(g @ cc / (g @ g)), 0.0), var)
+            sse = float(np.sum((cc - s * g) ** 2))
+            if best is None or sse < best[0]:
+                best = (sse, var - s, s, a)
+    else:
+        for a in grid:
+            g = 1.0 - np.exp(-hc / a)
+            X = np.column_stack([np.ones_like(g), g])
+            coef = np.linalg.lstsq(X, cc, rcond=None)[0]
+            if coef[0] < 0:                       # nugget at its bound
+                coef = np.array([0.0, max(float(g @ cc / (g @ g)), 0.0)])
+            elif coef[1] < 0:                     # pure nugget
+                coef = np.array([max(float(cc.mean()), 0.0), 0.0])
+            sse = float(np.sum((cc - X @ coef) ** 2))
+            if best is None or sse < best[0]:
+                best = (sse, float(coef[0]), float(coef[1]), a)
+    _, nug, s, a = best
+    return ExpCovariance(nugget=nug, sill=s, range_=float(a))
 
 
 def mean_error_variance(x, y, cov: ExpCovariance, max_pixels: int = 400, random_state: int = 0,
