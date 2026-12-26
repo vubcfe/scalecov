@@ -4,7 +4,8 @@
 
 Nested levels: 10 m pixel < forest compartment < forest. The map was not fitted to these LiDAR data, so its
 errors are out of sample; the map is evaluated as it is, without any model fitting here. Folds hold out whole
-forests (5 folds, balanced by pixels, seeds 0-2 change the assignment of forests to folds), and forests are
+forests (5 folds; forests are taken in random order and each goes to the fold with the fewest pixels, so seeds
+0-2 change the assignment of forests to folds), and forests are
 the sampling units (``sampling_level="forest"``): every calibration quantile weights the forests equally.
 
 Besides the five constructions of ScaleCov, the map's own per-pixel standard deviation is used as users would
@@ -30,8 +31,8 @@ ALPHAS = (0.2, 0.1, 0.05, 0.01)
 
 
 def forest_folds(px: pd.DataFrame, k: int, seed: int) -> pd.Series:
-    """Assign whole forests to k folds, balancing pixel counts (largest first, random order of ties)."""
-    sizes = px.forest.value_counts().sample(frac=1.0, random_state=seed).sort_values(ascending=False, kind="stable")
+    """Assign whole forests to k folds: forests in random order (seed), each to the fold with the fewest pixels."""
+    sizes = px.forest.value_counts().sort_index().sample(frac=1.0, random_state=seed)
     load, fold = np.zeros(k), {}
     for f, n in sizes.items():
         j = int(np.argmin(load))
