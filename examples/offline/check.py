@@ -28,7 +28,7 @@ def compare(ref: pd.DataFrame, new: pd.DataFrame) -> list[str]:
         if pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b):
             ok = np.isclose(a.to_numpy(float), b.to_numpy(float), rtol=RTOL, atol=0.0, equal_nan=True)
         else:
-            ok = (a.astype(str) == b.astype(str)).to_numpy()
+            ok = ((a.isna() & b.isna()) | (a.astype(str) == b.astype(str))).to_numpy()   # missing = missing
         if not ok.all():
             i = int(np.argmin(ok))
             problems.append(f"column {c}: {int((~ok).sum())} rows differ, first at row {i}: {a.iloc[i]} vs {b.iloc[i]}")
