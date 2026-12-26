@@ -1,0 +1,592 @@
+{
+ "checks": [
+  {
+   "variant": "stable",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stable",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F2",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "no departure detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "F3",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "F3",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2023",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "under-coverage detected",
+    "under-coverage detected",
+    "under-coverage detected"
+   ],
+   "assessed": true,
+   "holds": true
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "over-coverage detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "over-coverage detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": false
+  }
+ ],
+ "robust": false,
+ "failing": [
+  {
+   "variant": "F3",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "no departure detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "over-coverage detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "over-coverage detected",
+    "over-coverage detected",
+    "over-coverage detected"
+   ],
+   "assessed": true,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2024-2025",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "no departure detected",
+    "no departure detected",
+    "no departure detected"
+   ],
+   "assessed": true,
+   "holds": false
+  }
+ ],
+ "not_assessed": [
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(a) under-covers, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(a) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(c) under-covers, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(c) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(e) no departure, compartment",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(e) no departure, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  },
+  {
+   "variant": "stratum 2021-2022",
+   "check": "(d) under-covers, forest",
+   "verdicts": [
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)",
+    "not assessed (fewer sampling units than min_clusters)"
+   ],
+   "assessed": false,
+   "holds": false
+  }
+ ]
+}

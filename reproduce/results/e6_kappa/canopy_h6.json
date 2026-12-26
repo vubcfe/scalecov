@@ -1,0 +1,27 @@
+{
+ "coverage_borrowed_mean_over_seeds": {
+  "R_A": 0.9617131589545974,
+  "R_B": 0.9466909069967934,
+  "R_C": 0.9626370139267654
+ },
+ "H6_transferable": false,
+ "forests_by_region": {
+  "R_A": 17,
+  "R_B": 16,
+  "R_C": 15
+ },
+ "n_boot": 1000,
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "d95b99858968abf7f8724929450bec5a36e36a75555afaa06f89b568f8c58038",
+ "package_git": {
+  "commit": "e58512e"
+ },
+ "paper_git": {
+  "commit": "ec1a9a1"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda",
+ "seconds": 1856.1
+}

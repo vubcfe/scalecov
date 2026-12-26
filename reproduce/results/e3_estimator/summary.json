@@ -1,0 +1,70 @@
+{
+ "experiment": "E3 (ii) (PREREG_R1)",
+ "H3b_halves_vu_error_long_ranges": true,
+ "H3b_no_cell_worse_by_2pts": true,
+ "H3b_pass": true,
+ "long_range_vu_med_abs": [
+  {
+   "cell": "r120_s12_none",
+   "demean": 0.9166759839052718,
+   "semivariogram": 0.1392605086422587
+  },
+  {
+   "cell": "r120_s12_unit",
+   "demean": 0.9166078340871214,
+   "semivariogram": 0.15122889289377414
+  },
+  {
+   "cell": "r120_s12_unit_group",
+   "demean": 0.9176551386358685,
+   "semivariogram": 0.13714344823900532
+  },
+  {
+   "cell": "r120_s24_none",
+   "demean": 0.8292078419866151,
+   "semivariogram": 0.0852068665808988
+  },
+  {
+   "cell": "r120_s24_unit",
+   "demean": 0.8294961426135441,
+   "semivariogram": 0.0804968396581777
+  },
+  {
+   "cell": "r120_s24_unit_group",
+   "demean": 0.8301487494463047,
+   "semivariogram": 0.10305895054286004
+  },
+  {
+   "cell": "r60_s12_none",
+   "demean": 0.8314883810034324,
+   "semivariogram": 0.11071087198304591
+  },
+  {
+   "cell": "r60_s12_unit",
+   "demean": 0.8309211968654695,
+   "semivariogram": 0.0885550235317823
+  },
+  {
+   "cell": "r60_s12_unit_group",
+   "demean": 0.8313612496851865,
+   "semivariogram": 0.0933691775531918
+  },
+  {
+   "cell": "r60_s24_none",
+   "demean": 0.6641794084638251,
+   "semivariogram": 0.06653207593880345
+  },
+  {
+   "cell": "r60_s24_unit",
+   "demean": 0.6638846763270336,
+   "semivariogram": 0.066778179853384
+  },
+  {
+   "cell": "r60_s24_unit_group",
+   "demean": 0.6618797723878571,
+   "semivariogram": 0.060082739257138446
+  }
+ ],
+ "cells_worse": [],
+ "n_rows": 28800
+}

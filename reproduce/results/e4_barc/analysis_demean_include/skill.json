@@ -1,0 +1,272 @@
+{
+ "farm_s0": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.2269923659570416,
+   "r2_within": 0.46756420492711714,
+   "r2_within_lo": 0.38203587492841434,
+   "r2_within_hi": 0.5313028412736198,
+   "rho_within": 0.6627175719339993,
+   "r2_record_means": 0.5756519243378522,
+   "kappa": 1.4363417608596876
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.7245196075093051,
+   "r2_within": 0.3342046077139883,
+   "r2_within_lo": 0.2362762459083346,
+   "r2_within_hi": 0.40413922425342835,
+   "rho_within": 0.5317133312122175,
+   "r2_record_means": 0.6538789619916319,
+   "kappa": 1.3258123196527065
+  }
+ },
+ "farm_s1": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.1924525213478683,
+   "r2_within": 0.4722729536771675,
+   "r2_within_lo": 0.39663418780169074,
+   "r2_within_hi": 0.5284109646175079,
+   "rho_within": 0.6733745394201156,
+   "r2_record_means": 0.5905738926936412,
+   "kappa": 1.4147550401976587
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.7240616541347553,
+   "r2_within": 0.33659663522037686,
+   "r2_within_lo": 0.24035524411880355,
+   "r2_within_hi": 0.40261392243506444,
+   "rho_within": 0.5535845154041596,
+   "r2_record_means": 0.6472470877626892,
+   "kappa": 1.2623117033535303
+  }
+ },
+ "farm_s2": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.1900100545607324,
+   "r2_within": 0.46007192301591127,
+   "r2_within_lo": 0.3748058306736351,
+   "r2_within_hi": 0.5263890796270134,
+   "rho_within": 0.6587757797547986,
+   "r2_record_means": 0.6026120653068315,
+   "kappa": 1.4584850551199426
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.7204381771330506,
+   "r2_within": 0.3344048226942343,
+   "r2_within_lo": 0.23513590135794213,
+   "r2_within_hi": 0.4013941977930209,
+   "rho_within": 0.5513930967633757,
+   "r2_record_means": 0.6580350367538677,
+   "kappa": 1.3385283252380447
+  }
+ },
+ "section_s0": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.212829373784329,
+   "r2_within": 0.49194469850613565,
+   "r2_within_lo": 0.40650892124312554,
+   "r2_within_hi": 0.5497739346832531,
+   "rho_within": 0.7010922378237628,
+   "r2_record_means": 0.5941730813105559,
+   "kappa": 1.4173221192306795
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.6430911620485965,
+   "r2_within": 0.3294547020685945,
+   "r2_within_lo": 0.20990605546472157,
+   "r2_within_hi": 0.398653772475722,
+   "rho_within": 0.5415630171355362,
+   "r2_record_means": 0.777173789795407,
+   "kappa": 1.46734471335944
+  }
+ },
+ "section_s1": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.2355519503393144,
+   "r2_within": 0.4842520933039649,
+   "r2_within_lo": 0.3869699950145764,
+   "r2_within_hi": 0.5464910020919519,
+   "rho_within": 0.7206187456442581,
+   "r2_record_means": 0.5900500952276453,
+   "kappa": 1.5387511053533243
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.6442429721747704,
+   "r2_within": 0.3289811689514157,
+   "r2_within_lo": 0.2087346319825682,
+   "r2_within_hi": 0.4014059871336645,
+   "rho_within": 0.5555783123557012,
+   "r2_record_means": 0.7694601800826271,
+   "kappa": 1.3812892024662682
+  }
+ },
+ "section_s2": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.215478573630333,
+   "r2_within": 0.48834217716725514,
+   "r2_within_lo": 0.39945803545894576,
+   "r2_within_hi": 0.546633928418815,
+   "rho_within": 0.708952650616077,
+   "r2_record_means": 0.6132464955180594,
+   "kappa": 1.581965323167372
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.6494250239626279,
+   "r2_within": 0.3260503740609645,
+   "r2_within_lo": 0.21150129199684306,
+   "r2_within_hi": 0.3928017890667302,
+   "rho_within": 0.5414460936940612,
+   "r2_record_means": 0.7692676241467185,
+   "kappa": 1.419043415233885
+  }
+ },
+ "year_s0": {
+  "CORN": {
+   "n_pixels": 27265,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.7711290433244313,
+   "r2_within": 0.420552303411744,
+   "r2_within_lo": 0.3442386545727124,
+   "r2_within_hi": 0.4819740443458254,
+   "rho_within": 0.6645755235121162,
+   "r2_record_means": 0.13276735322351185,
+   "kappa": 1.4578292568925444
+  },
+  "SOYBEAN": {
+   "n_pixels": 29035,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.7504009733835842,
+   "r2_within": 0.23393354921921694,
+   "r2_within_lo": 0.07145610369403639,
+   "r2_within_hi": 0.34019993443987134,
+   "rho_within": 0.48995300294244853,
+   "r2_record_means": 0.6033116246546286,
+   "kappa": 1.1825954717257359
+  }
+ },
+ "mp1_s0": {
+  "CORN": {
+   "n_pixels": 32797,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.3009058542983576,
+   "r2_within": 0.44686610087914724,
+   "r2_within_lo": 0.36261944269733726,
+   "r2_within_hi": 0.5078582803445117,
+   "rho_within": 0.6511698206258996,
+   "r2_record_means": 0.6034316894989439,
+   "kappa": 1.5366127201362527
+  },
+  "SOYBEAN": {
+   "n_pixels": 46947,
+   "n_records": 82,
+   "n_section_years": 49,
+   "n_farm_years": 29,
+   "n_farms": 6,
+   "rmse_pixel": 0.7603888205445154,
+   "r2_within": 0.3212106893845411,
+   "r2_within_lo": 0.21912939776919005,
+   "r2_within_hi": 0.40007629537353534,
+   "rho_within": 0.49559009133477216,
+   "r2_record_means": 0.6481500038615117,
+   "kappa": 1.2799338554083386
+  }
+ },
+ "mp5_s0": {
+  "CORN": {
+   "n_pixels": 15347,
+   "n_records": 52,
+   "n_section_years": 24,
+   "n_farm_years": 18,
+   "n_farms": 5,
+   "rmse_pixel": 2.2160684243536664,
+   "r2_within": 0.42897761715793203,
+   "r2_within_lo": 0.336741286113035,
+   "r2_within_hi": 0.4957597432835266,
+   "rho_within": 0.6813585215974489,
+   "r2_record_means": 0.5414918311563277,
+   "kappa": 1.3501997830101642
+  },
+  "SOYBEAN": {
+   "n_pixels": 10872,
+   "n_records": 80,
+   "n_section_years": 48,
+   "n_farm_years": 28,
+   "n_farms": 6,
+   "rmse_pixel": 0.7288371211459774,
+   "r2_within": 0.3261004782369703,
+   "r2_within_lo": 0.23132199450253524,
+   "r2_within_hi": 0.3720209323243735,
+   "rho_within": 0.538140512184351,
+   "r2_record_means": 0.5530366023224762,
+   "kappa": 1.310797212254122
+  }
+ }
+}

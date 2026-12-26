@@ -1,0 +1,27 @@
+{
+ "experiment": "E1 (PREREG_R1)",
+ "reps_per_cell": 20000,
+ "n_cells": 90,
+ "H1a_pass": true,
+ "H1b_pass": true,
+ "H1c_pass": true,
+ "H1d_pass": true,
+ "H1d_worst_abs_diff": 0.0,
+ "H1a_failures": [],
+ "H1b_failures": [],
+ "reviewer_example_old_rule": 0.8854,
+ "scalecov_version": "0.2.0",
+ "scalecov_file": "/home/ait/vubc/scalecov_r1/pkg/src/scalecov/__init__.py",
+ "conformal_py_sha256": "ab95b1de8fda5d4ac6eefeafe546930bb8cd065e29632b349456351dc07dbfa0",
+ "package_git": {
+  "commit": "34afbc54677784632938e4b89fc7cd48944d6d39"
+ },
+ "paper_git": {
+  "commit": "90c9f7fc8dbc71c042b8c56d80a1ce517df260a3"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "seconds": 116.7,
+ "host": "ait-fuda"
+}

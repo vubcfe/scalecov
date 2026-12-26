@@ -1,0 +1,31 @@
+{
+ "stage": "footprints",
+ "max_abs_F1_minus_ref": 0.0,
+ "n_cells": 823399,
+ "n_unstable": 27062,
+ "share_unstable": 0.03286620459825674,
+ "n_missing": {
+  "ref_F1": 0,
+  "ref_F2": 0,
+  "ref_F3": 0
+ },
+ "dep_counts": {
+  "02": 9,
+  "59": 2,
+  "60": 17,
+  "62": 16,
+  "80": 4
+ },
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "4a5b37e518159406dfce20f676021bc3062ef1d8093d6bf8118c7c745ec059f3",
+ "package_git": {
+  "commit": "921ff01"
+ },
+ "paper_git": {
+  "commit": "edfc0f6"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda"
+}

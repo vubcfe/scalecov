@@ -1,0 +1,289 @@
+by,group,seed,alpha,method,coverage,mean_width,n_units
+n_tertile,high,0,0.01,direct,0.0,,236
+n_tertile,low,0,0.01,direct,0.0,,236
+n_tertile,mid,0,0.01,direct,0.0,,236
+n_tertile,high,0,0.01,direct_studentized,0.0,,236
+n_tertile,low,0,0.01,direct_studentized,0.0,,236
+n_tertile,mid,0,0.01,direct_studentized,0.0,,236
+n_tertile,high,0,0.05,direct,0.9852851909994766,7.160848174950161,236
+n_tertile,low,0,0.05,direct,0.9436936936936935,7.129938329668074,236
+n_tertile,mid,0,0.05,direct,0.9796571153714011,7.149107513448036,236
+n_tertile,high,0,0.05,direct_studentized,0.979570905285191,7.162793833700332,236
+n_tertile,low,0,0.05,direct_studentized,0.9436936936936935,7.523849556087455,236
+n_tertile,mid,0,0.05,direct_studentized,0.9796571153714011,7.311125748195965,236
+n_tertile,high,0,0.1,direct,0.9022919937205651,5.663425366122971,236
+n_tertile,low,0,0.1,direct,0.9058558558558556,5.6528005221109625,236
+n_tertile,mid,0,0.1,direct,0.9363464577750292,5.662025387309104,236
+n_tertile,high,0,0.1,direct_studentized,0.8965777080062793,5.587218719941332,236
+n_tertile,low,0,0.1,direct_studentized,0.9076576576576574,5.859097874415873,236
+n_tertile,mid,0,0.1,direct_studentized,0.9363464577750292,5.715129471701917,236
+n_tertile,high,0,0.2,direct,0.784008372579801,4.257896272597446,236
+n_tertile,low,0,0.2,direct,0.8227155727155727,4.1570239083363,236
+n_tertile,mid,0,0.2,direct,0.8374499178070608,4.1969945367224195,236
+n_tertile,high,0,0.2,direct_studentized,0.7656200941915228,4.180807005901295,236
+n_tertile,low,0,0.2,direct_studentized,0.8515444015444014,4.302516175444852,236
+n_tertile,mid,0,0.2,direct_studentized,0.8394340447911878,4.229986831933389,236
+n_tertile,high,1,0.01,direct,0.0,,236
+n_tertile,low,1,0.01,direct,0.0,,236
+n_tertile,mid,1,0.01,direct,0.0,,236
+n_tertile,high,1,0.01,direct_studentized,0.0,,236
+n_tertile,low,1,0.01,direct_studentized,0.0,,236
+n_tertile,mid,1,0.01,direct_studentized,0.0,,236
+n_tertile,high,1,0.05,direct,0.9909994767137623,7.472595312355505,236
+n_tertile,low,1,0.05,direct,0.9436936936936937,7.333058754382043,236
+n_tertile,mid,1,0.05,direct,0.9844190201333058,7.351651196037956,236
+n_tertile,high,1,0.05,direct_studentized,0.9909994767137623,7.425197392392056,236
+n_tertile,low,1,0.05,direct_studentized,0.9436936936936937,7.676941658821609,236
+n_tertile,mid,1,0.05,direct_studentized,0.9844190201333058,7.51127552058797,236
+n_tertile,high,1,0.1,direct,0.9029513343799057,5.6765898433927555,236
+n_tertile,low,1,0.1,direct,0.9058558558558558,5.623782799419641,236
+n_tertile,mid,1,0.1,direct,0.9315387654673368,5.652418763952436,236
+n_tertile,high,1,0.1,direct_studentized,0.9029513343799057,5.611596888211923,236
+n_tertile,low,1,0.1,direct_studentized,0.9076576576576576,5.852822924459508,236
+n_tertile,mid,1,0.1,direct_studentized,0.9363464577750291,5.723940358979304,236
+n_tertile,high,1,0.2,direct,0.7897226582940868,4.2347652927776736,236
+n_tertile,low,1,0.2,direct,0.8287001287001287,4.224867032811641,236
+n_tertile,mid,1,0.2,direct,0.8247334675906104,4.246200277216698,236
+n_tertile,high,1,0.2,direct_studentized,0.7683411826268969,4.154856904182461,236
+n_tertile,low,1,0.2,direct_studentized,0.8287001287001287,4.352828514891071,236
+n_tertile,mid,1,0.2,direct_studentized,0.8294953723525151,4.2635539028521094,236
+n_tertile,high,2,0.01,direct,0.0,,236
+n_tertile,low,2,0.01,direct,0.0,,236
+n_tertile,mid,2,0.01,direct,0.0,,236
+n_tertile,high,2,0.01,direct_studentized,0.0,,236
+n_tertile,low,2,0.01,direct_studentized,0.0,,236
+n_tertile,mid,2,0.01,direct_studentized,0.0,,236
+n_tertile,high,2,0.05,direct,0.9900470957613812,7.345806341387948,236
+n_tertile,low,2,0.05,direct,0.9436936936936937,7.393960801520992,236
+n_tertile,mid,2,0.05,direct,0.979657115371401,7.478374872712197,236
+n_tertile,high,2,0.05,direct_studentized,0.9843328100470956,7.301403507608861,236
+n_tertile,low,2,0.05,direct_studentized,0.9436936936936937,7.697930644540404,236
+n_tertile,mid,2,0.05,direct_studentized,0.979657115371401,7.571892112458614,236
+n_tertile,high,2,0.1,direct,0.9051491365777077,5.717053872446452,236
+n_tertile,low,2,0.1,direct,0.9058558558558558,5.71123019168836,236
+n_tertile,mid,2,0.1,direct,0.9363464577750291,5.696946498507002,236
+n_tertile,high,2,0.1,direct_studentized,0.899434850863422,5.604660707146561,236
+n_tertile,low,2,0.1,direct_studentized,0.9076576576576577,5.8825578510749095,236
+n_tertile,mid,2,0.1,direct_studentized,0.9393226482512196,5.710711485644131,236
+n_tertile,high,2,0.2,direct,0.7753008895866039,4.23187894033023,236
+n_tertile,low,2,0.2,direct,0.8177606177606178,4.205007827633665,236
+n_tertile,mid,2,0.2,direct,0.8547221297221297,4.206963067571996,236
+n_tertile,high,2,0.2,direct_studentized,0.7753008895866039,4.1614170823029015,236
+n_tertile,low,2,0.2,direct_studentized,0.8287001287001288,4.352135344618445,236
+n_tertile,mid,2,0.2,direct_studentized,0.8547221297221297,4.242646612760072,236
+pred_mean_tertile,high,0,0.01,direct,0.0,,236
+pred_mean_tertile,low,0,0.01,direct,0.0,,236
+pred_mean_tertile,mid,0,0.01,direct,0.0,,236
+pred_mean_tertile,high,0,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,low,0,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,mid,0,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,high,0,0.05,direct,0.9132275132275132,7.143879554235319,236
+pred_mean_tertile,low,0,0.05,direct,0.9893308080808081,7.151130916347254,236
+pred_mean_tertile,mid,0,0.05,direct,0.9557142857142857,7.144883547483698,236
+pred_mean_tertile,high,0,0.05,direct_studentized,0.9013227513227513,7.358404586036929,236
+pred_mean_tertile,low,0,0.05,direct_studentized,0.9893308080808081,7.302530976573267,236
+pred_mean_tertile,mid,0,0.05,direct_studentized,0.9557142857142857,7.336833575373555,236
+pred_mean_tertile,high,0,0.1,direct,0.8557539682539682,5.656426834111254,236
+pred_mean_tertile,low,0,0.1,direct,0.928069153069153,5.676515857256531,236
+pred_mean_tertile,mid,0,0.1,direct,0.9164021164021166,5.645308584175253,236
+pred_mean_tertile,high,0,0.1,direct_studentized,0.8557539682539682,5.743223853859851,236
+pred_mean_tertile,low,0,0.1,direct_studentized,0.928069153069153,5.697774068346679,236
+pred_mean_tertile,mid,0,0.1,direct_studentized,0.9084656084656086,5.720448143852592,236
+pred_mean_tertile,high,0,0.2,direct,0.7630107987250844,4.1844373093650375,236
+pred_mean_tertile,low,0,0.2,direct,0.8520000832500833,4.224802154886049,236
+pred_mean_tertile,mid,0,0.2,direct,0.7709876543209878,4.202675253405078,236
+pred_mean_tertile,high,0,0.2,direct_studentized,0.7630107987250844,4.240949266254198,236
+pred_mean_tertile,low,0,0.2,direct_studentized,0.8431616994116995,4.2258181734982,236
+pred_mean_tertile,mid,0,0.2,direct_studentized,0.7617283950617286,4.24654257352714,236
+pred_mean_tertile,high,1,0.01,direct,0.0,,236
+pred_mean_tertile,low,1,0.01,direct,0.0,,236
+pred_mean_tertile,mid,1,0.01,direct,0.0,,236
+pred_mean_tertile,high,1,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,low,1,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,mid,1,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,high,1,0.05,direct,0.9132275132275132,7.388209436076694,236
+pred_mean_tertile,low,1,0.05,direct,0.9893308080808081,7.37630069084053,236
+pred_mean_tertile,mid,1,0.05,direct,0.9690476190476192,7.39279513585828,236
+pred_mean_tertile,high,1,0.05,direct_studentized,0.9132275132275132,7.572034032843399,236
+pred_mean_tertile,low,1,0.05,direct_studentized,0.9893308080808081,7.480862105727416,236
+pred_mean_tertile,mid,1,0.05,direct_studentized,0.9690476190476192,7.56051843323082,236
+pred_mean_tertile,high,1,0.1,direct,0.8509920634920635,5.653598394788934,236
+pred_mean_tertile,low,1,0.1,direct,0.9283022533022535,5.660266468887531,236
+pred_mean_tertile,mid,1,0.1,direct,0.9119576719576721,5.638926543088368,236
+pred_mean_tertile,high,1,0.1,direct_studentized,0.8557539682539682,5.7531584730953655,236
+pred_mean_tertile,low,1,0.1,direct_studentized,0.9510295260295262,5.70216187206744,236
+pred_mean_tertile,mid,1,0.1,direct_studentized,0.9164021164021166,5.733039826487929,236
+pred_mean_tertile,high,1,0.2,direct,0.7647965130107988,4.241683105964878,236
+pred_mean_tertile,low,1,0.2,direct,0.8626498501498501,4.235904222575175,236
+pred_mean_tertile,mid,1,0.2,direct,0.7987654320987656,4.22824527426596,236
+pred_mean_tertile,high,1,0.2,direct_studentized,0.7647965130107988,4.283335286865486,236
+pred_mean_tertile,low,1,0.2,direct_studentized,0.8593864468864468,4.230518688051592,236
+pred_mean_tertile,mid,1,0.2,direct_studentized,0.780246913580247,4.257385347008564,236
+pred_mean_tertile,high,2,0.01,direct,0.0,,236
+pred_mean_tertile,low,2,0.01,direct,0.0,,236
+pred_mean_tertile,mid,2,0.01,direct,0.0,,236
+pred_mean_tertile,high,2,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,low,2,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,mid,2,0.01,direct_studentized,0.0,,236
+pred_mean_tertile,high,2,0.05,direct,0.915873015873016,7.456814574310205,236
+pred_mean_tertile,low,2,0.05,direct,0.9893308080808082,7.3160686543888485,236
+pred_mean_tertile,mid,2,0.05,direct,0.955714285714286,7.445258786922081,236
+pred_mean_tertile,high,2,0.05,direct_studentized,0.903968253968254,7.61008938835754,236
+pred_mean_tertile,low,2,0.05,direct_studentized,0.9893308080808082,7.381738280894089,236
+pred_mean_tertile,mid,2,0.05,direct_studentized,0.955714285714286,7.579398595356251,236
+pred_mean_tertile,high,2,0.1,direct,0.8557539682539683,5.7179561456448305,236
+pred_mean_tertile,low,2,0.1,direct,0.9298174048174049,5.704436185457906,236
+pred_mean_tertile,mid,2,0.1,direct,0.9164021164021166,5.7028382315390775,236
+pred_mean_tertile,high,2,0.1,direct_studentized,0.8557539682539683,5.7631508893090455,236
+pred_mean_tertile,low,2,0.1,direct_studentized,0.9298174048174049,5.695019027000433,236
+pred_mean_tertile,mid,2,0.1,direct_studentized,0.9140211640211642,5.7397601275561225,236
+pred_mean_tertile,high,2,0.2,direct,0.7647965130107988,4.211375290604823,236
+pred_mean_tertile,low,2,0.2,direct,0.8548409923409924,4.228831283094639,236
+pred_mean_tertile,mid,2,0.2,direct,0.7895061728395063,4.203643261836429,236
+pred_mean_tertile,high,2,0.2,direct_studentized,0.7647965130107988,4.267992747649882,236
+pred_mean_tertile,low,2,0.2,direct_studentized,0.86241674991675,4.239003254276718,236
+pred_mean_tertile,mid,2,0.2,direct_studentized,0.7950617283950618,4.249203037754818,236
+res_sd_tertile,high,0,0.01,direct,0.0,,236
+res_sd_tertile,low,0,0.01,direct,0.0,,236
+res_sd_tertile,mid,0,0.01,direct,0.0,,236
+res_sd_tertile,high,0,0.01,direct_studentized,0.0,,236
+res_sd_tertile,low,0,0.01,direct_studentized,0.0,,236
+res_sd_tertile,mid,0,0.01,direct_studentized,0.0,,236
+res_sd_tertile,high,0,0.05,direct,0.9373353596757853,7.151932055425629,236
+res_sd_tertile,low,0,0.05,direct,0.9875042215467746,7.141668713568558,236
+res_sd_tertile,mid,0,0.05,direct,0.9772543059777101,7.146293249072084,236
+res_sd_tertile,high,0,0.05,direct_studentized,0.9373353596757853,7.305259151766293,236
+res_sd_tertile,low,0,0.05,direct_studentized,0.9814251941911516,7.371096041264114,236
+res_sd_tertile,mid,0,0.05,direct_studentized,0.9772543059777101,7.321413944953346,236
+res_sd_tertile,high,0,0.1,direct,0.8832320162107397,5.672337333973088,236
+res_sd_tertile,low,0,0.1,direct,0.9231340763255655,5.658627284385138,236
+res_sd_tertile,mid,0,0.1,direct,0.9367781155015198,5.647286657184813,236
+res_sd_tertile,high,0,0.1,direct_studentized,0.8789766970618035,5.702726553303911,236
+res_sd_tertile,low,0,0.1,direct_studentized,0.9231340763255655,5.7510938174944854,236
+res_sd_tertile,mid,0,0.1,direct_studentized,0.9474164133738602,5.707625695260725,236
+res_sd_tertile,high,0,0.2,direct,0.7826724693745971,4.203351832548193,236
+res_sd_tertile,low,0,0.2,direct,0.7738770685579195,4.208827210771393,236
+res_sd_tertile,mid,0,0.2,direct,0.8112715298885511,4.19973567433658,236
+res_sd_tertile,high,0,0.2,direct_studentized,0.7748710509348808,4.214364227326463,236
+res_sd_tertile,low,0,0.2,direct_studentized,0.7762411347517729,4.266401512880829,236
+res_sd_tertile,mid,0,0.2,direct_studentized,0.8142603850050658,4.232544273072244,236
+res_sd_tertile,high,1,0.01,direct,0.0,,236
+res_sd_tertile,low,1,0.01,direct,0.0,,236
+res_sd_tertile,mid,1,0.01,direct,0.0,,236
+res_sd_tertile,high,1,0.01,direct_studentized,0.0,,236
+res_sd_tertile,low,1,0.01,direct_studentized,0.0,,236
+res_sd_tertile,mid,1,0.01,direct_studentized,0.0,,236
+res_sd_tertile,high,1,0.05,direct,0.9426545086119553,7.36311091891404,236
+res_sd_tertile,low,1,0.05,direct,0.9905437352245864,7.368923558759569,236
+res_sd_tertile,mid,1,0.05,direct,0.9825734549138805,7.425270785101896,236
+res_sd_tertile,high,1,0.05,direct_studentized,0.9426545086119553,7.47957607703354,236
+res_sd_tertile,low,1,0.05,direct_studentized,0.9905437352245864,7.560103112767023,236
+res_sd_tertile,mid,1,0.05,direct_studentized,0.9825734549138805,7.573735382001068,236
+res_sd_tertile,high,1,0.1,direct,0.8805724417426545,5.6449631392654105,236
+res_sd_tertile,low,1,0.1,direct,0.9188787571766295,5.63440354483342,236
+res_sd_tertile,mid,1,0.1,direct,0.9363981762917932,5.673424722666002,236
+res_sd_tertile,high,1,0.1,direct_studentized,0.9045086119554204,5.696249793392153,236
+res_sd_tertile,low,1,0.1,direct_studentized,0.9188787571766295,5.748467151112815,236
+res_sd_tertile,mid,1,0.1,direct_studentized,0.9394376899696049,5.743643227145767,236
+res_sd_tertile,high,1,0.2,direct,0.8082043842682141,4.231075590389272,236
+res_sd_tertile,low,1,0.2,direct,0.7957446808510638,4.225774653289662,236
+res_sd_tertile,mid,1,0.2,direct,0.8153242147922999,4.248982359127079,236
+res_sd_tertile,high,1,0.2,direct_studentized,0.7975660863958736,4.22856375587827,236
+res_sd_tertile,low,1,0.2,direct_studentized,0.7969604863221884,4.269760469133187,236
+res_sd_tertile,mid,1,0.2,direct_studentized,0.8068135764944275,4.2729150969141845,236
+res_sd_tertile,high,2,0.01,direct,0.0,,236
+res_sd_tertile,low,2,0.01,direct,0.0,,236
+res_sd_tertile,mid,2,0.01,direct,0.0,,236
+res_sd_tertile,high,2,0.01,direct_studentized,0.0,,236
+res_sd_tertile,low,2,0.01,direct_studentized,0.0,,236
+res_sd_tertile,mid,2,0.01,direct_studentized,0.0,,236
+res_sd_tertile,high,2,0.05,direct,0.9373353596757852,7.473555216857154,236
+res_sd_tertile,low,2,0.05,direct,0.9898682877406283,7.410790339998607,236
+res_sd_tertile,mid,2,0.05,direct,0.9772543059777103,7.333796458765376,236
+res_sd_tertile,high,2,0.05,direct_studentized,0.9373353596757852,7.554180215555498,236
+res_sd_tertile,low,2,0.05,direct_studentized,0.9837892603850051,7.5595464123430185,236
+res_sd_tertile,mid,2,0.05,direct_studentized,0.9772543059777103,7.457499636709365,236
+res_sd_tertile,high,2,0.1,direct,0.8832320162107397,5.7108343362377125,236
+res_sd_tertile,low,2,0.1,direct,0.9231340763255658,5.698428500890989,236
+res_sd_tertile,mid,2,0.1,direct,0.939437689969605,5.715967725513114,236
+res_sd_tertile,high,2,0.1,direct_studentized,0.8789766970618034,5.7018178661000025,236
+res_sd_tertile,low,2,0.1,direct_studentized,0.9254981425194191,5.758015385687766,236
+res_sd_tertile,mid,2,0.1,direct_studentized,0.9500759878419454,5.738096792077833,236
+res_sd_tertile,high,2,0.2,direct,0.7833816892327531,4.214260540098382,236
+res_sd_tertile,low,2,0.2,direct,0.7898682877406282,4.207265543579295,236
+res_sd_tertile,mid,2,0.2,direct,0.819579533941236,4.222323751858212,236
+res_sd_tertile,high,2,0.2,direct_studentized,0.7975660863958737,4.232830700756891,236
+res_sd_tertile,low,2,0.2,direct_studentized,0.8005065856129686,4.272114232814485,236
+res_sd_tertile,mid,2,0.2,direct_studentized,0.819579533941236,4.251254106110042,236
+region,R_A (Oise 60),0,0.01,direct,0.0,,254
+region,R_B (Pas-de-Calais 62),0,0.01,direct,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",0,0.01,direct,0.0,,217
+region,R_A (Oise 60),0,0.01,direct_studentized,0.0,,254
+region,R_B (Pas-de-Calais 62),0,0.01,direct_studentized,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",0,0.01,direct_studentized,0.0,,217
+region,R_A (Oise 60),0,0.05,direct,0.9607843137254901,7.13885315235362,254
+region,R_B (Pas-de-Calais 62),0,0.05,direct,0.9833333333333332,7.150826900795496,237
+region,"R_C (Aisne, Nord, Somme)",0,0.05,direct,0.9733333333333334,7.1511535118769,217
+region,R_A (Oise 60),0,0.05,direct_studentized,0.9529411764705882,7.341696282864954,254
+region,R_B (Pas-de-Calais 62),0,0.05,direct_studentized,0.9833333333333332,7.3025858947051185,237
+region,"R_C (Aisne, Nord, Somme)",0,0.05,direct_studentized,0.9733333333333334,7.354699556089186,217
+region,R_A (Oise 60),0,0.1,direct,0.8859943977591036,5.637892484793924,254
+region,R_B (Pas-de-Calais 62),0,0.1,direct,0.9487179487179487,5.638616911477589,237
+region,"R_C (Aisne, Nord, Somme)",0,0.1,direct,0.9333333333333333,5.707329040877011,217
+region,R_A (Oise 60),0,0.1,direct_studentized,0.8859943977591036,5.715408733583185,254
+region,R_B (Pas-de-Calais 62),0,0.1,direct_studentized,0.944551282051282,5.659337950857488,237
+region,"R_C (Aisne, Nord, Somme)",0,0.1,direct_studentized,0.9377777777777778,5.793199810629489,217
+region,R_A (Oise 60),0,0.2,direct,0.803641456582633,4.182914718425242,254
+region,R_B (Pas-de-Calais 62),0,0.2,direct,0.8134615384615383,4.200549849854057,237
+region,"R_C (Aisne, Nord, Somme)",0,0.2,direct,0.8246464646464646,4.232355854707062,217
+region,R_A (Oise 60),0,0.2,direct_studentized,0.799719887955182,4.230183424022514,254
+region,R_B (Pas-de-Calais 62),0,0.2,direct_studentized,0.805128205128205,4.191520395477729,237
+region,"R_C (Aisne, Nord, Somme)",0,0.2,direct_studentized,0.8335353535353536,4.2971623949494475,217
+region,R_A (Oise 60),1,0.01,direct,0.0,,254
+region,R_B (Pas-de-Calais 62),1,0.01,direct,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",1,0.01,direct,0.0,,217
+region,R_A (Oise 60),1,0.01,direct_studentized,0.0,,254
+region,R_B (Pas-de-Calais 62),1,0.01,direct_studentized,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",1,0.01,direct_studentized,0.0,,217
+region,R_A (Oise 60),1,0.05,direct,0.9725490196078431,7.347701104628689,254
+region,R_B (Pas-de-Calais 62),1,0.05,direct,0.9833333333333332,7.527898527018814,237
+region,"R_C (Aisne, Nord, Somme)",1,0.05,direct,0.9733333333333334,7.275096822745958,217
+region,R_A (Oise 60),1,0.05,direct_studentized,0.9725490196078431,7.491149282080709,254
+region,R_B (Pas-de-Calais 62),1,0.05,direct_studentized,0.9833333333333332,7.650902714975472,237
+region,"R_C (Aisne, Nord, Somme)",1,0.05,direct_studentized,0.9733333333333334,7.46889390713133,217
+region,R_A (Oise 60),1,0.1,direct,0.8859943977591036,5.6054833647319295,254
+region,R_B (Pas-de-Calais 62),1,0.1,direct,0.9410256410256409,5.739051538007533,237
+region,"R_C (Aisne, Nord, Somme)",1,0.1,direct,0.9333333333333333,5.607883791920762,217
+region,R_A (Oise 60),1,0.1,direct_studentized,0.8899159663865546,5.704420762667135,254
+region,R_B (Pas-de-Calais 62),1,0.1,direct_studentized,0.9493589743589742,5.765334014084805,237
+region,"R_C (Aisne, Nord, Somme)",1,0.1,direct_studentized,0.9333333333333333,5.7195666610784475,217
+region,R_A (Oise 60),1,0.2,direct,0.807563025210084,4.1956780553516895,254
+region,R_B (Pas-de-Calais 62),1,0.2,direct,0.826602564102564,4.285980263825689,237
+region,"R_C (Aisne, Nord, Somme)",1,0.2,direct,0.8424242424242424,4.226253205881112,217
+region,R_A (Oise 60),1,0.2,direct_studentized,0.7997198879551821,4.217285923948125,254
+region,R_B (Pas-de-Calais 62),1,0.2,direct_studentized,0.8176282051282051,4.2903549434449,237
+region,"R_C (Aisne, Nord, Somme)",1,0.2,direct_studentized,0.8424242424242424,4.267316745139107,217
+region,R_A (Oise 60),2,0.01,direct,0.0,,254
+region,R_B (Pas-de-Calais 62),2,0.01,direct,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",2,0.01,direct,0.0,,217
+region,R_A (Oise 60),2,0.01,direct_studentized,0.0,,254
+region,R_B (Pas-de-Calais 62),2,0.01,direct_studentized,0.0,,237
+region,"R_C (Aisne, Nord, Somme)",2,0.01,direct_studentized,0.0,,217
+region,R_A (Oise 60),2,0.05,direct,0.9647058823529411,7.578582091655108,254
+region,R_B (Pas-de-Calais 62),2,0.05,direct,0.9833333333333332,7.2828817220884385,237
+region,"R_C (Aisne, Nord, Somme)",2,0.05,direct,0.9733333333333334,7.338611503554058,217
+region,R_A (Oise 60),2,0.05,direct_studentized,0.9568627450980391,7.701525445321501,254
+region,R_B (Pas-de-Calais 62),2,0.05,direct_studentized,0.9833333333333332,7.367097127286345,237
+region,"R_C (Aisne, Nord, Somme)",2,0.05,direct_studentized,0.9733333333333334,7.486727724280803,217
+region,R_A (Oise 60),2,0.1,direct,0.8859943977591035,5.657462553879783,254
+region,R_B (Pas-de-Calais 62),2,0.1,direct,0.9535256410256409,5.750333324888878,237
+region,"R_C (Aisne, Nord, Somme)",2,0.1,direct,0.9333333333333333,5.722257723960092,217
+region,R_A (Oise 60),2,0.1,direct_studentized,0.8899159663865545,5.704849898437588,254
+region,R_B (Pas-de-Calais 62),2,0.1,direct_studentized,0.9493589743589742,5.725216055726662,237
+region,"R_C (Aisne, Nord, Somme)",2,0.1,direct_studentized,0.9377777777777778,5.773287608027262,217
+region,R_A (Oise 60),2,0.2,direct,0.799719887955182,4.180492049407957,254
+region,R_B (Pas-de-Calais 62),2,0.2,direct,0.8217948717948718,4.258657899921035,237
+region,"R_C (Aisne, Nord, Somme)",2,0.2,direct,0.837979797979798,4.206459255094762,217
+region,R_A (Oise 60),2,0.2,direct_studentized,0.803641456582633,4.227708124183467,254
+region,R_B (Pas-de-Calais 62),2,0.2,direct_studentized,0.8301282051282051,4.266174713384455,237
+region,"R_C (Aisne, Nord, Somme)",2,0.2,direct_studentized,0.837979797979798,4.265169137097226,217

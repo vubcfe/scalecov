@@ -1,0 +1,220 @@
+{
+ "experiment": "E3 (i) (PREREG_R1), post hoc budgets (PREREG 9)",
+ "budgets": [
+  1600,
+  3200
+ ],
+ "p95_abs_rel_err_worst_by_budget": {
+  "1600": 0.021390268529990267,
+  "3200": 0.00757327550427658
+ },
+ "H3a_keep_400": false,
+ "budget_chosen": 3200,
+ "p95_table": [
+  {
+   "budget": 1600,
+   "n_target": 100,
+   "range": 10.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 100,
+   "range": 30.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 100,
+   "range": 100.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 100,
+   "range": 300.0,
+   "abs_err": 2.831068712794148e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 400,
+   "range": 10.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 400,
+   "range": 30.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 400,
+   "range": 100.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 400,
+   "range": 300.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 1600,
+   "n_target": 1600,
+   "range": 10.0,
+   "abs_err": 0.00024330248667049355
+  },
+  {
+   "budget": 1600,
+   "n_target": 1600,
+   "range": 30.0,
+   "abs_err": 0.0005074156909935341
+  },
+  {
+   "budget": 1600,
+   "n_target": 1600,
+   "range": 100.0,
+   "abs_err": 0.00025237711826928686
+  },
+  {
+   "budget": 1600,
+   "n_target": 1600,
+   "range": 300.0,
+   "abs_err": 0.00020806767992777027
+  },
+  {
+   "budget": 1600,
+   "n_target": 6400,
+   "range": 10.0,
+   "abs_err": 0.021390268529990267
+  },
+  {
+   "budget": 1600,
+   "n_target": 6400,
+   "range": 30.0,
+   "abs_err": 0.01644964268192581
+  },
+  {
+   "budget": 1600,
+   "n_target": 6400,
+   "range": 100.0,
+   "abs_err": 0.014379582675691688
+  },
+  {
+   "budget": 1600,
+   "n_target": 6400,
+   "range": 300.0,
+   "abs_err": 0.008975517661822394
+  },
+  {
+   "budget": 3200,
+   "n_target": 100,
+   "range": 10.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 100,
+   "range": 30.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 100,
+   "range": 100.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 100,
+   "range": 300.0,
+   "abs_err": 2.831068712794148e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 400,
+   "range": 10.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 400,
+   "range": 30.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 400,
+   "range": 100.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 400,
+   "range": 300.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 1600,
+   "range": 10.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 1600,
+   "range": 30.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 1600,
+   "range": 100.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 1600,
+   "range": 300.0,
+   "abs_err": 2.220446049250313e-16
+  },
+  {
+   "budget": 3200,
+   "n_target": 6400,
+   "range": 10.0,
+   "abs_err": 0.005850066992702017
+  },
+  {
+   "budget": 3200,
+   "n_target": 6400,
+   "range": 30.0,
+   "abs_err": 0.007458938995397063
+  },
+  {
+   "budget": 3200,
+   "n_target": 6400,
+   "range": 100.0,
+   "abs_err": 0.00757327550427658
+  },
+  {
+   "budget": 3200,
+   "n_target": 6400,
+   "range": 300.0,
+   "abs_err": 0.005999539737242575
+  }
+ ],
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "921b8f57c87e56daf4ba90c766d42650a5f60dc2179f16761903729d4a886b7d",
+ "package_git": {
+  "commit": "d931b8f"
+ },
+ "paper_git": {
+  "commit": "dd0ed45"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda",
+ "seconds": 23.1
+}

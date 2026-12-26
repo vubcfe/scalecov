@@ -1,0 +1,220 @@
+{
+ "H2a_pass": true,
+ "H2a_failures": [],
+ "H2b_cells_below": [
+  {
+   "cell": "core_g100_equal_shared_r8_lognormal",
+   "run": "B",
+   "alpha": 0.05,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.9490000000000001,
+   "mcse": 0.000328269747858399
+  },
+  {
+   "cell": "core_g100_equal_shared_r8_t3",
+   "run": "B",
+   "alpha": 0.05,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.9493333333333335,
+   "mcse": 0.00032996624364175467
+  },
+  {
+   "cell": "core_g100_unequal_shared_r8_lognormal",
+   "run": "B",
+   "alpha": 0.05,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.9490333333333335,
+   "mcse": 0.00032277239847483443
+  },
+  {
+   "cell": "core_g100_unequal_shared_r8_lognormal",
+   "run": "B",
+   "alpha": 0.1,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.8991166666666668,
+   "mcse": 0.0003687072046919277
+  },
+  {
+   "cell": "nonstationary",
+   "run": "B",
+   "alpha": 0.05,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.9493166666666667,
+   "mcse": 0.00031195919144993186
+  },
+  {
+   "cell": "nonstationary",
+   "run": "B",
+   "alpha": 0.1,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.8989833333333334,
+   "mcse": 0.00039412031255762586
+  },
+  {
+   "cell": "three_level",
+   "run": "B",
+   "alpha": 0.05,
+   "level": "unit",
+   "method": "direct",
+   "cov_mean": 0.9491666666666668,
+   "mcse": 0.00032463525897220635
+  }
+ ],
+ "H2c_pass": true,
+ "H2c_failures": [],
+ "H2d_share_in_range": 0.0,
+ "H2d_pass": false,
+ "H2d_ratio_boot_range": [
+  3.2454091750647547,
+  4.226151752637205
+ ],
+ "H2d_ratio_binom_range": [
+  3.1820433259110357,
+  3.951195124538802
+ ],
+ "H2e_pass": true,
+ "H2e_failures": [],
+ "H3c": {
+  "0.2": {
+   "gap_bias_include": 0.006466666666666621,
+   "gap_bias_separate": 0.003250000000000086,
+   "gap_base_include": 0.0014999999999999458,
+   "gap_base_separate": 0.003183333333333316,
+   "pass": false
+  },
+  "0.1": {
+   "gap_bias_include": 0.0011333333333333195,
+   "gap_bias_separate": 0.0019999999999998908,
+   "gap_base_include": 0.0017333333333333645,
+   "gap_base_separate": 0.003750000000000031,
+   "pass": false
+  },
+  "0.05": {
+   "gap_bias_include": 0.0015166666666669437,
+   "gap_bias_separate": 0.002449999999999841,
+   "gap_base_include": 0.0006166666666664877,
+   "gap_base_separate": 0.001983333333333226,
+   "pass": false
+  }
+ },
+ "H3c_pass": false,
+ "H3d_pass": false,
+ "H3d_failures": [
+  {
+   "cell": "core_g100_equal_shared_r60_lognormal",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8382999999999999,
+   "mcse": 0.002620090527416807
+  },
+  {
+   "cell": "core_g100_equal_shared_r60_t3",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8364,
+   "mcse": 0.002787300706082974
+  },
+  {
+   "cell": "core_g100_equal_shared_r8_lognormal",
+   "run": "A",
+   "alpha": 0.1,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.9289999999999999,
+   "mcse": 0.0014318698461387508
+  },
+  {
+   "cell": "core_g100_equal_shared_r8_lognormal",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8597499999999999,
+   "mcse": 0.002732125555360012
+  },
+  {
+   "cell": "core_g100_equal_shared_r8_t3",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.84195,
+   "mcse": 0.002865228642862447
+  },
+  {
+   "cell": "core_g100_unequal_shared_r60_lognormal",
+   "run": "A",
+   "alpha": 0.1,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.9201999999999999,
+   "mcse": 0.0013671670448936455
+  },
+  {
+   "cell": "core_g100_unequal_shared_r60_lognormal",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.84625,
+   "mcse": 0.0025788446441172936
+  },
+  {
+   "cell": "core_g100_unequal_shared_r60_t3",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8367,
+   "mcse": 0.002504378076037778
+  },
+  {
+   "cell": "core_g100_unequal_shared_r8_lognormal",
+   "run": "A",
+   "alpha": 0.1,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.9257499999999999,
+   "mcse": 0.0013753711239673529
+  },
+  {
+   "cell": "core_g100_unequal_shared_r8_lognormal",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8589999999999999,
+   "mcse": 0.0025341883420069247
+  },
+  {
+   "cell": "core_g100_unequal_shared_r8_t3",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.8443499999999999,
+   "mcse": 0.002689620380080562
+  },
+  {
+   "cell": "nonstationary",
+   "run": "A",
+   "alpha": 0.2,
+   "level": "group",
+   "method": "nested_re",
+   "cov_mean": 0.83895,
+   "mcse": 0.001968849752198898
+  }
+ ],
+ "n_rep_files": 11000,
+ "median_seconds_per_rep": 2.5664387941360474
+}

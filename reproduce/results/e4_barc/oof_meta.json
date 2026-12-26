@@ -1,0 +1,70 @@
+{
+ "configs": {
+  "farm_s0": {
+   "fold_level": "farm",
+   "seed": 0,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "farm_s1": {
+   "fold_level": "farm",
+   "seed": 1,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "farm_s2": {
+   "fold_level": "farm",
+   "seed": 2,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "section_s0": {
+   "fold_level": "section",
+   "seed": 0,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "section_s1": {
+   "fold_level": "section",
+   "seed": 1,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "section_s2": {
+   "fold_level": "section",
+   "seed": 2,
+   "k": 5,
+   "features": "features.parquet"
+  },
+  "year_s0": {
+   "fold_level": "year",
+   "seed": 0,
+   "k": 6,
+   "features": "features.parquet"
+  },
+  "mp1_s0": {
+   "fold_level": "farm",
+   "seed": 0,
+   "k": 5,
+   "features": "features_min1.parquet"
+  },
+  "mp5_s0": {
+   "fold_level": "farm",
+   "seed": 0,
+   "k": 5,
+   "features": "features_min5.parquet"
+  }
+ },
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "6fbd060cebb350283ed8668742dfdfd24df8ee415b0591c91349bba56513906e",
+ "package_git": {
+  "commit": "921ff01"
+ },
+ "paper_git": {
+  "commit": "a4cf82b"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda"
+}

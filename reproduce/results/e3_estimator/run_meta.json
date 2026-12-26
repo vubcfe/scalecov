@@ -1,0 +1,17 @@
+{
+ "experiment": "E3 (ii) (PREREG_R1)",
+ "reps": 100,
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "d95b99858968abf7f8724929450bec5a36e36a75555afaa06f89b568f8c58038",
+ "package_git": {
+  "commit": "a6131fe"
+ },
+ "paper_git": {
+  "commit": "e3pending"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda",
+ "seconds": 5966.5
+}

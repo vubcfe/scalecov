@@ -1,0 +1,16 @@
+# Versions used for the analyses of the ScaleCov paper (revision 1, December 2026):
+# Python 3.11.18 on Linux x86_64. Install the package itself from this repository (pip install -e .).
+numpy==2.4.3
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+pyarrow==27.0.0
+h5py==3.16.0
+rasterio==1.4.4
+geopandas==1.2.1
+pyproj==3.7.2
+shapely==2.2.0
+requests==2.34.2
+matplotlib==3.10.8
+mapie==1.6.0
+# E7 also needs R 4.6.2 with gstat 2.1-6 and sp 2.2-3 (Rscript on the PATH or given with --rscript).

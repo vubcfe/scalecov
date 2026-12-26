@@ -45,8 +45,8 @@ Issues = "https://github.com/vubcfe/scalecov/issues"
 path = "src/scalecov/_version.py"
 
 [tool.hatch.build.targets.sdist]
-# the residual file of the offline example (3 MB) stays in the repository, not in the source distribution
-exclude = ["examples/offline/data", "examples/*/data", "examples/*/results"]
+# the residual file of the offline example (3 MB) and the reproduction folder stay in the repository, not in the source distribution
+exclude = ["examples/offline/data", "examples/*/data", "examples/*/results", "reproduce"]
 
 [tool.ruff]
 line-length = 110

@@ -1,0 +1,108 @@
+{
+ "delta_by_seed": [
+  {
+   "crop": "CORN",
+   "what": "direct_record",
+   "config": "farm_s0",
+   "leak": 0.9038461538461541,
+   "nested": 1.0000000000000002,
+   "delta": 0.09615384615384615
+  },
+  {
+   "crop": "CORN",
+   "what": "direct_record",
+   "config": "farm_s1",
+   "leak": 0.9423076923076925,
+   "nested": 1.0000000000000002,
+   "delta": 0.05769230769230771
+  },
+  {
+   "crop": "CORN",
+   "what": "direct_record",
+   "config": "farm_s2",
+   "leak": 0.9423076923076925,
+   "nested": 1.0000000000000002,
+   "delta": 0.05769230769230771
+  },
+  {
+   "crop": "CORN",
+   "what": "pixel",
+   "config": "farm_s0",
+   "leak": 0.9293288050627956,
+   "nested": 0.9656138728590705,
+   "delta": 0.03628506779627494
+  },
+  {
+   "crop": "CORN",
+   "what": "pixel",
+   "config": "farm_s1",
+   "leak": 0.9275716905447947,
+   "nested": 0.9652228306350453,
+   "delta": 0.03765114009025061
+  },
+  {
+   "crop": "CORN",
+   "what": "pixel",
+   "config": "farm_s2",
+   "leak": 0.9284959614202438,
+   "nested": 0.9652889454576808,
+   "delta": 0.036792984037437027
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "direct_record",
+   "config": "farm_s0",
+   "leak": 0.8292682926829267,
+   "nested": 0.8170731707317073,
+   "delta": -0.012195121951219412
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "direct_record",
+   "config": "farm_s1",
+   "leak": 0.8414634146341462,
+   "nested": 0.8048780487804879,
+   "delta": -0.03658536585365835
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "direct_record",
+   "config": "farm_s2",
+   "leak": 0.8170731707317072,
+   "nested": 0.8048780487804879,
+   "delta": -0.012195121951219301
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "pixel",
+   "config": "farm_s0",
+   "leak": 0.8814369907464055,
+   "nested": 0.8780447238554314,
+   "delta": -0.0033922668909740494
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "pixel",
+   "config": "farm_s1",
+   "leak": 0.8831582028651995,
+   "nested": 0.8718349591690269,
+   "delta": -0.011323243696172658
+  },
+  {
+   "crop": "SOYBEAN",
+   "what": "pixel",
+   "config": "farm_s2",
+   "leak": 0.8803524530629809,
+   "nested": 0.8793799627312305,
+   "delta": -0.0009724903317503975
+  }
+ ],
+ "delta_mean": {
+  "CORN/direct_record": 0.07051282051282053,
+  "CORN/pixel": 0.03690973064132086,
+  "SOYBEAN/direct_record": -0.020325203252032353,
+  "SOYBEAN/pixel": -0.005229333639632368
+ },
+ "max_abs_delta_points": 7.051282051282053,
+ "H4a_wording": "report_delta"
+}

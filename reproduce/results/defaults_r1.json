@@ -1,0 +1,11 @@
+{
+ "estimator": "semivariogram",
+ "bias": "include",
+ "pair_budget": 3200,
+ "decided": "2026-12-26",
+ "basis": {
+  "estimator": "E3 (ii), H3b met (results/e3_estimator/summary.json)",
+  "bias": "E2/E3 (iii), H3c not met (results/e2_factorial)",
+  "pair_budget": "E3 (i) post hoc, H3a not met at the registered budgets; 3200 is the smallest of {1600, 3200} with p95 |relative error| <= 2 % in every cell (results/e3_subsample_posthoc/summary.json)"
+ }
+}

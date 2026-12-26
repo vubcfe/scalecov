@@ -1,0 +1,31 @@
+{
+ "n_pixels": 823399,
+ "n_compartments": 708,
+ "n_forests": 48,
+ "share_unstable": 0.03286620459825673,
+ "mean_error": -0.054070043114512675,
+ "rmse": 5.092075992160856,
+ "r2_within": 0.26926937451845157,
+ "r2_compartment_means": 0.7152711358730282,
+ "kappa": 1.4520975493636323,
+ "forests_by_region": {
+  "R_A (Oise 60)": 17,
+  "R_B (Pas-de-Calais 62)": 16,
+  "R_C (Aisne, Nord, Somme)": 15
+ },
+ "estimator": "semivariogram",
+ "bias": "include",
+ "scalecov_version": "0.2.0",
+ "scalecov_src_sha256": "d95b99858968abf7f8724929450bec5a36e36a75555afaa06f89b568f8c58038",
+ "package_git": {
+  "commit": "80cd3b4"
+ },
+ "paper_git": {
+  "commit": "0916563"
+ },
+ "python": "3.11.18",
+ "numpy": "2.4.3",
+ "pandas": "2.3.3",
+ "host": "ait-fuda",
+ "seconds": 557.5
+}
