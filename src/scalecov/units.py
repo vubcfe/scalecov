@@ -293,49 +293,56 @@ class UnitIntervals:
         has_err = self.residual in data
         if validate:
             self._validate(data, with_residual=has_err)
+        return self._intervals(data, (alpha,), warn=warn).drop(columns="alpha")
+
+    def _intervals(self, data: pd.DataFrame, alphas, warn: bool = True) -> pd.DataFrame:
+        """Intervals for several alphas; the unit tables of ``data`` are computed once."""
+        has_err = self.residual in data
         d = data if has_err else data.assign(**{self.residual: np.nan})
-        z = norm.ppf(1 - alpha / 2)
-        q_px = self.pixel_.quantile(alpha, warn=False)
         t = self._unit_table(d)
         nested = self._nested(t, estimate=False) if "nested_re" in self.methods else None
+        tables = [self._level_table(t, li) for li in range(len(self.levels))]
+        samps = [self._sampling_of(d, lv, g.index) for lv, g in zip(self.levels, tables)]
         out = []
-        for li, lv in enumerate(self.levels):
-            g = self._level_table(t, li)
-            hw = {}
-            if "independent" in self.methods:
-                hw["independent"] = q_px / np.sqrt(g.n_eff.to_numpy())
-            if "full" in self.methods:
-                hw["full"] = np.full(len(g), q_px)
-            if "variogram" in self.methods:
-                hw["variogram"] = z * np.sqrt(g.v_vario.to_numpy())
-            if "variogram_re" in self.methods:
-                hw["variogram_re"] = z * np.sqrt(g.v_re.to_numpy())
-            if "direct" in self.methods:
-                hw["direct"] = np.full(len(g), self.direct_quantile(lv, alpha, warn=False))
-            if "nested_re" in self.methods:
-                hw["nested_re"] = z * np.sqrt(nested[lv].reindex(g.index).to_numpy(float))
-            if "direct_studentized" in self.methods:
-                hw["direct_studentized"] = self.direct_quantile(lv, alpha, warn=False, studentized=True) * \
-                    self._sd_re(g)
-            samp = self._sampling_of(d, lv, g.index)
-            for m, h in hw.items():
-                if warn and np.isinf(h).any():
-                    k = self.n_calibration_units(lv) if m == "direct" else self.pixel_.n_sampling_units_
-                    warnings.warn(f"'{m}' intervals at level '{lv}' are infinite: {k} independent calibration "
-                                  f"unit(s), at least {min_calibration_units(alpha)} needed for "
-                                  f"{1 - alpha:.0%}", InsufficientCalibrationWarning, stacklevel=2)
-                c = self.bias_ if m in _CENTRED else 0.0
-                r = pd.DataFrame({"level": lv, "unit": g.index.to_numpy(), "sampling_unit": samp,
-                                  "n": g.n.to_numpy(), "area": g.area.to_numpy(), "method": m, "center": c,
-                                  "half_width": h})
-                if has_err:
-                    r["error"] = g.error.to_numpy()
-                    dev = r.error.to_numpy() - c
-                    cov = pd.array(np.abs(dev) <= h, dtype="boolean")
-                    cov[~np.isfinite(h)] = pd.NA
-                    r["covered"] = cov
-                    r["interval_score"] = interval_score(dev, h, alpha)
-                out.append(r)
+        for alpha in alphas:
+            z = norm.ppf(1 - alpha / 2)
+            q_px = self.pixel_.quantile(alpha, warn=False)
+            for li, lv in enumerate(self.levels):
+                g, samp = tables[li], samps[li]
+                hw = {}
+                if "independent" in self.methods:
+                    hw["independent"] = q_px / np.sqrt(g.n_eff.to_numpy())
+                if "full" in self.methods:
+                    hw["full"] = np.full(len(g), q_px)
+                if "variogram" in self.methods:
+                    hw["variogram"] = z * np.sqrt(g.v_vario.to_numpy())
+                if "variogram_re" in self.methods:
+                    hw["variogram_re"] = z * np.sqrt(g.v_re.to_numpy())
+                if "direct" in self.methods:
+                    hw["direct"] = np.full(len(g), self.direct_quantile(lv, alpha, warn=False))
+                if "nested_re" in self.methods:
+                    hw["nested_re"] = z * np.sqrt(nested[lv].reindex(g.index).to_numpy(float))
+                if "direct_studentized" in self.methods:
+                    hw["direct_studentized"] = self.direct_quantile(lv, alpha, warn=False, studentized=True) * \
+                        self._sd_re(g)
+                for m, h in hw.items():
+                    if warn and np.isinf(h).any():
+                        k = self.n_calibration_units(lv) if m.startswith("direct") else self.pixel_.n_sampling_units_
+                        warnings.warn(f"'{m}' intervals at level '{lv}' are infinite: {k} independent calibration "
+                                      f"unit(s), at least {min_calibration_units(alpha)} needed for "
+                                      f"{1 - alpha:.0%}", InsufficientCalibrationWarning, stacklevel=3)
+                    c = self.bias_ if m in _CENTRED else 0.0
+                    r = pd.DataFrame({"alpha": alpha, "level": lv, "unit": g.index.to_numpy(), "sampling_unit": samp,
+                                      "n": g.n.to_numpy(), "area": g.area.to_numpy(), "method": m, "center": c,
+                                      "half_width": h})
+                    if has_err:
+                        r["error"] = g.error.to_numpy()
+                        dev = r.error.to_numpy() - c
+                        cov = pd.array(np.abs(dev) <= h, dtype="boolean")
+                        cov[~np.isfinite(h)] = pd.NA
+                        r["covered"] = cov
+                        r["interval_score"] = interval_score(dev, h, alpha)
+                    out.append(r)
         return pd.concat(out, ignore_index=True)
 
     def coverage(self, data: pd.DataFrame, alpha: float = 0.1) -> pd.DataFrame:

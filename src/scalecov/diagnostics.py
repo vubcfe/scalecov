@@ -63,7 +63,7 @@ def check_folds(data: pd.DataFrame, fold: str, levels: Sequence[str]) -> None:
 def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas=(0.1,), residual: str = "error",
                     x: str = "x", y: str = "y", methods: Sequence[str] = METHODS, max_per_unit: int | None = 1000,
                     random_state: int = 0, covariance_kwargs: dict | None = None,
-                    sampling_level: str | None = None, weight: str | None = None) -> dict:
+                    sampling_level: str | None = None, weight: str | None = None, bias: str = "include") -> dict:
     """Cross-fold calibration and evaluation of pixel and unit intervals.
 
     Parameters
@@ -79,6 +79,8 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         Column with the independent sampling unit (see :class:`scalecov.UnitIntervals`).
     weight : str, optional
         Column with pixel weights inside units.
+    bias : {"include", "separate"}
+        Treatment of a systematic bias in the unit random effect (see :class:`scalecov.UnitIntervals`).
 
     Returns
     -------
@@ -91,7 +93,7 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
     """
     alphas = tuple(check_alpha(a) for a in alphas)
     ui0 = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, sampling_level=sampling_level,
-                        weight=weight)
+                        weight=weight, bias=bias)
     ui0._validate(data, fold=fold)
     extra = [sampling_level] if sampling_level is not None and sampling_level not in levels else []
     check_folds(data, fold, list(levels) + extra)
@@ -102,7 +104,7 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         cal, test = data[data[fold] != k], data[data[fold] == k]
         ui = UnitIntervals(levels, x=x, y=y, residual=residual, methods=methods, max_per_unit=max_per_unit,
                            random_state=random_state, covariance_kwargs=covariance_kwargs,
-                           sampling_level=sampling_level, weight=weight).fit(cal, validate=False)
+                           sampling_level=sampling_level, weight=weight, bias=bias).fit(cal, validate=False)
         f = {"fold": k, "unit_var": ui.unit_var_, "n_sampling_units": ui.pixel_.n_sampling_units_}
         if hasattr(ui, "cov_"):
             f.update(nugget=ui.cov_.nugget, sill=ui.cov_.sill, range=ui.cov_.range_)
@@ -110,10 +112,10 @@ def cross_calibrate(data: pd.DataFrame, fold: str, levels: Sequence[str], alphas
         w = test[weight].to_numpy(float) if weight else np.ones(len(test))
         e = np.abs(test[residual].to_numpy(float))
         tu = test[u].to_numpy()
+        iv = ui._intervals(test, alphas, warn=False)
+        iv["fold"] = k
+        unit_rows.append(iv)
         for a in alphas:
-            iv = ui.intervals(test, a, warn=False, validate=False)
-            iv["fold"], iv["alpha"] = k, a
-            unit_rows.append(iv)
             q = ui.pixel_.quantile(a, warn=False)
             inside = (e <= q).astype(float)
             score = np.where(np.isfinite(q), 2 * q + (2 / a) * np.maximum(e - q, 0.0), np.nan)
