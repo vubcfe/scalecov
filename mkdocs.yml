@@ -9,6 +9,7 @@ nav:
   - Tutorial: tutorial.md
   - Methods: methods.md
   - Recommended settings: settings.md
+  - Deployment: deployment.md
   - Tests: testing.md
   - API: api.md
   - FAQ: faq.md
